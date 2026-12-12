@@ -1,0 +1,30 @@
+# gsoft ed05a45951df charsiu_run, 2026-12-12T22:27:13Z 7.3.8-edge-rockchip64 boot f66e9f63
+# v0.2.0-292-g93290be08f7f
+# model /home/gahingwoo/zoo/Qwen3-1.7B-Q8_0.gguf 1834426944 bytes; fixed: CHARSIU_NO_WCACHE=1 CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU3588_LATTN=1 CHARSIU_NPU3588_LATTN_MIN=1024 CHARSIU_DIAG=1  -c 4096 -n 16 -t 4 --spec 0
+# cpu governors:       3 performance 
+# gpu: governor performance cur 1000000000 runtime PM on
+# mesa: libvulkan1 1.4.309.0-1;mesa-vulkan-drivers 25.0.7-2+deb13u1;
+# other NPU users: none
+# mem: 7771 total, 7244 available MB; temps 44384 44384 44384 44384 43461 43461 43461 
+== REP BYTES ARM text SHA | prompt N tok in T ms | lattn stage ms | GPU softmax | gpu MHz
+1 12513 cpu text c624d86f | prompt 3407 tok in 23548 ms | 0 refused ms mirror 208.7, q pack 148.7, scores 796.9, softmax 3130.6, values 581.0, sum 324.1, alloc 358.6  |  | 1000
+1 12513 g50 text 4b791c6f | prompt 3407 tok in 23469 ms | 0 refused ms mirror 205.7, q pack 154.8, scores 860.9, softmax 3840.5, values 435.1, sum 308.7, alloc 353.1  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2240 parts, 2240 units on the GPU and 2240 on the CPU beside it; ms CPU share 2049.0, wait for the GPU past it 1789.9; 0 fallbacks to the CPU | 1000
+1 12513 g65 text 4b791c6f | prompt 3407 tok in 23290 ms | 0 refused ms mirror 210.6, q pack 157.6, scores 914.5, softmax 3822.8, values 446.9, sum 315.1, alloc 353.9  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2240 parts, 2240 units on the GPU and 2240 on the CPU beside it; ms CPU share 2125.4, wait for the GPU past it 1695.4; 0 fallbacks to the CPU | 1000
+1 12513 g80 text 7dc870da | prompt 3407 tok in 21805 ms | 0 refused ms mirror 205.7, q pack 156.3, scores 832.3, softmax 3672.0, values 302.3, sum 363.6, alloc 353.5  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2240 parts, 4480 units on the GPU and 0 on the CPU beside it; ms CPU share 247.5, wait for the GPU past it 3423.4; 0 fallbacks to the CPU | 1000
+1 12513 g100 text 7dc870da | prompt 3407 tok in 21880 ms | 0 refused ms mirror 205.2, q pack 158.3, scores 835.3, softmax 3691.8, values 311.6, sum 366.4, alloc 353.1  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2240 parts, 4480 units on the GPU and 0 on the CPU beside it; ms CPU share 251.9, wait for the GPU past it 3438.7; 0 fallbacks to the CPU | 1000
+# temps 46230 46230 47153 47153 45307 44384 45307 
+1 13930 cpu text 48048456 | prompt 3842 tok in 27369 ms | 0 refused ms mirror 241.3, q pack 177.4, scores 1266.9, softmax 4046.7, values 657.7, sum 409.3, alloc 414.0  |  | 1000
+1 13930 g50 text 90459bb3 | prompt 3842 tok in 26794 ms | 0 refused ms mirror 237.0, q pack 183.5, scores 1072.7, softmax 4985.2, values 561.8, sum 396.5, alloc 405.4  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2688 parts, 2688 units on the GPU and 2688 on the CPU beside it; ms CPU share 2627.2, wait for the GPU past it 2355.8; 0 fallbacks to the CPU | 1000
+1 13930 g65 text 90459bb3 | prompt 3842 tok in 26856 ms | 0 refused ms mirror 242.5, q pack 181.4, scores 1149.5, softmax 4981.6, values 569.8, sum 403.2, alloc 411.8  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2688 parts, 2688 units on the GPU and 2688 on the CPU beside it; ms CPU share 2659.0, wait for the GPU past it 2320.2; 0 fallbacks to the CPU | 1000
+1 13930 g80 text 1d2a3662 | prompt 3842 tok in 25311 ms | 0 refused ms mirror 242.3, q pack 181.9, scores 1101.6, softmax 4822.6, values 416.2, sum 466.0, alloc 410.7  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2688 parts, 5376 units on the GPU and 0 on the CPU beside it; ms CPU share 330.8, wait for the GPU past it 4489.9; 0 fallbacks to the CPU | 1000
+1 13930 g100 text 1d2a3662 | prompt 3842 tok in 25110 ms | 0 refused ms mirror 235.8, q pack 178.1, scores 1040.8, softmax 4794.2, values 380.7, sum 465.8, alloc 406.0  | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 2688 parts, 5376 units on the GPU and 0 on the CPU beside it; ms CPU share 296.7, wait for the GPU past it 4496.1; 0 fallbacks to the CPU | 1000
+# temps 45307 45307 46230 46230 45307 44384 44384 
+== ppl (charsiu_ppl longcat.txt -n 3407 --batch, CHARSIU_PREFILL_CHUNK=256): fnv64, ppl
+ppl cpu fnv64 0519c0c513ed7a0c ppl 20.8242 | 
+ppl g65 fnv64 c948a5cd72bdd240 ppl 7715.2628 | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 1792 parts, 5152 units on the GPU and 1792 on the CPU beside it; ms CPU share 4003.1, wait for the GPU past it 3865.0; 0 fallbacks to the CPU
+ppl g100 fnv64 5df1020c620fd4fb ppl 18760.0768 | rk3588 GPU softmax (CHARSIU_GPU_SOFTMAX): 1792 parts, 6944 units on the GPU and 0 on the CPU beside it; ms CPU share 398.7, wait for the GPU past it 4461.1; 0 fallbacks to the CPU
+== chat quality (tests/chat_quality.sh), LATTN_MIN=0 so every prompt takes the arm
+chat cpu rc 0 chat_quality: PASS
+chat g65 rc 0 chat_quality: PASS
+GSOFTDONE
+R512DONE
