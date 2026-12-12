@@ -1,0 +1,379 @@
+# board_mali_clock 2026-12-12T20:14:56Z 7.3.8-edge-rockchip64 lckfb-taishanpi-4m
+# devfreq /sys/class/devfreq/fb000000.gpu device /sys/devices/platform/fb000000.gpu dt /sys/firmware/devicetree/base/gpu@fb000000
+# available 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000 polling_ms 50
+# trans_stat:
+#        From  :   To
+#              : 200000000 300000000 400000000 500000000 600000000 700000000 800000000 9000000001000000000   time(ms)
+#   * 200000000:         0         0         0         0         0         0         0         0         2 172493916
+#     300000000:         0         0         0         0         0         0         0         0         0         0
+#     400000000:         0         0         0         0         0         0         0         0         0         0
+#     500000000:         0         0         0         0         0         0         0         0         0         0
+#     600000000:         0         0         0         0         0         0         0         0         0         0
+#     700000000:         0         0         0         0         0         0         0         0         0         0
+#     800000000:         0         0         0         0         0         0         0         0         0         0
+#     900000000:         0         0         0         0         0         0         0         0         0         0
+#    1000000000:         2         0         0         0         0         0         0         0         0      1236
+#   Total transition : 4
+# runtime PM: control auto status suspended autosuspend_delay_ms 50
+# dt clock-names: core coregroup stacks bus 
+# dt clocks (phandle id ...):  0000000a 00000005 00000021 00000107
+ 00000021 00000108 00000021 00000106
+# dt assigned-clocks:  00000021 00000106 0000000a 00000005 rates:  198000000 200000000
+# clock provider 00000021 = /clock-controller@fd7c0000
+# clock provider 0000000a = /firmware/scmi/protocol@14
+# dt mali-supply:  00000024
+# dt operating-points-v2:  00000023
+# dt power-domains:  00000022 0000000c
+# gpu opp table /opp-table-gpu:
+#   opp-1000000000 uV  850000 850000 850000
+#   opp-200000000 uV  675000 675000 850000 opp-suspend
+#   opp-300000000 uV  675000 675000 850000
+#   opp-400000000 uV  675000 675000 850000
+#   opp-500000000 uV  675000 675000 850000
+#   opp-600000000 uV  675000 675000 850000
+#   opp-700000000 uV  700000 700000 850000
+#   opp-800000000 uV  750000 750000 850000
+#   opp-900000000 uV  800000 800000 850000
+# opp debugfs:
+#   opp:200000000 suspend Y
+# cooling devfreq-fb000000.gpu: cur_state 0 max_state 8
+# as found: gov simple_ondemand cur 200000000 target 200000000 min 200000000 max 1000000000 rpm suspended control auto
+# as found clk_summary (enable prepare protect rate):
+#   scmi_spll                    0 0 0 702000000
+#   scmi_clk_gpu                 0 0 0 200000000
+#   fb000000.gpu                 no_connection_id   
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_pvtm                 0 0 0 24000000
+#   pll_npll                     0 0 0 850000000
+#   npll                         0 0 0 850000000
+#   pll_gpll                     1 1 0 1188000000
+#   gpll                         13 23 0 1188000000
+#   clk_gpu_src                  0 3 0 198000000
+#   clk_core_gpu_pvtm            0 0 0 198000000
+#   clk_gpu_stacks               0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_coregroup            0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu                      0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   pll_cpll                     1 1 0 1500000000
+#   cpll                         24 32 0 1500000000
+#   pll_aupll                    1 1 0 786431991
+#   aupll                        3 7 0 786431991
+#   pll_lpll                     0 0 0 816000000
+#   lpll                         0 0 0 816000000
+#   spll                         2 3 0 702000000
+#   regulator vdd_gpu_s0 675000 uV state enabled
+## A: as found, idle then load
+#   samples (MHz + a/s = active/suspended): 200s 200s 200s 200s 200s 200s 200s 200s 200s 200s
+#   samples (MHz + a/s = active/suspended): 200s 200s 200s 200s 200s 200s 200s 200s 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a
+#   A load: 6.60 6.77 6.98 7.09  GB/s a second
+## B: performance set with the GPU resumed, then runtime PM released
+# B pinned, performance: gov performance cur 1000000000 target 1000000000 min 200000000 max 1000000000 rpm active control on
+# B pinned clk_summary (enable prepare protect rate):
+#   scmi_spll                    0 0 0 702000000
+#   scmi_clk_gpu                 2 2 0 1000000000
+#   fb000000.gpu                 no_connection_id   
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_pvtm                 0 0 0 24000000
+#   pll_npll                     0 0 0 850000000
+#   npll                         0 0 0 850000000
+#   pll_gpll                     1 1 0 1188000000
+#   gpll                         14 23 0 1188000000
+#   clk_gpu_src                  3 3 0 198000000
+#   clk_core_gpu_pvtm            0 0 0 198000000
+#   clk_gpu_stacks               2 3 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_coregroup            2 3 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu                      2 3 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   pll_cpll                     1 1 0 1500000000
+#   cpll                         24 32 0 1500000000
+#   pll_aupll                    1 1 0 786431991
+#   aupll                        3 7 0 786431991
+#   pll_lpll                     0 0 0 816000000
+#   lpll                         0 0 0 816000000
+#   spll                         2 3 0 702000000
+#   regulator vdd_gpu_s0 850000 uV state enabled
+#   samples (MHz + a/s = active/suspended): 200s 200s 200s 200s 200s 200s 200s 200s 200s 200s
+# B released, after 2 s idle: gov performance cur 200000000 target 200000000 min 200000000 max 1000000000 rpm suspended control auto
+#   B load: 1.35 1.36 1.36 1.37  GB/s a second
+#   samples (MHz + a/s = active/suspended): 200s 200s 200s 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200a 200s 200s
+# B after load: gov performance cur 200000000 target 200000000 min 200000000 max 1000000000 rpm suspended control auto
+# B after load clk_summary (enable prepare protect rate):
+#   scmi_spll                    0 0 0 702000000
+#   scmi_clk_gpu                 0 0 0 200000000
+#   fb000000.gpu                 no_connection_id   
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_pvtm                 0 0 0 24000000
+#   pll_npll                     0 0 0 850000000
+#   npll                         0 0 0 850000000
+#   pll_gpll                     1 1 0 1188000000
+#   gpll                         13 23 0 1188000000
+#   clk_gpu_src                  0 3 0 198000000
+#   clk_core_gpu_pvtm            0 0 0 198000000
+#   clk_gpu_stacks               0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_coregroup            0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu                      0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   pll_cpll                     1 1 0 1500000000
+#   cpll                         24 32 0 1500000000
+#   pll_aupll                    1 1 0 786431991
+#   aupll                        3 7 0 786431991
+#   pll_lpll                     0 0 0 816000000
+#   lpll                         0 0 0 816000000
+#   spll                         2 3 0 702000000
+#   regulator vdd_gpu_s0 675000 uV state enabled
+# B trace (first 60 events):
+#      172504.800209: rpm_resume: fb000000.gpu flags-0 cnt-1 dep-0 auto-0 p-0 irq-0 child-0
+#      172504.800478: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172505.102648: regulator_set_voltage_complete: name=vdd_gpu_s0, val=850000
+#      172505.102651: clk_set_rate: scmi_clk_gpu 1000000000
+#      172505.102655: clk_set_rate_complete: scmi_clk_gpu 1000000000
+#      172505.102659: devfreq_frequency: dev_name=fb000000.gpu freq=1000000000 prev_freq=200000000 load=0
+#      172505.693148: rpm_suspend: fb000000.gpu flags-9 cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172505.693210: rpm_suspend: fb000000.gpu flags-a cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172505.693520: clk_set_rate: scmi_clk_gpu 200000000
+#      172505.693525: clk_set_rate_complete: scmi_clk_gpu 200000000
+#      172505.693748: regulator_set_voltage_complete: name=vdd_gpu_s0, val=675000
+#      172505.693751: devfreq_frequency: dev_name=fb000000.gpu freq=200000000 prev_freq=1000000000 load=0
+#      172507.811600: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.811898: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.811904: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.811909: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.814481: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.814493: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.814498: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.814651: rpm_resume: fb000000.gpu flags-5 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.814806: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.814831: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.815719: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.815737: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.844135: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.844144: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.844146: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.844249: rpm_resume: fb000000.gpu flags-5 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.844389: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.844447: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.845233: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.845274: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.871031: rpm_suspend: fb000000.gpu flags-9 cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.907027: rpm_suspend: fb000000.gpu flags-9 cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172507.907146: rpm_suspend: fb000000.gpu flags-a cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203010: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203417: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203422: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203476: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203509: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203538: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203568: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203607: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203638: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203668: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203699: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203703: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203768: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203774: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.203819: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      [003] d..1. 172508.203832: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      [003] d..1. 172508.203836: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.204431: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.204436: rpm_resume: fb000000.gpu flags-5 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.204441: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.204921: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.204999: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.205785: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.205831: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172508.208256: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+## C: performance with runtime PM held on
+# C: gov performance cur 1000000000 target 1000000000 min 200000000 max 1000000000 rpm active control on
+#   C load: 6.74 7.11 7.12 7.18  GB/s a second
+#   samples (MHz + a/s = active/suspended): 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a
+# C after load: gov performance cur 1000000000 target 1000000000 min 200000000 max 1000000000 rpm active control on
+# C after load clk_summary (enable prepare protect rate):
+#   scmi_spll                    0 0 0 702000000
+#   scmi_clk_gpu                 2 2 0 1000000000
+#   fb000000.gpu                 no_connection_id   
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_pvtm                 0 0 0 24000000
+#   pll_npll                     0 0 0 850000000
+#   npll                         0 0 0 850000000
+#   pll_gpll                     1 1 0 1188000000
+#   gpll                         14 23 0 1188000000
+#   clk_gpu_src                  3 3 0 198000000
+#   clk_core_gpu_pvtm            0 0 0 198000000
+#   clk_gpu_stacks               2 3 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_coregroup            2 3 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu                      2 3 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   pll_cpll                     1 1 0 1500000000
+#   cpll                         24 32 0 1500000000
+#   pll_aupll                    1 1 0 786431991
+#   aupll                        3 7 0 786431991
+#   pll_lpll                     0 0 0 816000000
+#   lpll                         0 0 0 816000000
+#   spll                         2 3 0 702000000
+#   regulator vdd_gpu_s0 850000 uV state enabled
+# C trace (first 60 events):
+#      172513.076179: rpm_resume: fb000000.gpu flags-0 cnt-1 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.076518: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.378754: regulator_set_voltage_complete: name=vdd_gpu_s0, val=850000
+#      172513.378762: clk_set_rate: scmi_clk_gpu 1000000000
+#      172513.378771: clk_set_rate_complete: scmi_clk_gpu 1000000000
+#      172513.378778: devfreq_frequency: dev_name=fb000000.gpu freq=1000000000 prev_freq=200000000 load=0
+#      172513.945088: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.947416: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.947425: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.947484: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.947580: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.948442: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.976907: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.976916: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.976960: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.977035: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172513.977865: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336317: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336366: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336397: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336426: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336455: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336516: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336548: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.336578: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      [001] d..1. 172514.336767: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.337364: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.337377: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.337385: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.337546: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.338338: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.341079: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.341083: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.341087: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.341610: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.342817: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      [001] d..1. 172514.342870: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.343109: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.343115: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.343121: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.343176: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.343370: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.344861: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      [001] d..1. 172514.344910: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.345079: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.345085: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.345088: rpm_resume: fb000000.gpu flags-4 cnt-4 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.345135: rpm_resume: fb000000.gpu flags-4 cnt-4 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.345286: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.346828: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      [001] d..1. 172514.346834: rpm_resume: fb000000.gpu flags-4 cnt-4 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.346967: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.346970: rpm_resume: fb000000.gpu flags-5 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.346971: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.347099: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.347105: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.347224: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.348817: rpm_resume: fb000000.gpu flags-4 cnt-3 dep-0 auto-0 p-0 irq-0 child-0
+#      [001] d..1. 172514.348905: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+#      172514.349026: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-0 p-0 irq-0 child-0
+## D: simple_ondemand + min_freq = 1000000000, runtime PM released
+# D pinned: gov simple_ondemand cur 1000000000 target 1000000000 min 1000000000 max 1000000000 rpm active control on
+#   samples (MHz + a/s = active/suspended): 200s 200s 200s 200s 200s 200s 200s 200s 200s 200s
+# D released, after 2 s idle: gov simple_ondemand cur 200000000 target 200000000 min 1000000000 max 1000000000 rpm suspended control auto
+#   D load: 6.76 6.98 7.01 6.95  GB/s a second
+#   samples (MHz + a/s = active/suspended): 200s 200s 200s 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 1000a 200s 200s 200s
+# D after load: gov simple_ondemand cur 200000000 target 200000000 min 1000000000 max 1000000000 rpm suspended control auto
+# D after load clk_summary (enable prepare protect rate):
+#   scmi_spll                    0 0 0 702000000
+#   scmi_clk_gpu                 0 0 0 200000000
+#   fb000000.gpu                 no_connection_id   
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_pvtm                 0 0 0 24000000
+#   pll_npll                     0 0 0 850000000
+#   npll                         0 0 0 850000000
+#   pll_gpll                     1 1 0 1188000000
+#   gpll                         13 23 0 1188000000
+#   clk_gpu_src                  0 3 0 198000000
+#   clk_core_gpu_pvtm            0 0 0 198000000
+#   clk_gpu_stacks               0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu_coregroup            0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   clk_gpu                      0 2 0 198000000
+#   gpu@fb000000                 no_connection_id   
+#   pll_cpll                     1 1 0 1500000000
+#   cpll                         24 32 0 1500000000
+#   pll_aupll                    1 1 0 786431991
+#   aupll                        3 7 0 786431991
+#   pll_lpll                     0 0 0 816000000
+#   lpll                         0 0 0 816000000
+#   spll                         2 3 0 702000000
+#   regulator vdd_gpu_s0 675000 uV state enabled
+# D trace (first 60 events):
+#      172520.004863: rpm_suspend: fb000000.gpu flags-9 cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172520.004926: rpm_suspend: fb000000.gpu flags-a cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172520.005232: clk_set_rate: scmi_clk_gpu 200000000
+#      172520.005242: clk_set_rate_complete: scmi_clk_gpu 200000000
+#      172520.005774: regulator_set_voltage_complete: name=vdd_gpu_s0, val=675000
+#      172520.005781: devfreq_frequency: dev_name=fb000000.gpu freq=200000000 prev_freq=1000000000 load=0
+#      172522.123263: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.123571: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.123599: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.123609: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.126102: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.126107: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.126110: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.126257: rpm_resume: fb000000.gpu flags-5 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.126467: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.126489: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.127322: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.127340: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.155552: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.155570: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.155578: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.155694: rpm_resume: fb000000.gpu flags-5 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.155831: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.155889: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.156721: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.156763: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.179437: regulator_set_voltage_complete: name=vdd_gpu_s0, val=850000
+#      172522.179449: clk_set_rate: scmi_clk_gpu 1000000000
+#      172522.179461: clk_set_rate_complete: scmi_clk_gpu 1000000000
+#      172522.179470: devfreq_frequency: dev_name=fb000000.gpu freq=1000000000 prev_freq=200000000 load=0
+#      172522.182777: rpm_suspend: fb000000.gpu flags-9 cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.218778: rpm_suspend: fb000000.gpu flags-9 cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.218903: rpm_suspend: fb000000.gpu flags-a cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.219441: clk_set_rate: scmi_clk_gpu 200000000
+#      172522.219452: clk_set_rate_complete: scmi_clk_gpu 200000000
+#      172522.219954: regulator_set_voltage_complete: name=vdd_gpu_s0, val=675000
+#      172522.219961: devfreq_frequency: dev_name=fb000000.gpu freq=200000000 prev_freq=1000000000 load=0
+#      172522.514185: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514532: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514586: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514589: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514621: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514650: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514680: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514718: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514749: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514800: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514863: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514879: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514936: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514942: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      [004] d..1. 172522.514951: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.514987: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.515356: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.515366: rpm_resume: fb000000.gpu flags-5 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.515376: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.515903: rpm_resume: fb000000.gpu flags-4 cnt-2 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.515983: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.516753: rpm_resume: fb000000.gpu flags-4 cnt-1 dep-0 auto-1 p-0 irq-0 child-0
+#      172522.516810: rpm_suspend: fb000000.gpu flags-d cnt-0 dep-0 auto-1 p-0 irq-0 child-0
+# dmesg (gpu, devfreq, opp, scmi, clk; last 20):
+BOARD_MALI_CLOCK_DONE
+# restored: governor simple_ondemand min 200000000 control auto

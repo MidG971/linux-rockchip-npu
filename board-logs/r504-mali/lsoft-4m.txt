@@ -1,0 +1,26 @@
+# board_mali 2026-12-12T20:59:27Z 7.3.8-edge-rockchip64 lckfb-taishanpi-4m
+# model: LCKFB TaishanPi 4M
+# mesa: mesa-opencl-icd 25.0.7-2+deb13u1;mesa-vulkan-drivers 25.0.7-2+deb13u1;
+# icd loaders: mesa.icd rusticl.icd  vulkan: broadcom_icd.json freedreno_icd.json gfxstream_vk_icd.json lvp_icd.json nouveau_icd.json panfrost_icd.json radeon_icd.json virtio_icd.json 
+# gpu driver: panthor render: by-path card0 card1 renderD128 
+# mem: MemTotal: 7771 MB MemAvailable: 7319 MB 
+# cpu governors before: /sys/devices/system/cpu/cpufreq/policy0=performance /sys/devices/system/cpu/cpufreq/policy4=performance /sys/devices/system/cpu/cpufreq/policy6=performance
+# gpu devfreq /sys/class/devfreq/fb000000.gpu: governor simple_ondemand cur 200000000 avail 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000 1000000000
+# cpu governors now: performance performance performance 
+# gpu governor now: performance cur 1000000000 runtime PM on
+# temps C: 37 37 37 38 37 37 37 
+# DDR readers pinned to cpus 4,5,6,7
+## malivk lsoft
+vk device Mali-G610 api 1.1.305 driver 0x6400007
+vk max_wg 1024 timestampPeriod_ns 0.00 maxStorageBufferRange_mb 4095
+vk memtype 0 heap 0 device_local 1 host_visible 1 coherent 1 cached 0
+vk ext external_memory_dma_buf 1 external_memory_fd 1 external_memory_host 0 shader_integer_dot_product 0 8bit_storage 1 shader_float16_int8 1
+vk using memtype 0
+vklsoft vulkan-memory units 32 rows 256 positions 3587..3842 ms 20.90 scores_per_s 1.46e+09 GBps 14.86 (2 reads + fp16 write) 8.2e9_scores_s 5.63 fp16_mismatch 1478 of 2097152 maxulp 1 ok
+vklsoft rocket-import units 32 rows 256 positions 3587..3842 ms 20.71 scores_per_s 1.47e+09 GBps 15.00 (2 reads + fp16 write) 8.2e9_scores_s 5.58 fp16_mismatch 1478 of 2097152 maxulp 1 ok
+vkdone
+# lsoft gpu clock during the run (MHz): 4x1000 
+# lsoft exit 0
+# temps C: 39 39 39 39 38 37 38 
+BOARD_MALI_DONE
+# governors restored: cpu performance performance performance gpu simple_ondemand
