@@ -1,0 +1,43 @@
+# lsoft b011d2f12b3d charsiu_run, 2026-12-12T19:46:22Z 7.3.8-edge-rockchip64 boot f66e9f63
+# v0.2.0-281-g7da031d612d8
+# model /home/gahingwoo/r466-models/Qwen3-4B-Q8_0.gguf 4280405792 bytes; fixed: CHARSIU_NO_WCACHE=1 CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=0 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU3588_LATTN=1 CHARSIU_NPU3588_LATTN_MIN=1024 CHARSIU_NPU3588_LATTN_QK=1 CHARSIU_NPU3588_LATTN_PIPE=1 CHARSIU_DIAG=1 -c 4096 -n 16 -t 4 --spec 0
+# governors:       3 performance 
+# other NPU users: none
+# mem: 7771 total, 7307 available MB; temps 45307 45307 45307 45307 44384 43461 44384 
+== REP BYTES ARM text SHA | prompt N tok in T ms | lattn: calls, refused, stage ms
+1 12513 r503 text 22808acb | prompt 3407 tok in 47672 ms | lattn 396 layer calls 0 refused ms mirror 258.8, q pack 591.0, scores 3935.6, softmax 10517.4, values 1164.5, sum 3603.6, alloc 836.6 
+1 12513 lean text 22808acb | prompt 3407 tok in 46210 ms | lattn 396 layer calls 0 refused ms mirror 257.0, q pack 585.2, scores 3396.8, softmax 10322.5, values 802.1, sum 2941.8, alloc 747.5 
+1 12513 r504 text 22808acb | prompt 3407 tok in 43745 ms | lattn 396 layer calls 0 refused ms mirror 253.9, q pack 527.2, scores 3422.8, softmax 9265.3, values 1300.3, sum 1172.1, alloc 746.0 
+1 12513 sq1 text 22808acb | prompt 3407 tok in 41346 ms | lattn 396 layer calls 0 refused ms mirror 244.4, q pack 506.8, scores 3197.3, softmax 9228.1, values 1289.0, sum 1048.9, alloc 705.7 
+1 12513 sq2 text 22808acb | prompt 3407 tok in 42542 ms | lattn 396 layer calls 0 refused ms mirror 261.8, q pack 533.3, scores 3304.2, softmax 8655.2, values 1310.1, sum 1078.3, alloc 731.9 
+1 12513 pf0 text 22808acb | prompt 3407 tok in 44288 ms | lattn 396 layer calls 0 refused ms mirror 275.7, q pack 518.7, scores 3297.5, softmax 10678.7, values 1493.6, sum 1055.6, alloc 843.5 
+# temps 43461 43461 43461 44384 42538 42538 42538 
+1 13930 r503 text a5b38d61 | prompt 3842 tok in 55065 ms | lattn 432 layer calls 0 refused ms mirror 309.4, q pack 649.2, scores 4259.0, softmax 12821.7, values 1013.0, sum 4034.3, alloc 865.2 
+1 13930 lean text a5b38d61 | prompt 3842 tok in 54130 ms | lattn 432 layer calls 0 refused ms mirror 303.4, q pack 603.7, scores 4108.7, softmax 12872.6, values 1064.1, sum 3586.2, alloc 866.5 
+1 13930 r504 text a5b38d61 | prompt 3842 tok in 51418 ms | lattn 432 layer calls 0 refused ms mirror 296.2, q pack 606.0, scores 4304.0, softmax 11564.9, values 1991.0, sum 1071.6, alloc 865.4 
+1 13930 sq1 text a5b38d61 | prompt 3842 tok in 52657 ms | lattn 432 layer calls 0 refused ms mirror 290.5, q pack 559.6, scores 4066.0, softmax 11700.8, values 1833.6, sum 1058.9, alloc 1132.1 
+1 13930 sq2 text a5b38d61 | prompt 3842 tok in 48859 ms | lattn 432 layer calls 0 refused ms mirror 300.3, q pack 593.0, scores 4171.0, softmax 10617.5, values 1783.3, sum 1037.9, alloc 953.9 
+1 13930 pf0 text a5b38d61 | prompt 3842 tok in 50039 ms | lattn 432 layer calls 0 refused ms mirror 276.7, q pack 581.1, scores 3902.6, softmax 13038.3, values 1638.4, sum 1013.3, alloc 810.2 
+# temps 43461 44384 44384 44384 42538 42538 42538 
+2 12513 r503 text 22808acb | prompt 3407 tok in 44616 ms | lattn 396 layer calls 0 refused ms mirror 245.1, q pack 527.0, scores 3261.4, softmax 10140.9, values 668.9, sum 3297.3, alloc 712.4 
+2 12513 lean text 22808acb | prompt 3407 tok in 44082 ms | lattn 396 layer calls 0 refused ms mirror 241.4, q pack 490.9, scores 3319.6, softmax 10192.2, values 705.9, sum 2846.7, alloc 1000.3 
+2 12513 r504 text 22808acb | prompt 3407 tok in 43585 ms | lattn 396 layer calls 0 refused ms mirror 303.8, q pack 544.6, scores 3486.7, softmax 9206.0, values 1307.2, sum 1151.2, alloc 958.6 
+2 12513 sq1 text 22808acb | prompt 3407 tok in 43846 ms | lattn 396 layer calls 0 refused ms mirror 283.9, q pack 526.2, scores 3409.0, softmax 9360.6, values 1412.2, sum 1136.2, alloc 893.9 
+2 12513 sq2 text 22808acb | prompt 3407 tok in 41390 ms | lattn 396 layer calls 0 refused ms mirror 241.8, q pack 485.5, scores 3265.8, softmax 8606.1, values 1285.1, sum 1053.1, alloc 730.0 
+2 12513 pf0 text 22808acb | prompt 3407 tok in 44417 ms | lattn 396 layer calls 0 refused ms mirror 246.2, q pack 533.9, scores 3509.7, softmax 10617.4, values 1642.8, sum 1061.5, alloc 922.0 
+# temps 44384 44384 44384 44384 43461 42538 42538 
+2 13930 r503 text a5b38d61 | prompt 3842 tok in 53632 ms | lattn 432 layer calls 0 refused ms mirror 281.8, q pack 585.4, scores 4359.2, softmax 12771.1, values 896.2, sum 4018.2, alloc 873.0 
+2 13930 lean text a5b38d61 | prompt 3842 tok in 54593 ms | lattn 432 layer calls 0 refused ms mirror 311.5, q pack 602.5, scores 4136.9, softmax 12900.7, values 955.2, sum 3522.4, alloc 854.2 
+2 13930 r504 text a5b38d61 | prompt 3842 tok in 51678 ms | lattn 432 layer calls 0 refused ms mirror 295.7, q pack 619.0, scores 4293.5, softmax 11580.1, values 1911.7, sum 1087.5, alloc 980.9 
+2 13930 sq1 text a5b38d61 | prompt 3842 tok in 51840 ms | lattn 432 layer calls 0 refused ms mirror 323.2, q pack 600.6, scores 4275.8, softmax 11590.5, values 1924.4, sum 1008.4, alloc 1119.0 
+2 13930 sq2 text a5b38d61 | prompt 3842 tok in 51023 ms | lattn 432 layer calls 0 refused ms mirror 291.2, q pack 605.1, scores 4278.9, softmax 10683.9, values 1843.4, sum 1025.3, alloc 1006.9 
+2 13930 pf0 text a5b38d61 | prompt 3842 tok in 53166 ms | lattn 432 layer calls 0 refused ms mirror 294.5, q pack 703.6, scores 4444.2, softmax 13332.4, values 2138.0, sum 1034.4, alloc 918.2 
+# temps 44384 44384 44384 44384 42538 41615 42538 
+#       2 charsiu: rk3588 NPU long-prompt attention: key blocks of 512 positions, 256-row tasks, scores 512 positions a task, q . k in 128 columns (QK 1), from a context of 1024; the mirror takes 648 MB at 4096 positions; softmax and sum r503 (LATTN_SOFT 0, SQ 4, PF 8), end-of-call syncs off (LATTN_LEAN)
+#       2 charsiu: rk3588 NPU long-prompt attention: key blocks of 512 positions, 256-row tasks, scores 512 positions a task, q . k in 128 columns (QK 1), from a context of 1024; the mirror takes 648 MB at 4096 positions; softmax and sum r503 (LATTN_SOFT 0, SQ 4, PF 8), end-of-call syncs on (LATTN_LEAN)
+#       2 charsiu: rk3588 NPU long-prompt attention: key blocks of 512 positions, 256-row tasks, scores 512 positions a task, q . k in 128 columns (QK 1), from a context of 1024; the mirror takes 648 MB at 4096 positions; softmax and sum r504 (LATTN_SOFT 1, SQ 1, PF 0), end-of-call syncs off (LATTN_LEAN)
+#       2 charsiu: rk3588 NPU long-prompt attention: key blocks of 512 positions, 256-row tasks, scores 512 positions a task, q . k in 128 columns (QK 1), from a context of 1024; the mirror takes 648 MB at 4096 positions; softmax and sum r504 (LATTN_SOFT 1, SQ 2, PF 8), end-of-call syncs off (LATTN_LEAN)
+#       2 charsiu: rk3588 NPU long-prompt attention: key blocks of 512 positions, 256-row tasks, scores 512 positions a task, q . k in 128 columns (QK 1), from a context of 1024; the mirror takes 648 MB at 4096 positions; softmax and sum r504 (LATTN_SOFT 1, SQ 4, PF 0), end-of-call syncs off (LATTN_LEAN)
+#       2 charsiu: rk3588 NPU long-prompt attention: key blocks of 512 positions, 256-row tasks, scores 512 positions a task, q . k in 128 columns (QK 1), from a context of 1024; the mirror takes 648 MB at 4096 positions; softmax and sum r504 (LATTN_SOFT 1, SQ 4, PF 8), end-of-call syncs off (LATTN_LEAN)
+LSOFTDONE
+R506DONE

@@ -1,0 +1,33 @@
+# cpushare-3576 2026-12-12T19:37:43Z 7.3.5-edge-rockchip64 v0.2.0-281-gbb736b44bea0
+# governor ondemand npu ?
+Qwen3-0.6B-Q8_0 f0 rep1 rc=0 text b399909b | gen 128 tok in 4619 ms, 27.71 tok/s | 60->66C | refused-batched 0 | no share
+Qwen3-0.6B-Q8_0 p03 rep1 rc=0 text 67857538 | gen 128 tok in 4655 ms, 27.50 tok/s | 60->69C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.030, pool on, 4 threads): 156800 rows in 4900 calls, 342.7 ms, 2.185 us a row, 70 us a call
+Qwen3-0.6B-Q8_0 p06 rep1 rc=0 text 0956e539 | gen 128 tok in 4699 ms, 27.24 tok/s | 62->71C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 313600 rows in 4900 calls, 533.8 ms, 1.702 us a row, 109 us a call
+Qwen3-0.6B-Q8_0 p10 rep1 rc=0 text 45efba80 | gen 128 tok in 4661 ms, 27.46 tok/s | 63->71C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.100, pool on, 4 threads): 548800 rows in 4900 calls, 631.0 ms, 1.150 us a row, 129 us a call
+Qwen3-0.6B-Q8_0 s06 rep1 rc=0 text 0956e539 | gen 128 tok in 4901 ms, 26.12 tok/s | 64->72C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool off, 4 threads): 313600 rows in 4900 calls, 942.5 ms, 3.005 us a row, 192 us a call
+Qwen3-0.6B-Q8_0 h06 rep1 rc=0 text 0956e539 | gen 128 tok in 4637 ms, 27.60 tok/s | 64->72C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 313600 rows in 4900 calls, 455.5 ms, 1.452 us a row, 93 us a call
+Qwen3-0.6B-Q8_0 f0 rep2 rc=0 text b399909b | gen 128 tok in 4560 ms, 28.07 tok/s | 64->72C | refused-batched 0 | no share
+Qwen3-0.6B-Q8_0 p03 rep2 rc=0 text 67857538 | gen 128 tok in 4680 ms, 27.35 tok/s | 64->73C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.030, pool on, 4 threads): 156800 rows in 4900 calls, 381.5 ms, 2.433 us a row, 78 us a call
+Qwen3-0.6B-Q8_0 p06 rep2 rc=0 text 0956e539 | gen 128 tok in 4698 ms, 27.24 tok/s | 64->73C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 313600 rows in 4900 calls, 506.6 ms, 1.615 us a row, 103 us a call
+Qwen3-0.6B-Q8_0 p10 rep2 rc=0 text 45efba80 | gen 128 tok in 4647 ms, 27.55 tok/s | 65->73C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.100, pool on, 4 threads): 548800 rows in 4900 calls, 641.7 ms, 1.169 us a row, 131 us a call
+Qwen3-0.6B-Q8_0 s06 rep2 rc=0 text 0956e539 | gen 128 tok in 4885 ms, 26.20 tok/s | 64->72C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool off, 4 threads): 313600 rows in 4900 calls, 938.9 ms, 2.994 us a row, 192 us a call
+Qwen3-0.6B-Q8_0 h06 rep2 rc=0 text 0956e539 | gen 128 tok in 4642 ms, 27.58 tok/s | 65->73C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 313600 rows in 4900 calls, 453.6 ms, 1.446 us a row, 93 us a call
+Qwen3-1.7B-Q8_0 f0 rep1 rc=0 text 2cefba04 | gen 128 tok in 8737 ms, 14.65 tok/s | 64->72C | refused-batched 0 | no share
+Qwen3-1.7B-Q8_0 p03 rep1 rc=0 text 2cefba04 | gen 128 tok in 9006 ms, 14.21 tok/s | 64->76C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.030, pool on, 4 threads): 2508800 rows in 16688 calls, 2748.7 ms, 1.096 us a row, 165 us a call
+Qwen3-1.7B-Q8_0 p06 rep1 rc=0 text 2cefba04 | gen 128 tok in 8882 ms, 14.41 tok/s | 64->76C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 5017600 rows in 16688 calls, 4663.4 ms, 0.929 us a row, 279 us a call
+Qwen3-1.7B-Q8_0 p10 rep1 rc=0 text 2cefba04 | gen 128 tok in 10151 ms, 12.61 tok/s | 65->77C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.100, pool on, 4 threads): 8216320 rows in 16688 calls, 7317.8 ms, 0.891 us a row, 439 us a call
+Qwen3-1.7B-Q8_0 s06 rep1 rc=0 text 2cefba04 | gen 128 tok in 14483 ms, 8.84 tok/s | 65->73C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool off, 4 threads): 5017600 rows in 16688 calls, 12272.4 ms, 2.446 us a row, 735 us a call
+Qwen3-1.7B-Q8_0 h06 rep1 rc=0 text 2cefba04 | gen 128 tok in 8927 ms, 14.34 tok/s | 64->76C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 6194080 rows in 16817 calls, 5471.8 ms, 0.883 us a row, 325 us a call
+Qwen3-1.7B-Q8_0 f0 rep2 rc=0 text 2cefba04 | gen 128 tok in 8720 ms, 14.68 tok/s | 64->75C | refused-batched 0 | no share
+Qwen3-1.7B-Q8_0 p03 rep2 rc=0 text 2cefba04 | gen 128 tok in 9004 ms, 14.22 tok/s | 65->76C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.030, pool on, 4 threads): 2508800 rows in 16688 calls, 2736.8 ms, 1.091 us a row, 164 us a call
+Qwen3-1.7B-Q8_0 p06 rep2 rc=0 text 2cefba04 | gen 128 tok in 8912 ms, 14.36 tok/s | 64->76C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 5017600 rows in 16688 calls, 4700.8 ms, 0.937 us a row, 282 us a call
+Qwen3-1.7B-Q8_0 p10 rep2 rc=0 text 2cefba04 | gen 128 tok in 10083 ms, 12.69 tok/s | 64->77C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.100, pool on, 4 threads): 8216320 rows in 16688 calls, 7250.1 ms, 0.882 us a row, 434 us a call
+Qwen3-1.7B-Q8_0 s06 rep2 rc=0 text 2cefba04 | gen 128 tok in 14496 ms, 8.83 tok/s | 64->73C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool off, 4 threads): 5017600 rows in 16688 calls, 12296.1 ms, 2.451 us a row, 737 us a call
+Qwen3-1.7B-Q8_0 h06 rep2 rc=0 text 2cefba04 | gen 128 tok in 8961 ms, 14.28 tok/s | 64->76C | refused-batched 1 | CPU share (CHARSIU_NPU_CPU_FRAC 0.060, pool on, 4 threads): 6194080 rows in 16817 calls, 5569.8 ms, 0.899 us a row, 331 us a call
+# the NPU's own rate beside the price lines, from each model's last f0 arm
+f0-Qwen3-0.6B-Q8_0.err: us a call = 49 + 9.1 a task + 111.2 a MB (both on the busier core), so of 2460 ms in the hardware path 489 ms is per call, 143 ms is per task and 1828 ms is the weights at 17.15 GB/s across 2 cores
+f0-Qwen3-0.6B-Q8_0.err: rk3576 NPU staged: 4558 ms (quantise 1646, pack and upload 2873, prewarm 9, the rest 30)
+f0-Qwen3-1.7B-Q8_0.err: us a call = 74 + 12.1 a task + 111.3 a MB (both on the busier core), so of 7618 ms in the hardware path 1064 ms is per call, 418 ms is per task and 6136 ms is the weights at 18.09 GB/s across 2 cores
+f0-Qwen3-1.7B-Q8_0.err: rk3576 NPU staged: 10670 ms (quantise 5510, pack and upload 5108, prewarm 9, the rest 43)
+CPUSHARE3576DONE
+R507DONE
