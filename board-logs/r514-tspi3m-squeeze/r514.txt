@@ -1,0 +1,88 @@
+# squeeze-3576 2026-12-12T22:31:23Z 7.3.5-edge-rockchip64 v0.2.0-286-gdd26f3a788f2
+# governor ondemand
+== A. startup: weight cache off / cold / warm (text must match)
+A Qwen3-0.6B-Q8_0 off rep1 rc=0 text bf1845ab | load 6569 ms | staging 6364 ms | gen 32 tok in 1132 ms, 28.26 tok/s | 59->66C
+    rk3576 NPU staged: 6379 ms (quantise 3424, pack and upload 2915, prewarm 10, the rest 30)
+    pack and upload, by part: 624 buffer objects in 281 ms (0.45 ms each), packing 804 ms, the weight copy 315 ms, coefficients 68 ms, register streams 5 ms
+A Qwen3-0.6B-Q8_0 cold rep1 rc=0 text bf1845ab | load 116 ms | staging 4858 ms | gen 32 tok in 1115 ms, 28.69 tok/s | 60->67C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-0.6B-Q8_0.gguf.wq, writing
+    rk3576 NPU staged: 4873 ms (quantise 1957, pack and upload 2876, prewarm 9, the rest 30)
+    pack and upload, by part: 624 buffer objects in 262 ms (0.42 ms each), packing 801 ms, the weight copy 309 ms, coefficients 69 ms, register streams 4 ms
+A Qwen3-0.6B-Q8_0 warm rep1 rc=0 text bf1845ab | load 117 ms | staging 3409 ms | gen 32 tok in 1147 ms, 27.91 tok/s | 60->68C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-0.6B-Q8_0.gguf.wq, reading
+    rk3576 NPU staged: 3424 ms (quantise 496, pack and upload 2886, prewarm 9, the rest 32)
+    pack and upload, by part: 624 buffer objects in 266 ms (0.43 ms each), packing 802 ms, the weight copy 312 ms, coefficients 69 ms, register streams 5 ms
+A Qwen3-1.7B-Q8_0 off rep1 rc=0 text 9e740b8c | load 14736 ms | staging 14441 ms | gen 32 tok in 2154 ms, 14.86 tok/s | 61->71C
+    rk3576 NPU staged: 14457 ms (quantise 9181, pack and upload 5220, prewarm 10, the rest 47)
+    pack and upload, by part: 1626 buffer objects in 944 ms (0.58 ms each), packing 2910 ms, the weight copy 1115 ms, coefficients 196 ms, register streams 12 ms
+A Qwen3-1.7B-Q8_0 cold rep1 rc=0 text 9e740b8c | load 100 ms | staging 12914 ms | gen 32 tok in 2242 ms, 14.28 tok/s | 63->72C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-1.7B-Q8_0.gguf.wq, writing
+    rk3576 NPU staged: 12929 ms (quantise 7696, pack and upload 5180, prewarm 9, the rest 44)
+    pack and upload, by part: 1626 buffer objects in 894 ms (0.55 ms each), packing 2884 ms, the weight copy 1109 ms, coefficients 192 ms, register streams 12 ms
+A Qwen3-1.7B-Q8_0 warm rep1 rc=0 text 9e740b8c | load 112 ms | staging 7713 ms | gen 32 tok in 2205 ms, 14.51 tok/s | 64->72C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-1.7B-Q8_0.gguf.wq, reading
+    rk3576 NPU staged: 7729 ms (quantise 2550, pack and upload 5127, prewarm 9, the rest 43)
+    pack and upload, by part: 1626 buffer objects in 885 ms (0.54 ms each), packing 2907 ms, the weight copy 1083 ms, coefficients 194 ms, register streams 12 ms
+A Qwen3-0.6B-Q8_0 off rep2 rc=0 text bf1845ab | load 120 ms | staging 6154 ms | gen 32 tok in 1136 ms, 28.18 tok/s | 64->71C
+    rk3576 NPU staged: 6169 ms (quantise 3245, pack and upload 2887, prewarm 9, the rest 29)
+    pack and upload, by part: 624 buffer objects in 254 ms (0.41 ms each), packing 811 ms, the weight copy 310 ms, coefficients 69 ms, register streams 4 ms
+A Qwen3-0.6B-Q8_0 cold rep2 rc=0 text bf1845ab | load 103 ms | staging 4767 ms | gen 32 tok in 1117 ms, 28.66 tok/s | 64->72C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-0.6B-Q8_0.gguf.wq, writing
+    rk3576 NPU staged: 4782 ms (quantise 1864, pack and upload 2879, prewarm 10, the rest 29)
+    pack and upload, by part: 624 buffer objects in 256 ms (0.41 ms each), packing 804 ms, the weight copy 312 ms, coefficients 69 ms, register streams 4 ms
+A Qwen3-0.6B-Q8_0 warm rep2 rc=0 text bf1845ab | load 116 ms | staging 3081 ms | gen 32 tok in 1116 ms, 28.68 tok/s | 65->72C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-0.6B-Q8_0.gguf.wq, reading
+    rk3576 NPU staged: 3096 ms (quantise 186, pack and upload 2871, prewarm 9, the rest 29)
+    pack and upload, by part: 624 buffer objects in 252 ms (0.40 ms each), packing 803 ms, the weight copy 312 ms, coefficients 68 ms, register streams 4 ms
+A Qwen3-1.7B-Q8_0 off rep2 rc=0 text 9e740b8c | load 99 ms | staging 12080 ms | gen 32 tok in 2156 ms, 14.84 tok/s | 64->73C
+    rk3576 NPU staged: 12096 ms (quantise 6923, pack and upload 5118, prewarm 9, the rest 45)
+    pack and upload, by part: 1626 buffer objects in 867 ms (0.53 ms each), packing 2891 ms, the weight copy 1114 ms, coefficients 192 ms, register streams 12 ms
+A Qwen3-1.7B-Q8_0 cold rep2 rc=0 text 9e740b8c | load 102 ms | staging 15065 ms | gen 32 tok in 2182 ms, 14.67 tok/s | 64->73C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-1.7B-Q8_0.gguf.wq, writing
+    rk3576 NPU staged: 15080 ms (quantise 9946, pack and upload 5081, prewarm 9, the rest 45)
+    pack and upload, by part: 1626 buffer objects in 855 ms (0.53 ms each), packing 2889 ms, the weight copy 1093 ms, coefficients 191 ms, register streams 12 ms
+A Qwen3-1.7B-Q8_0 warm rep2 rc=0 text 9e740b8c | load 101 ms | staging 7049 ms | gen 32 tok in 2211 ms, 14.47 tok/s | 64->73C
+    weight cache /home/gahingwoo/squeeze-3576/xdg/charsiu/Qwen3-1.7B-Q8_0.gguf.wq, reading
+    rk3576 NPU staged: 7065 ms (quantise 1837, pack and upload 5177, prewarm 9, the rest 43)
+    pack and upload, by part: 1626 buffer objects in 873 ms (0.54 ms each), packing 2950 ms, the weight copy 1107 ms, coefficients 191 ms, register streams 12 ms
+    total 1198396
+    drwxr-xr-x 2 gahingwoo gahingwoo      4096 Dec 13 11:34 .
+    drwxrwxr-x 3 gahingwoo gahingwoo      4096 Dec 13 11:31 ..
+    -rw-rw-r-- 1 gahingwoo gahingwoo        54 Dec 13 11:31 Qwen3-0.6B-Q8_0.gguf.md5
+    -rw-rw-r-- 1 gahingwoo gahingwoo 357261960 Dec 13 11:33 Qwen3-0.6B-Q8_0.gguf.wq
+    -rw-rw-r-- 1 gahingwoo gahingwoo        55 Dec 13 11:32 Qwen3-1.7B-Q8_0.gguf.md5
+    -rw-rw-r-- 1 gahingwoo gahingwoo 869869704 Dec 13 11:35 Qwen3-1.7B-Q8_0.gguf.wq
+== B. Qwen3-0.6B-Q8_0 int8 mix specs: decode, ppl, chat
+B decode def rep1 rc=0 text b399909b | gen 128 tok in 4649 ms, 27.53 tok/s | 64->72C | eight bits on 0-6:ffn_down,14-27:attn
+B decode none rep1 rc=0 text 9a155171 | gen 128 tok in 4124 ms, 31.04 tok/s | 64->72C | 
+B decode kv rep1 rc=0 text 2d32bd82 | gen 128 tok in 4908 ms, 26.08 tok/s | 64->72C | 
+B decode down rep1 rc=0 text 68dfeb97 | gen 128 tok in 4204 ms, 30.45 tok/s | 64->72C | 
+B decode half rep1 rc=0 text bfcf7794 | gen 128 tok in 4401 ms, 29.09 tok/s | 64->72C | 
+B decode def rep2 rc=0 text b399909b | gen 128 tok in 4546 ms, 28.15 tok/s | 65->73C | eight bits on 0-6:ffn_down,14-27:attn
+B decode none rep2 rc=0 text 9a155171 | gen 128 tok in 4058 ms, 31.54 tok/s | 64->73C | 
+B decode kv rep2 rc=0 text 2d32bd82 | gen 128 tok in 4892 ms, 26.17 tok/s | 64->72C | 
+B decode down rep2 rc=0 text 68dfeb97 | gen 128 tok in 4174 ms, 30.66 tok/s | 64->73C | 
+B decode half rep2 rc=0 text bfcf7794 | gen 128 tok in 4361 ms, 29.35 tok/s | 64->73C | 
+B ppl def ppl 34.6116  over 255 fnv64 f4d6b599b6f760fa
+B ppl none ppl 38.7422  over 255 fnv64 795b411ca6a624ad
+B ppl kv ppl 36.3084  over 255 fnv64 ed05a31a47ed2b1e
+B ppl down ppl 37.0006  over 255 fnv64 7ea4db86f598ca49
+B ppl half ppl 37.1884  over 255 fnv64 e835d30169a822c1
+B chat def chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 290 s
+    MISS  sampled sub         no answer (wanted 1 of 9|nine, found 0)
+B chat none chat_quality: 26/30 passed, 0 broken, 4 missed the answer (allowed 2), 272 s
+    MISS  greedy  sub         no answer (wanted 1 of 9|nine, found 0)
+    MISS  greedy  merci       no answer (wanted 1 of merci, found 0)
+    MISS  sampled add         no answer (wanted 1 of 4|four, found 0)
+    MISS  sampled sub         no answer (wanted 1 of 9|nine, found 0)
+B chat kv chat_quality: 27/30 passed, 0 broken, 3 missed the answer (allowed 2), 301 s
+    MISS  greedy  sub         no answer (wanted 1 of 9|nine, found 0)
+    MISS  sampled add         no answer (wanted 1 of 4|four, found 0)
+    MISS  sampled merci       no answer (wanted 1 of merci, found 0)
+B chat down chat_quality: 28/30 passed, 0 broken, 2 missed the answer (allowed 2), 277 s
+    MISS  greedy  mul         no answer (wanted 1 of 56|fifty-six|fifty six, found 0)
+    MISS  sampled sub         no answer (wanted 1 of 9|nine, found 0)
+B chat half chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 299 s
+    MISS  greedy  sub         no answer (wanted 1 of 9|nine, found 0)
+SQUEEZE3576DONE
+R514DONE
