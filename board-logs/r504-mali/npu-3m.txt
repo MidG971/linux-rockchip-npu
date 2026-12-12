@@ -1,0 +1,23 @@
+# board_mali 2026-12-12T19:22:11Z 7.3.5-edge-rockchip64 lckfb-taishanpi-3m
+# model: LCKFB TaishanPi 3M
+# mesa: mesa-libclc 22.1.8.3-0+armbian1~resolute;mesa-opencl-icd 27.0.0~git202610251245.e737139f66-2+armbian1~resolute;mesa-vulkan-drivers 27.0.0~git202610251245.e737139f66-2+armbian1~resolute;
+# icd loaders: rusticl.icd  vulkan: asahi_icd.json broadcom_icd.json freedreno_icd.json gfxstream_vk_icd.json intel_icd.json lvp_icd.json nouveau_icd.json panfrost_icd.json powervr_mesa_icd.json radeon_icd.json virtio_icd.json 
+# gpu driver: panfrost render: by-path card0 card1 renderD128 
+# mem: MemTotal: 3913 MB MemAvailable: 3505 MB 
+# cpu governors before: /sys/devices/system/cpu/cpufreq/policy0=ondemand /sys/devices/system/cpu/cpufreq/policy4=ondemand
+# gpu devfreq /sys/class/devfreq/27800000.gpu: governor simple_ondemand cur 200000000 avail 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000
+# cpu governors now: performance performance 
+# gpu governor now: performance cur 900000000 runtime PM on
+# temps C: 60 60 61 60 58 61 
+# DDR readers pinned to cpus 4,5,6,7
+## NPU decode alone (A) / beside the GPU loop (B), 2 pairs + A
+# A0: [first 128 tok 14.89 tok/s, last 128 tok 14.22 tok/s, board 77 -> 77 C, cpu 2208 MHz under load]
+# B0: [first 128 tok 14.36 tok/s, last 128 tok 13.81 tok/s, board 84 -> 87 C, cpu 2208 MHz under load]
+# B0 GPU loop GB/s a second: 2.29 2.32 2.36 2.20 2.23 2.34 2.35 2.35 2.35 2.33 2.33 2.32 2.33 2.34 2.34 2.34 2.28 2.31 1.90 1.71 1.80 1.81 1.80 1.78 1.77 1.78 1.78 1.79 1.79 1.78 1.79 1.79 1.79 1.80 1.79 1.79 2.17 
+# A1: [first 128 tok 14.57 tok/s, last 128 tok 13.24 tok/s, board 82 -> 84 C, cpu 2208 MHz under load]
+# B1: [first 128 tok 13.57 tok/s, last 128 tok 12.97 tok/s, board 87 -> 88 C, cpu 1608 MHz under load]
+# B1 GPU loop GB/s a second: 2.26 2.29 2.34 2.34 2.32 2.31 2.28 2.25 2.25 2.24 2.21 2.13 2.14 2.13 2.09 2.21 2.08 2.04 2.11 1.74 1.72 1.78 1.79 1.80 1.76 1.74 1.73 1.75 1.75 1.73 1.73 1.73 1.70 1.72 1.73 1.75 1.74 1.83 
+# A2: [first 128 tok 14.46 tok/s, last 128 tok 13.63 tok/s, board 83 -> 85 C, cpu 2016 MHz under load]
+BOARD_MALI_DONE
+# governors restored: cpu ondemand ondemand gpu simple_ondemand
+NPU3MDONE

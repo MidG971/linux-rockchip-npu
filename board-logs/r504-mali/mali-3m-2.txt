@@ -1,0 +1,166 @@
+# board_mali 2026-12-12T19:16:39Z 7.3.5-edge-rockchip64 lckfb-taishanpi-3m
+# model: LCKFB TaishanPi 3M
+# mesa: mesa-libclc 22.1.8.3-0+armbian1~resolute;mesa-opencl-icd 27.0.0~git202610251245.e737139f66-2+armbian1~resolute;mesa-vulkan-drivers 27.0.0~git202610251245.e737139f66-2+armbian1~resolute;
+# icd loaders: rusticl.icd  vulkan: asahi_icd.json broadcom_icd.json freedreno_icd.json gfxstream_vk_icd.json intel_icd.json lvp_icd.json nouveau_icd.json panfrost_icd.json powervr_mesa_icd.json radeon_icd.json virtio_icd.json 
+# gpu driver: panfrost render: by-path card0 card1 renderD128 
+# mem: MemTotal: 3913 MB MemAvailable: 3518 MB 
+# cpu governors before: /sys/devices/system/cpu/cpufreq/policy0=ondemand /sys/devices/system/cpu/cpufreq/policy4=ondemand
+# gpu devfreq /sys/class/devfreq/27800000.gpu: governor simple_ondemand cur 200000000 avail 200000000 300000000 400000000 500000000 600000000 700000000 800000000 900000000
+# cpu governors now: performance performance 
+# gpu governor now: performance cur 900000000 runtime PM on
+# temps C: 60 60 61 60 58 61 
+## malibench (OpenCL, rusticl)
+info device Mali-G52 r1 MC3 (Panfrost)
+info version OpenCL 3.0 
+info driver 27.0.0~git202610251245.e737139f66-2+armbian1~resolute
+info compute_units 3
+info max_clock_mhz 800
+info global_mem_mb 1956
+info max_alloc_mb 1956
+info local_mem_kb 32
+info max_wg 256
+info host_unified_memory 1
+info svm_caps 0x0 (coarse 0 fine 0 system 0 atomics 0)
+info extensions cl_khr_byte_addressable_store cl_khr_create_command_queue cl_khr_expect_assume cl_khr_extended_bit_ops cl_khr_extended_versioning cl_khr_global_int32_base_atomics cl_khr_global_int32_extended_atomics cl_khr_il_program cl_khr_local_int32_base_atomics cl_khr_local_int32_extended_atomics cl_khr_integer_dot_product cl_khr_spirv_no_integer_wrap_decoration cl_khr_spirv_queries cl_khr_suggested_local_work_size cl_ext_immutable_memory_objects cl_khr_spirv_linkonce_odr cl_khr_fp16 cl_khr_kernel_clock cl_khr_3d_image_writes cl_khr_depth_images cl_ext_image_unorm_int_2_101010 cl_khr_priority_hints
+info import_dma_buf no
+dispatch build_ms 234.9
+dispatch empty_finish_us p10 777.9 med 929.0 p90 1135.5
+dispatch empty_spin_us p10 607.0 med 671.4 p90 945.9
+dispatch empty_device_us p10 227.2 med 234.2 p90 247.3
+dispatch chain N 1 total_us med 720.1 per_kernel_us 720.1
+dispatch chain N 4 total_us med 2092.7 per_kernel_us 523.2
+dispatch chain N 16 total_us med 7677.1 per_kernel_us 479.8
+dispatch chain N 64 total_us med 29065.9 per_kernel_us 454.2
+dispatch chain N 150 total_us med 69535.6 per_kernel_us 463.6
+dispatch chain N 300 total_us med 139046.7 per_kernel_us 463.5
+mv int8 K 2560 N 9728 L 64 RPW 1 call_us 6320.2 GBps 3.94 queued_us 6032.2 GBps_q 4.13 ok (0 bad)
+mv int8 K 2560 N 9728 L 128 RPW 1 call_us 8448.0 GBps 2.95 queued_us 8122.9 GBps_q 3.07 ok (0 bad)
+mv int8 K 2560 N 9728 L 256 RPW 1 call_us 12791.8 GBps 1.95 queued_us 12705.0 GBps_q 1.96 ok (0 bad)
+mv int8 K 2560 N 9728 L 64 RPW 4 call_us 5601.3 GBps 4.45 queued_us 5102.5 GBps_q 4.88 ok (0 bad)
+mv int8 K 2560 N 9728 L 128 RPW 4 call_us 5992.4 GBps 4.16 queued_us 5440.4 GBps_q 4.58 ok (0 bad)
+mv int8 K 2560 N 9728 L 64 RPW 16 call_us 5372.0 GBps 4.64 queued_us 4881.7 GBps_q 5.10 ok (0 bad)
+mv int8 K 2560 N 9728 L 128 RPW 32 call_us 5353.6 GBps 4.65 queued_us 4848.4 GBps_q 5.14 ok (0 bad)
+mv int8 K 2560 N 9728 L 64 RPW 64 call_us 6848.1 GBps 3.64 queued_us 6372.6 GBps_q 3.91 ok (0 bad)
+mv int8 K 2560 N 9728 L 128 RPW 128 call_us 6924.0 GBps 3.60 queued_us 6384.8 GBps_q 3.90 ok (0 bad)
+mv int4 K 2560 N 9728 L 64 RPW 1 call_us 8661.2 GBps 1.53 queued_us 8071.3 GBps_q 1.64 ok maxerr_rel_rms 5.15e-07 (0 bad)
+mv int4 K 2560 N 9728 L 128 RPW 1 call_us 10280.5 GBps 1.29 queued_us 9971.3 GBps_q 1.33 ok maxerr_rel_rms 4.98e-07 (0 bad)
+mv int4 K 2560 N 9728 L 256 RPW 1 call_us 16064.4 GBps 0.82 queued_us 15745.1 GBps_q 0.84 ok maxerr_rel_rms 4.98e-07 (0 bad)
+mv int4 K 2560 N 9728 L 64 RPW 4 call_us 6301.6 GBps 2.10 queued_us 5776.1 GBps_q 2.29 ok maxerr_rel_rms 4.18e-07 (0 bad)
+mv int4 K 2560 N 9728 L 128 RPW 4 call_us 6829.8 GBps 1.94 queued_us 6284.3 GBps_q 2.11 ok maxerr_rel_rms 5.15e-07 (0 bad)
+mv int4 K 2560 N 9728 L 64 RPW 16 call_us 5724.6 GBps 2.31 queued_us 5136.5 GBps_q 2.58 ok maxerr_rel_rms 4.98e-07 (0 bad)
+mv int4 K 2560 N 9728 L 128 RPW 32 call_us 5664.8 GBps 2.34 queued_us 5105.3 GBps_q 2.59 ok maxerr_rel_rms 4.98e-07 (0 bad)
+mv int4 K 2560 N 9728 L 64 RPW 64 call_us 7771.6 GBps 1.70 queued_us 7203.8 GBps_q 1.84 ok maxerr_rel_rms 1.24e-06 (0 bad)
+mv int4 K 2560 N 9728 L 128 RPW 128 call_us 7759.9 GBps 1.70 queued_us 7220.3 GBps_q 1.83 ok maxerr_rel_rms 1.24e-06 (0 bad)
+mv best int8 L 128 RPW 32, int4 L 128 RPW 32, build_ms_total 1701
+mv int8 K 9728 N 2560 L 128 RPW 32 call_us 5781.5 GBps 4.31 queued_us 5433.9 GBps_q 4.58 ok (0 bad)
+mv int4 K 9728 N 2560 L 128 RPW 32 call_us 6003.2 GBps 2.20 queued_us 5624.0 GBps_q 2.35 ok maxerr_rel_rms 7.16e-07 (0 bad)
+mv int8 K 2560 N 4096 L 128 RPW 32 call_us 2773.5 GBps 3.78 queued_us 2599.0 GBps_q 4.03 ok (0 bad)
+mv int4 K 2560 N 4096 L 128 RPW 32 call_us 2991.1 GBps 1.86 queued_us 2693.3 GBps_q 2.07 ok maxerr_rel_rms 4.25e-07 (0 bad)
+mv int8 K 2560 N 2432 L 128 RPW 32 call_us 2029.2 GBps 3.07 queued_us 1557.5 GBps_q 4.00 ok (0 bad)
+mv int4 K 2560 N 2432 L 128 RPW 32 call_us 1918.0 GBps 1.72 queued_us 1616.5 GBps_q 2.05 ok maxerr_rel_rms 4.67e-07 (0 bad)
+mv int8 K 2560 N 1024 L 128 RPW 32 call_us 1305.5 GBps 2.01 queued_us 1037.7 GBps_q 2.53 ok (0 bad)
+mv int4 K 2560 N 1024 L 128 RPW 32 call_us 1376.7 GBps 1.01 queued_us 1096.7 GBps_q 1.27 ok maxerr_rel_rms 5.52e-07 (0 bad)
+mv int8 K 2048 N 6144 L 128 RPW 32 call_us 2929.0 GBps 4.30 queued_us 2578.8 GBps_q 4.88 ok (0 bad)
+mv int4 K 2048 N 6144 L 128 RPW 32 call_us 3073.0 GBps 2.18 queued_us 2696.7 GBps_q 2.48 ok maxerr_rel_rms 4.48e-07 (0 bad)
+mv int8 K 1024 N 3072 L 128 RPW 32 call_us 1257.7 GBps 2.50 queued_us 947.0 GBps_q 3.32 ok (0 bad)
+mv int4 K 1024 N 3072 L 128 RPW 32 call_us 1306.1 GBps 1.28 queued_us 985.0 GBps_q 1.70 ok maxerr_rel_rms 3.86e-07 (0 bad)
+mv int8 K 1024 N 768 L 128 RPW 32 call_us 832.7 GBps 0.94 queued_us 514.1 GBps_q 1.53 ok (0 bad)
+mv int4 K 1024 N 768 L 128 RPW 32 call_us 798.3 GBps 0.52 queued_us 527.8 GBps_q 0.79 ok maxerr_rel_rms 3.05e-07 (0 bad)
+mv token4b int4 252 calls one queue ms 825.5 GBps 2.34 (bytes 1930 MB; reused per layer, so caches see 7 tensors)
+mv token4b int4 252 calls finish each ms 964.7 GBps 2.00
+share baseline_call_us 1858.2 (K 2560 N 2432 int8, device buffers, no transfer)
+share persistent_map call_us p10 1846.9 med 1910.4 p90 2209.1 coherent NO (12160 bad of 5 calls)
+share map_unmap call_us p10 3210.4 med 3335.6 p90 3510.3 correct yes
+share write_read call_us p10 2272.7 med 2354.1 p90 2688.9 correct yes
+share use_host_ptr 256MiB create_us 305545 first_kernel_us 1063 second_kernel_us 1053 memavail_drop_mb create 273 first_kernel 0 host_write_seen no (copy)
+share use_host_ptr int8 K 2560 N 9728 queued_us 4685.1 GBps 5.32
+soft exp rows 1024 len 1024 ms 4.26 GBps 1.48 (read 4 + write 2 bytes a score) rows_per_ms 241 maxrel_vs_fp64 4.78e-04 ok
+soft exp rows 1024 len 2048 ms 6.81 GBps 1.85 (read 4 + write 2 bytes a score) rows_per_ms 150 maxrel_vs_fp64 9.84e-01 WRONG
+soft exp rows 1024 len 3800 ms 11.94 GBps 1.96 (read 4 + write 2 bytes a score) rows_per_ms 86 maxrel_vs_fp64 9.84e-01 WRONG
+soft native_exp rows 1024 len 1024 ms 3.38 GBps 1.86 (read 4 + write 2 bytes a score) rows_per_ms 303 maxrel_vs_fp64 4.83e-04 ok
+soft native_exp rows 1024 len 2048 ms 4.33 GBps 2.91 (read 4 + write 2 bytes a score) rows_per_ms 236 maxrel_vs_fp64 9.84e-01 WRONG
+soft native_exp rows 1024 len 3800 ms 6.83 GBps 3.42 (read 4 + write 2 bytes a score) rows_per_ms 150 maxrel_vs_fp64 9.84e-01 WRONG
+softdiag len 2048 float4 loads, fp16 out   maxrel 9.84e-01 WRONG row 0 got/ref at t = 0:1.000 256:1.000 512:1.000 768:1.000 1024:1.000 1280:1.000 1536:1.000 1792:1.000
+softdiag len 2048 float4 loads, fp32 out   maxrel 3.18e-07 ok
+softdiag len 2048 scalar loads, fp16 out   maxrel 9.84e-01 WRONG row 0 got/ref at t = 0:1.000 256:1.000 512:0.000 768:1.000 1024:1.000 1280:1.000 1536:1.000 1792:1.000
+softdiag len 2048 scalar loads, fp32 out   maxrel 3.22e-07 ok
+softdiag len 2048 max and sum only         ok (0 of 64 rows wrong)
+ddr cpu_readers 1 alone GBps 8.67
+ddr cpu_readers 4 alone GBps 7.68
+ddr gpu int4 K 2560 N 9728 alone GBps 2.54
+ddr together cpu_readers 4 GBps 6.42 gpu GBps 2.52 sum 8.94
+ddr together cpu_readers 1 GBps 6.77 gpu GBps 2.35 sum 9.12
+done
+# malibench gpu clock during the run (MHz): 97x900 
+# malibench exit 0
+# temps C: 69 71 72 71 66 71 
+## malivk (Vulkan, panvk)
+WARNING: panvk is not a conformant Vulkan implementation, testing use only.
+vk device Mali-G52 r1 MC3 api 1.3.363 driver 0x6c00000
+vk max_wg 384 timestampPeriod_ns 0.00 maxStorageBufferRange_mb 4095
+vk memtype 0 heap 0 device_local 1 host_visible 0 coherent 0 cached 0
+vk memtype 1 heap 0 device_local 1 host_visible 1 coherent 1 cached 0
+vk memtype 2 heap 0 device_local 1 host_visible 1 coherent 0 cached 1
+vk ext external_memory_dma_buf 1 external_memory_fd 1 external_memory_host 0 shader_integer_dot_product 1 8bit_storage 1 shader_float16_int8 1
+vk using memtype 1
+vkdispatch pipeline_ms 1.2
+vkdispatch empty_wait_us p10 46.1 med 46.7 p90 52.5
+vkdispatch empty_spin_us p10 38.2 med 39.1 p90 40.5
+vkdispatch chain N 1 (barriers) total_us med 41.4 per_dispatch_us 41.42
+vkdispatch chain N 4 (barriers) total_us med 71.8 per_dispatch_us 17.94
+vkdispatch chain N 16 (barriers) total_us med 195.4 per_dispatch_us 12.21
+vkdispatch chain N 64 (barriers) total_us med 837.7 per_dispatch_us 13.09
+vkdispatch chain N 150 (barriers) total_us med 1950.7 per_dispatch_us 13.00
+vkdispatch chain N 252 (barriers) total_us med 2935.1 per_dispatch_us 11.65
+vkmv int8 K 2560 N 9728 L 64 RPW 1 call_us 3897.3 GBps 6.39 in20_us 3706.8 GBps_20 6.72 ok (0 bad)
+vkmv int8 K 2560 N 9728 L 128 RPW 1 call_us 5668.6 GBps 4.39 in20_us 5484.7 GBps_20 4.54 ok (0 bad)
+vkmv int8 K 2560 N 9728 L 64 RPW 4 call_us 3072.5 GBps 8.11 in20_us 2927.1 GBps_20 8.51 ok (0 bad)
+vkmv int8 K 2560 N 9728 L 64 RPW 16 call_us 3257.4 GBps 7.65 in20_us 3113.0 GBps_20 8.00 ok (0 bad)
+vkmv int8 K 2560 N 9728 L 128 RPW 32 call_us 3282.5 GBps 7.59 in20_us 3110.6 GBps_20 8.01 ok (0 bad)
+vkmv int8 K 2560 N 9728 L 64 RPW 64 call_us 5715.9 GBps 4.36 in20_us 5559.6 GBps_20 4.48 ok (0 bad)
+vkmv int8 K 2560 N 9728 L 128 RPW 128 call_us 5726.4 GBps 4.35 in20_us 5561.4 GBps_20 4.48 ok (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 64 RPW 1 call_us 5170.7 GBps 2.56 in20_us 4981.5 GBps_20 2.66 ok maxerr_rel_rms 5.15e-07 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 64 RPW 1 call_us 7136.9 GBps 1.85 in20_us 6945.9 GBps_20 1.90 ok maxerr_rel_rms 5.15e-07 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 64 RPW 1 call_us 6299.2 GBps 2.10 in20_us 6110.1 GBps_20 2.17 ok maxerr_rel_rms 1.11e-06 (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 128 RPW 1 call_us 6984.9 GBps 1.89 in20_us 6802.5 GBps_20 1.94 ok maxerr_rel_rms 4.98e-07 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 128 RPW 1 call_us 8896.6 GBps 1.49 in20_us 8717.0 GBps_20 1.52 ok maxerr_rel_rms 4.98e-07 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 128 RPW 1 call_us 7946.9 GBps 1.66 in20_us 7757.7 GBps_20 1.71 ok maxerr_rel_rms 1.11e-06 (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 64 RPW 4 call_us 3773.9 GBps 3.51 in20_us 3588.0 GBps_20 3.69 ok maxerr_rel_rms 4.18e-07 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 64 RPW 4 call_us 5786.2 GBps 2.29 in20_us 5619.5 GBps_20 2.35 ok maxerr_rel_rms 4.18e-07 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 64 RPW 4 call_us 5355.1 GBps 2.47 in20_us 5166.9 GBps_20 2.56 ok maxerr_rel_rms 1.11e-06 (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 64 RPW 16 call_us 3544.4 GBps 3.73 in20_us 3361.2 GBps_20 3.94 ok maxerr_rel_rms 4.98e-07 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 64 RPW 16 call_us 5680.9 GBps 2.33 in20_us 5519.8 GBps_20 2.40 ok maxerr_rel_rms 4.98e-07 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 64 RPW 16 call_us 5363.5 GBps 2.47 in20_us 5181.0 GBps_20 2.55 ok maxerr_rel_rms 1.05e-06 (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 128 RPW 32 call_us 3513.8 GBps 3.77 in20_us 3349.0 GBps_20 3.95 ok maxerr_rel_rms 4.98e-07 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 128 RPW 32 call_us 5696.6 GBps 2.32 in20_us 5503.1 GBps_20 2.40 ok maxerr_rel_rms 4.98e-07 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 128 RPW 32 call_us 5319.8 GBps 2.49 in20_us 5174.6 GBps_20 2.56 ok maxerr_rel_rms 1.05e-06 (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 64 RPW 64 call_us 6680.4 GBps 1.98 in20_us 6506.3 GBps_20 2.03 ok maxerr_rel_rms 1.24e-06 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 64 RPW 64 call_us 6966.0 GBps 1.90 in20_us 6784.0 GBps_20 1.95 ok maxerr_rel_rms 1.24e-06 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 64 RPW 64 call_us 6884.0 GBps 1.92 in20_us 6709.5 GBps_20 1.97 ok maxerr_rel_rms 1.59e-06 (0 bad)
+vkmv int4 mode int K 2560 N 9728 L 128 RPW 128 call_us 6688.3 GBps 1.98 in20_us 6508.0 GBps_20 2.03 ok maxerr_rel_rms 1.24e-06 (0 bad)
+vkmv int4 mode exactf K 2560 N 9728 L 128 RPW 128 call_us 6940.0 GBps 1.91 in20_us 6776.9 GBps_20 1.95 ok maxerr_rel_rms 1.24e-06 (0 bad)
+vkmv int4 mode unorm K 2560 N 9728 L 128 RPW 128 call_us 6876.2 GBps 1.92 in20_us 6704.8 GBps_20 1.97 ok maxerr_rel_rms 1.59e-06 (0 bad)
+vkmv best int8 L 64 RPW 4, int4 L 128 RPW 32 mode int, pipelines_ms 298
+vkmv int8 K 9728 N 2560 L 64 RPW 4 call_us 3120.0 GBps 7.98 in20_us 2978.8 GBps_20 8.36 ok (0 bad)
+vkmv int4 mode int K 9728 N 2560 L 128 RPW 32 call_us 3986.9 GBps 3.32 in20_us 3849.8 GBps_20 3.44 ok maxerr_rel_rms 7.16e-07 (0 bad)
+vkmv int8 K 2560 N 4096 L 64 RPW 4 call_us 1387.8 GBps 7.56 in20_us 1248.9 GBps_20 8.40 ok (0 bad)
+vkmv int4 mode int K 2560 N 4096 L 128 RPW 32 call_us 1687.9 GBps 3.30 in20_us 1551.5 GBps_20 3.59 ok maxerr_rel_rms 4.25e-07 (0 bad)
+vkmv int8 K 2560 N 2432 L 64 RPW 4 call_us 892.8 GBps 6.97 in20_us 761.4 GBps_20 8.18 ok (0 bad)
+vkmv int4 mode int K 2560 N 2432 L 128 RPW 32 call_us 1043.6 GBps 3.17 in20_us 908.6 GBps_20 3.64 ok maxerr_rel_rms 4.67e-07 (0 bad)
+vkmv int8 K 2560 N 1024 L 64 RPW 4 call_us 412.4 GBps 6.36 in20_us 333.3 GBps_20 7.86 ok (0 bad)
+vkmv int4 mode int K 2560 N 1024 L 128 RPW 32 call_us 567.6 GBps 2.45 in20_us 530.6 GBps_20 2.62 ok maxerr_rel_rms 5.52e-07 (0 bad)
+vkmv int8 K 2048 N 6144 L 64 RPW 4 call_us 1646.2 GBps 7.64 in20_us 1508.6 GBps_20 8.34 ok (0 bad)
+vkmv int4 mode int K 2048 N 6144 L 128 RPW 32 call_us 1812.7 GBps 3.69 in20_us 1675.1 GBps_20 3.99 ok maxerr_rel_rms 4.48e-07 (0 bad)
+vkmv int8 K 1024 N 3072 L 64 RPW 4 call_us 500.5 GBps 6.29 in20_us 419.9 GBps_20 7.49 ok (0 bad)
+vkmv int4 mode int K 1024 N 3072 L 128 RPW 32 call_us 523.0 GBps 3.20 in20_us 442.5 GBps_20 3.78 ok maxerr_rel_rms 3.86e-07 (0 bad)
+vkmv int8 K 1024 N 768 L 64 RPW 4 call_us 153.7 GBps 5.12 in20_us 119.4 GBps_20 6.59 ok (0 bad)
+vkmv int4 mode int K 1024 N 768 L 128 RPW 32 call_us 155.8 GBps 2.68 in20_us 122.2 GBps_20 3.42 ok maxerr_rel_rms 3.05e-07 (0 bad)
+vkmv token4b int4 mode int 252 dispatches one submit ms 531.4 GBps 3.63
+vkshare mapped_roundtrip int8 K 2560 N 2432 call_us p10 795.4 med 867.7 p90 933.3 correct yes
+vkdone
+# malivk gpu clock during the run (MHz): 147x900 
+# malivk exit 0
+# temps C: 68 70 72 70 66 71 
+BOARD_MALI_DONE
+# governors restored: cpu ondemand ondemand gpu simple_ondemand
+MALI2DONE

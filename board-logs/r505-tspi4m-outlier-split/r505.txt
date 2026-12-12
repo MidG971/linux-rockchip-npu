@@ -1,0 +1,104 @@
+# r505 2026-12-12T19:00:13Z 7.3.8-edge-rockchip64 v0.2.0-280-gd7ba63a56563, fan on (kernel step_wise)
+# zoo sweep 2026-12-12T19:00:13Z 7.3.8-edge-rockchip64 boot f66e9f63 soc rk3588
+# charsiu charsiu 0.2, charsiu-runner /usr/bin/charsiu-runner
+# models /home/gahingwoo/zoo, 2 reps, -n 128, logs /home/gahingwoo/zoo-kit/zoo-sweep.20261212-190013
+# governors:       3 performance 
+# other NPU users: none
+#   temps C: 49 49 49 49 48 47 48
+## qwen3-0.6b-q8
+#   Qwen3-0.6B-Q8_0.gguf 767 MB, step table beside it: yes
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 10 s (rc 0): rk3588 int4 weights (W4A8) with the step table 
+#   rep 1: [load 71 ms | staging 2227 ms | prompt 127 tok in 281 ms, 451.59 tok/s | gen 128 tok in 2448 ms, 52.28 tok/s | peak 1109 MB]
+#   rep 2: [load 76 ms | staging 2228 ms | prompt 127 tok in 284 ms, 447.63 tok/s | gen 128 tok in 2432 ms, 52.63 tok/s | peak 1109 MB]
+#   cpu: [load 75 ms | prompt 127 tok in 1391 ms, 91.30 tok/s | gen 128 tok in 3110 ms, 41.16 tok/s | peak 755 MB]
+#   MISS  greedy  add         no answer (wanted 1 of 4|four, found 0)
+#   temps C: 45 45 45 46 44 43 44
+## qwen3-1.7b-q8
+#   Qwen3-1.7B-Q8_0.gguf 1749 MB, step table beside it: yes
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 24 s (rc 0): rk3588 int4 weights (W4A8) with the step table 
+#   rep 1: [load 79 ms | staging 7299 ms | prompt 127 tok in 728 ms, 174.36 tok/s | gen 128 tok in 5698 ms, 22.47 tok/s | peak 2722 MB]
+#   rep 2: [load 81 ms | staging 7226 ms | prompt 127 tok in 730 ms, 173.93 tok/s | gen 128 tok in 5692 ms, 22.49 tok/s | peak 2736 MB]
+#   cpu: [load 82 ms | prompt 127 tok in 7435 ms, 17.08 tok/s | gen 128 tok in 11673 ms, 10.97 tok/s | peak 1878 MB]
+#   temps C: 45 45 45 45 44 43 44
+## llama3.2-1b-q8
+#   Llama-3.2-1B-Instruct-Q8_0.gguf 1259 MB, step table beside it: yes
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 15 s (rc 0): rk3588 int8 weights (w8a8) 
+#   rep 1: [load 129 ms | staging 1493 ms | prompt 128 tok in 448 ms, 285.51 tok/s | gen 128 tok in 4720 ms, 27.12 tok/s | peak 2518 MB]
+#   rep 2: [load 103 ms | staging 1388 ms | prompt 128 tok in 438 ms, 292.19 tok/s | gen 128 tok in 4703 ms, 27.21 tok/s | peak 2527 MB]
+#   cpu: [load 106 ms | prompt 128 tok in 5365 ms, 23.86 tok/s | gen 128 tok in 8132 ms, 15.74 tok/s | peak 1339 MB]
+#   temps C: 45 45 45 46 44 43 44
+## gemma3-1b-q4
+#   gemma-3-1b-it-Q4_0.gguf 688 MB, step table beside it: no
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 4 s (rc 0): rk3588 int8 weights (w8a8) 
+#   rep 1: [load 72 ms | staging 1229 ms | prompt 123 tok in 474 ms, 259.26 tok/s | gen 128 tok in 6380 ms, 20.06 tok/s | peak 1705 MB]
+#   rep 2: [load 63 ms | staging 1183 ms | prompt 123 tok in 486 ms, 252.94 tok/s | gen 128 tok in 6361 ms, 20.12 tok/s | peak 1707 MB]
+#   cpu: [load 75 ms | prompt 123 tok in 2546 ms, 48.31 tok/s | gen 128 tok in 5677 ms, 22.55 tok/s | peak 744 MB]
+#   temps C: 45 45 45 45 44 43 44
+## smollm2-1.7b-q4
+#   SmolLM2-1.7B-Instruct-Q4_0.gguf 947 MB, step table beside it: no
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 7 s (rc 0): rk3588 int8 weights (w8a8) 
+#   rep 1: [load 31 ms | staging 2000 ms | prompt 126 tok in 806 ms, 156.41 tok/s | gen 128 tok in 8305 ms, 15.41 tok/s | peak 2775 MB]
+#   rep 2: [load 34 ms | staging 2002 ms | prompt 126 tok in 786 ms, 160.31 tok/s | gen 128 tok in 8025 ms, 15.95 tok/s | peak 2775 MB]
+#   cpu: [load 34 ms | prompt 126 tok in 6499 ms, 19.39 tok/s | gen 128 tok in 9491 ms, 13.49 tok/s | peak 1118 MB]
+#   temps C: 43 43 43 44 42 42 42
+## phi3.5-mini-q4
+#   Phi-3.5-mini-instruct-Q4_0.gguf 2081 MB, step table beside it: no
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 14 s (rc 0): rk3588 int8 weights (w8a8) 
+#   rep 1: [load 13 ms | staging 4100 ms | prompt 136 tok in 1076 ms, 126.37 tok/s | gen 128 tok in 16272 ms, 7.87 tok/s | peak 2362 MB]
+#   rep 2: [load 14 ms | staging 3999 ms | prompt 136 tok in 1035 ms, 131.38 tok/s | gen 128 tok in 16291 ms, 7.86 tok/s | peak 2362 MB]
+#   cpu: [load 14 ms | prompt 136 tok in 16139 ms, 8.43 tok/s | gen 128 tok in 19036 ms, 6.72 tok/s | peak 2364 MB]
+#   FAIL  greedy  hi          ran to the 128-token limit looping (7 distinct in the last 24 words)
+#   temps C: 47 48 48 48 46 45 46
+
+## table (Gw: billions of weights; decode: every rep; x cpu: the slowest rep over the CPU-only rate;
+##        tok*Gw: the slowest decode times Gw, a speed with the model's size taken out)
+model                Gw  first  calib    load   stage  ptok ptok_ms decode           cpu  x cpu  tok*Gw peakMB  chat / FLAGS
+qwen3-0.6b-q8      0.76     10      -      71    2227   127     281 52.28/52.63    41.16   1.27    39.7   1109  4/5,0broken PASS
+qwen3-1.7b-q8      1.73     24      -      79    7299   127     728 22.47/22.49    10.97   2.05    38.9   2722  5/5,0broken PASS
+llama3.2-1b-q8     1.24     15      -     129    1493   128     448 27.12/27.21    15.74   1.72    33.6   2518  5/5,0broken PASS
+gemma3-1b-q4       1.28      4      -      72    1229   123     474 20.06/20.12    22.55   0.89    25.7   1705  5/5,0broken PASS NPU<CPU
+smollm2-1.7b-q4    1.77      7      -      31    2000   126     806 15.41/15.95    13.49   1.14    27.3   2775  5/5,0broken PASS
+phi3.5-mini-q4     3.88     14      -      13    4100   136    1076 7.87/7.86       6.72   1.17    30.5   2362  4/5,1broken FAIL CHAT-FAIL
+
+# raw rows: /home/gahingwoo/zoo-kit/zoo-sweep.20261212-190013/rows.txt; every run: /home/gahingwoo/zoo-kit/zoo-sweep.20261212-190013
+## plain-loop decode, ASPLIT 1 vs 0 (--spec 0 --ignore-eos, long.txt, -n 128)
+Qwen3-0.6B-Q8_0 rep 1 ASPLIT=1 c5805e758e793690 [load 111 ms | staging 4629 ms | prompt 520 tok in 1492 ms, 348.41 tok/s | gen 128 tok in 3424 ms, 37.38 tok/s | peak 1222 MB]
+Qwen3-0.6B-Q8_0 rep 1 ASPLIT=0 664113ccb2f9816d [load 81 ms | staging 2223 ms | prompt 520 tok in 1078 ms, 482.22 tok/s | gen 128 tok in 3147 ms, 40.68 tok/s | peak 1220 MB]
+Qwen3-0.6B-Q8_0 rep 2 ASPLIT=1 9699fb8b71661cc0 [load 71 ms | staging 2225 ms | prompt 520 tok in 1367 ms, 380.31 tok/s | gen 128 tok in 3415 ms, 37.48 tok/s | peak 1222 MB]
+Qwen3-0.6B-Q8_0 rep 2 ASPLIT=0 44474dc62f141dac [load 78 ms | staging 2229 ms | prompt 520 tok in 1084 ms, 479.60 tok/s | gen 128 tok in 3154 ms, 40.59 tok/s | peak 1220 MB]
+Qwen3-1.7B-Q8_0 rep 1 ASPLIT=1 92a1f8d9ba427a50 [load 116 ms | staging 13077 ms | prompt 520 tok in 3124 ms, 166.46 tok/s | gen 128 tok in 7178 ms, 17.83 tok/s | peak 2844 MB]
+Qwen3-1.7B-Q8_0 rep 1 ASPLIT=0 f6399a38992b72d0 [load 98 ms | staging 7519 ms | prompt 520 tok in 1904 ms, 273.04 tok/s | gen 128 tok in 5930 ms, 21.59 tok/s | peak 2850 MB]
+Qwen3-1.7B-Q8_0 rep 2 ASPLIT=1 5b0c8a011a4ee354 [load 76 ms | staging 7243 ms | prompt 520 tok in 2992 ms, 173.78 tok/s | gen 128 tok in 7122 ms, 17.97 tok/s | peak 2860 MB]
+Qwen3-1.7B-Q8_0 rep 2 ASPLIT=0 d2cff7172659c2f7 [load 71 ms | staging 7241 ms | prompt 520 tok in 1832 ms, 283.77 tok/s | gen 128 tok in 5884 ms, 21.75 tok/s | peak 2853 MB]
+SmolLM2-1.7B-Instruct-Q4_0 rep 1 ASPLIT=1 3cd0682cc3b41906 [load 28 ms | staging 2671 ms | prompt 529 tok in 3258 ms, 162.37 tok/s | gen 128 tok in 9940 ms, 12.88 tok/s | peak 2999 MB]
+SmolLM2-1.7B-Instruct-Q4_0 rep 1 ASPLIT=0 778d43e87b66dd1d [load 31 ms | staging 2116 ms | prompt 529 tok in 2373 ms, 222.90 tok/s | gen 128 tok in 8970 ms, 14.27 tok/s | peak 2998 MB]
+SmolLM2-1.7B-Instruct-Q4_0 rep 2 ASPLIT=1 8fc2d9a5dda8cda7 [load 31 ms | staging 2076 ms | prompt 529 tok in 3299 ms, 160.35 tok/s | gen 128 tok in 10032 ms, 12.76 tok/s | peak 3006 MB]
+SmolLM2-1.7B-Instruct-Q4_0 rep 2 ASPLIT=0 db0d8ffd8eefebb3 [load 51 ms | staging 2092 ms | prompt 529 tok in 2129 ms, 248.48 tok/s | gen 128 tok in 9036 ms, 14.16 tok/s | peak 3000 MB]
+## chat_quality 30 at the defaults
+SmolLM2-1.7B-Instruct-Q4_0: chat_quality: /home/gahingwoo/zoo/SmolLM2-1.7B-Instruct-Q4_0.gguf
+SmolLM2-1.7B-Instruct-Q4_0:   binary  /opt/charsiu/charsiu_run (v0.2.0-280-gd7ba63a56563)
+SmolLM2-1.7B-Instruct-Q4_0:   config  CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7
+SmolLM2-1.7B-Instruct-Q4_0:   passes  greedy sampled, 128 tokens a reply
+SmolLM2-1.7B-Instruct-Q4_0: MISS  sampled mul         no answer (wanted 1 of 56|fifty-six|fifty six, found 0)
+SmolLM2-1.7B-Instruct-Q4_0: chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 160 s
+SmolLM2-1.7B-Instruct-Q4_0: chat_quality: PASS
+Qwen3-0.6B-Q8_0: chat_quality: /home/gahingwoo/zoo/Qwen3-0.6B-Q8_0.gguf
+Qwen3-0.6B-Q8_0:   binary  /opt/charsiu/charsiu_run (v0.2.0-280-gd7ba63a56563)
+Qwen3-0.6B-Q8_0:   config  CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7
+Qwen3-0.6B-Q8_0:   passes  greedy sampled, 128 tokens a reply
+Qwen3-0.6B-Q8_0: MISS  greedy  add         no answer (wanted 1 of 4|four, found 0)
+Qwen3-0.6B-Q8_0: chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 324 s
+Qwen3-0.6B-Q8_0: chat_quality: PASS
+Qwen3-1.7B-Q8_0: chat_quality: /home/gahingwoo/zoo/Qwen3-1.7B-Q8_0.gguf
+Qwen3-1.7B-Q8_0:   binary  /opt/charsiu/charsiu_run (v0.2.0-280-gd7ba63a56563)
+Qwen3-1.7B-Q8_0:   config  CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7
+Qwen3-1.7B-Q8_0:   passes  greedy sampled, 128 tokens a reply
+Qwen3-1.7B-Q8_0: chat_quality: 30/30 passed, 0 broken, 0 missed the answer (allowed 2), 662 s
+Qwen3-1.7B-Q8_0: chat_quality: PASS
+R505DONE
