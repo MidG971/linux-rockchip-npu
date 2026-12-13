@@ -1,0 +1,97 @@
+== vision_board 2026-12-13 08:24:12 UTC
+   charsiu_classify v0.2.0-320-ga7a95db9e979 (~/vision-kit/charsiu_classify)
+   kernel 7.3.5-edge-rockchip64; LCKFB TaishanPi 3M 
+   cpufreq governor: ondemand (not changed here; the CPU arm's ms depend on it)
+   picture ~/vision-kit/grace_hopper.jpg
+
+-- mobilenet_v1_1.0_224_quant.tflite
+   NPU arm: charsiu: ran on the RK3576 NPU, 5.0 ms a picture (28 of 31 operations on the NPU).
+   CPU arm: charsiu: ran on the CPU, 18.0 ms a picture, because you asked for the CPU (--cpu).
+   top-1  NPU 653 (military uniform)  CPU 653 (military uniform)
+   top-5  NPU 653 907 458 466 668   CPU 653 907 458 466 668
+   largest difference 9, 997 of 1001 outputs equal (99.6%)
+   SoC: rk3576 (rockchip,rk3576-rknn-core, from /sys/bus/platform/drivers/rocket/27700000.npu/of_node/compatible)
+   NPU delegate: ~/vision-kit/libteflon-rk3576.so, device /dev/accel/accel0
+   delegate: 31 operations in, 2 partition(s) on the NPU, 3 left on the CPU
+   PASS
+
+-- mobilenet_v2_1.0_224_quant.tflite
+   NPU arm: charsiu: ran on the RK3576 NPU, 6.3 ms a picture (63 of 65 operations on the NPU).
+   CPU arm: charsiu: ran on the CPU, 14.9 ms a picture, because you asked for the CPU (--cpu).
+   top-1  NPU 825 (stole)  CPU 653 (military uniform)
+   top-5  NPU 825 491 534 907 908   CPU 653 753 835 982 458
+   largest difference 120, 26 of 1001 outputs equal (2.6%)
+   SoC: rk3576 (rockchip,rk3576-rknn-core, from /sys/bus/platform/drivers/rocket/27700000.npu/of_node/compatible)
+   NPU delegate: ~/vision-kit/libteflon-rk3576.so, device /dev/accel/accel0
+   delegate: 65 operations in, 2 partition(s) on the NPU, 2 left on the CPU
+   FAIL: top-1 differs
+   npu| charsiu: ran on the RK3576 NPU, 6.3 ms a picture (63 of 65 operations on the NPU).
+   npu|   TensorFlow Lite 2.18.1, ~/vision-kit/libtensorflowlite_c.so
+   npu|   SoC: rk3576 (rockchip,rk3576-rknn-core, from /sys/bus/platform/drivers/rocket/27700000.npu/of_node/compatible)
+   npu|   NPU delegate: ~/vision-kit/libteflon-rk3576.so, device /dev/accel/accel0
+   npu|   delegate: 65 operations in, 2 partition(s) on the NPU, 2 left on the CPU
+   npu|   first run 10.2 ms, then the median of 20: 6.3 ms; 4 CPU thread(s)
+   npu|   input 224x224, output 1001 values (type 3, scale 0.0988925, zero point 58)
+   npu|   what the libraries printed:
+   npu|   | rocket: OUT_CVT computed_shift=16 scale=0x57fc -> emitting shift=16
+   npu|   | rocket: OUT_CVT computed_shift=16 scale=0x57fc -> emitting shift=16
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x514c -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x514c -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=17 scale=0x4b43 -> emitting shift=17
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x55e4 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x55e4 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x55e4 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x55e4 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x7dfb -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x57c6 -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=17 scale=0x56f3 -> emitting shift=17
+   npu|   | rocket: OUT_CVT computed_shift=17 scale=0x56f3 -> emitting shift=17
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x6944 -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x6944 -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x70cf -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x4677 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x4677 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x76f3 -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x4928 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=18 scale=0x42d1 -> emitting shift=18
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x407a -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x7b69 -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=18 scale=0x50ff -> emitting shift=18
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x6d70 -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x6eb4 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x52a4 -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x796f -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x644f -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x7cc7 -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x4af4 -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x60cf -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x6b55 -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x4394 -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x5f7b -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x5384 -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x6081 -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x7ce0 -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x7f6b -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x4335 -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x60e2 -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=18 scale=0x4882 -> emitting shift=18
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x68cd -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x6ffd -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=18 scale=0x4c47 -> emitting shift=18
+   npu|   | rocket: OUT_CVT computed_shift=23 scale=0x634e -> emitting shift=23
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x705f -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x7cfe -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x6e0d -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x5d34 -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x5556 -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x793e -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=21 scale=0x53aa -> emitting shift=21
+   npu|   | rocket: OUT_CVT computed_shift=19 scale=0x57b2 -> emitting shift=19
+   npu|   | rocket: OUT_CVT computed_shift=22 scale=0x5409 -> emitting shift=22
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x4ad9 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=17 scale=0x5442 -> emitting shift=17
+   npu|   | rocket: OUT_CVT computed_shift=24 scale=0x699b -> emitting shift=24
+   npu|   | rocket: OUT_CVT computed_shift=20 scale=0x6932 -> emitting shift=20
+   npu|   | rocket: OUT_CVT computed_shift=26 scale=0x6979 -> emitting shift=26
+
+== FAIL
