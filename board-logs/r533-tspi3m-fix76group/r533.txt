@@ -1,0 +1,35 @@
+# fix76group 2026-12-13T08:00:36Z 7.3.5-edge-rockchip64 v0.2.0-320-g033f8f76a5fd
+== Qwen3-0.6B-Q8_0 charsiu_ppl --batch, chunks of 160
+ppl n320 def fnv64 213fcf0dc5e4418c ppl 36.4403  over | 112 grouped batches ran as one tensor
+ppl n320 group0 fnv64 213fcf0dc5e4418c ppl 36.4403  over | 
+ppl n320 mixalt fnv64 213fcf0dc5e4418c ppl 36.4403  over | 28 grouped batches ran as one tensor
+ppl n320 mixon fnv64 d8ec692263cc8f6d ppl 1766.7773  over | 
+ppl n1000 def fnv64 f38dcd5f17f84adb ppl 38.9231  over | 224 grouped batches ran as one tensor
+ppl n1000 group0 fnv64 f38dcd5f17f84adb ppl 38.9231  over | 
+ppl n1000 mixalt fnv64 f38dcd5f17f84adb ppl 38.9231  over | 56 grouped batches ran as one tensor
+ppl n1000 mixon fnv64 d0dc86e5714d5d82 ppl 1312.7995  over | 
+== Qwen3-0.6B-Q8_0 greedy text (-n 64, 2 reps)
+text p520 def rep1 rc=0 6499fa70 | prompt 468 tok in 2675 ms | gen 64 tok in 2832 ms, 22.60 tok/s
+text p520 group0 rep1 rc=0 6499fa70 | prompt 468 tok in 2623 ms | gen 64 tok in 2804 ms, 22.83 tok/s
+text p520 mixalt rep1 rc=0 6499fa70 | prompt 468 tok in 2489 ms | gen 64 tok in 2813 ms, 22.76 tok/s
+text p520 mixon rep1 rc=0 9a82a07c | prompt 468 tok in 2350 ms | gen 64 tok in 2818 ms, 22.71 tok/s
+text p520 def rep2 rc=0 6499fa70 | prompt 468 tok in 2658 ms | gen 64 tok in 2819 ms, 22.70 tok/s
+text p520 group0 rep2 rc=0 6499fa70 | prompt 468 tok in 2735 ms | gen 64 tok in 2823 ms, 22.67 tok/s
+text p520 mixalt rep2 rc=0 6499fa70 | prompt 468 tok in 2431 ms | gen 64 tok in 2814 ms, 22.74 tok/s
+text p520 mixon rep2 rc=0 9a82a07c | prompt 468 tok in 2308 ms | gen 64 tok in 2800 ms, 22.85 tok/s
+text p1500 def rep1 rc=0 112f9ec3 | prompt 1336 tok in 8923 ms | gen 64 tok in 4033 ms, 15.87 tok/s
+text p1500 group0 rep1 rc=0 112f9ec3 | prompt 1336 tok in 8741 ms | gen 64 tok in 3948 ms, 16.21 tok/s
+text p1500 mixalt rep1 rc=0 112f9ec3 | prompt 1336 tok in 8181 ms | gen 64 tok in 3953 ms, 16.19 tok/s
+text p1500 mixon rep1 rc=0 87eda9ca | prompt 1336 tok in 7961 ms | gen 64 tok in 3949 ms, 16.21 tok/s
+text p1500 def rep2 rc=0 112f9ec3 | prompt 1336 tok in 8816 ms | gen 64 tok in 3945 ms, 16.22 tok/s
+text p1500 group0 rep2 rc=0 112f9ec3 | prompt 1336 tok in 8826 ms | gen 64 tok in 3947 ms, 16.22 tok/s
+text p1500 mixalt rep2 rc=0 112f9ec3 | prompt 1336 tok in 8178 ms | gen 64 tok in 3939 ms, 16.25 tok/s
+text p1500 mixon rep2 rc=0 87eda9ca | prompt 1336 tok in 7929 ms | gen 64 tok in 3947 ms, 16.21 tok/s
+== Qwen3-1.7B-Q8_0 (no int8 device: the group call stays) ppl 320
+ppl Qwen3-1.7B-Q8_0 def fnv64 315a290276effff4 ppl 21.1789  over
+ppl Qwen3-1.7B-Q8_0 group0 fnv64 315a290276effff4 ppl 21.1789  over
+== Qwen3-0.6B-Q8_0 chat_quality on def
+chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 171 s
+MISS  sampled sub         no answer (wanted 1 of 9|nine, found 0)
+FIX76DONE
+R533DONE
