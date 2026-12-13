@@ -1,0 +1,13 @@
+0x5078  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+0x507c  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+0x5064  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x506c  top-1 13755 / 65687, 1985 of 75264 outputs equal, largest difference 120
+0x4028  top-1 445 / 65687, 2216 of 75264 outputs equal, largest difference 124
+0x403c  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x40b8  top-1 13755 / 65687, 1981 of 75264 outputs equal, largest difference 120
+0x40bc  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x40c8  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x40cc  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x4090  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x4094  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x409c  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106

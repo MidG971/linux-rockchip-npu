@@ -1,0 +1,20 @@
+ROCKET_RK3576_ADD=0 c_op05_09  NPU against CPU: top-1 65687 / 65687, 69673 of 75264 outputs equal, largest difference 2 ran on the RK3576 NPU, 2.2 ms a picture (4 of 5 operations on the NPU). 
+X=0 c_op05_09  NPU against CPU: top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106 ran on the RK3576 NPU, 2.2 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_EW_NO_MAINZP=1 c_op05_09  NPU against CPU: top-1 49120 / 65687, 3572 of 75264 outputs equal, largest difference 108 ran on the RK3576 NPU, 2.2 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_EW_SWAP=1 c_op05_09  NPU against CPU: top-1 6729 / 65687, 2314 of 75264 outputs equal, largest difference 74 ran on the RK3576 NPU, 2.1 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_EW_MAIN_SHIFT=14 c_op05_09  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106 ran on the RK3576 NPU, 2.4 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_RK3576_ADD=0 mobilenet_v2_1.0_224_quant  NPU against CPU: top-1 653 / 653, 397 of 1001 outputs equal, largest difference 5 ran on the RK3576 NPU, 9.2 ms a picture (53 of 65 operations on the NPU). 
+   top3  class 653 90.2%| class 753 1.3%| class 835 1.3%|
+X=0 mobilenet_v2_1.0_224_quant  NPU against CPU: top-1 489 / 653, 32 of 1001 outputs equal, largest difference 118 ran on the RK3576 NPU, 6.4 ms a picture (63 of 65 operations on the NPU). 
+   top3  class 489 3.1%| class 992 1.0%| class 358 0.9%|
+ROCKET_EW_NO_MAINZP=1 mobilenet_v2_1.0_224_quant  NPU against CPU: top-1 974 / 653, 33 of 1001 outputs equal, largest difference 114 ran on the RK3576 NPU, 6.9 ms a picture (63 of 65 operations on the NPU). 
+   top3  class 974 0.3%| class 977 0.3%| class 826 0.2%|
+ROCKET_EW_SWAP=1 mobilenet_v2_1.0_224_quant  NPU against CPU: top-1 417 / 653, 22 of 1001 outputs equal, largest difference 106 ran on the RK3576 NPU, 7.1 ms a picture (63 of 65 operations on the NPU). 
+   top3  class 417 2.6%| class 664 1.9%| class 703 1.7%|
+ROCKET_EW_MAIN_SHIFT=14 mobilenet_v2_1.0_224_quant  NPU against CPU: top-1 489 / 653, 28 of 1001 outputs equal, largest difference 118 ran on the RK3576 NPU, 7.0 ms a picture (63 of 65 operations on the NPU). 
+   top3  class 489 3.1%| class 992 1.0%| class 358 0.9%|
+X=0 mobilenet_v1_1.0_224_quant  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.4 ms a picture (28 of 31 operations on the NPU). 
+== timing (governor performance)
+cpu 14.8 ms  npu-cpuadd 8.8 ms a picture (53 of  npu-ewadd 6.7 ms a picture (63 of
+cpu 14.8 ms  npu-cpuadd 8.9 ms a picture (53 of  npu-ewadd 6.5 ms a picture (63 of
+cpu 14.8 ms  npu-cpuadd 8.8 ms a picture (53 of  npu-ewadd 6.5 ms a picture (63 of

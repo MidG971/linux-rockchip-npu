@@ -1,0 +1,8 @@
+0x5044=0x8,0x5048=29360128  top-1 13755 / 65687, 1940 of 75264 outputs equal, largest difference 120
+0x5044=0x8,0x5048=29360128,0x504c=3136  top-1 13755 / 65687, 1940 of 75264 outputs equal, largest difference 120
+0x5044=0x8,0x5048=28835840,0x504c=3135  top-1 13755 / 65687, 1940 of 75264 outputs equal, largest difference 120
+0x5044=0x8,0x5048=469762048,0x504c=50176  top-1 13755 / 65687, 1940 of 75264 outputs equal, largest difference 120
+0x5044=0x8,0x504c=3136  top-1 13755 / 65687, 1940 of 75264 outputs equal, largest difference 120
+0x5044=0x0,0x5048=29360128,0x504c=3136  top-1 13755 / 65687, 1940 of 75264 outputs equal, largest difference 120
+0x5044=0x8,0x5048=29360128,0x504c=3136,0x400c=0x4  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+0x5044=0x9,0x5048=29360128,0x504c=3136  top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106

@@ -1,0 +1,13 @@
+X=0  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+ROCKET_EW_SWAP=1  top-1 6729 / 65687, 2155 of 75264 outputs equal, largest difference 74
+ROCKET_EW_REG_SET=0x5044=0x1  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+ROCKET_EW_REG_SET=0x5044=0x8  top-1 13755 / 65687, 1981 of 75264 outputs equal, largest difference 120
+ROCKET_EW_REG_SET=0x5044=0x0  top-1 13755 / 65687, 1981 of 75264 outputs equal, largest difference 120
+ROCKET_EW_REG_SET=0x400c=0x4  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+ROCKET_EW_REG_SET=0x400c=0x1  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+ROCKET_EW_REG_SET=0x4038=0x00100013  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+ROCKET_EW_REG_SET=0x4038=0x00120080  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+ROCKET_EW_REG_SET=0x4050=0x80011111  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+ROCKET_EW_REG_SET=0x4044=0x1  top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+ROCKET_EW_REG_SET=0x501c=0x2  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+ROCKET_EW_REG_SET=0x4060=0x0  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124

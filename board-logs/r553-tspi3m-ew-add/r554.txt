@@ -1,0 +1,10 @@
+none  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x5020  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x5024  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x5028  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x502c  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x5030  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x4010  NPU against CPU: top-1 49120 / 65687, 2411 of 75264 outputs equal, largest difference 122
+0x4014  NPU against CPU: top-1 49120 / 65687, 1934 of 75264 outputs equal, largest difference 106
+0x5048  NPU against CPU: top-1 73925 / 65687, 2349 of 75264 outputs equal, largest difference 124
+0x504c  NPU against CPU: top-1 0 / 65687, 2415 of 75264 outputs equal, largest difference 128

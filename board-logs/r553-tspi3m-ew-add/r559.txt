@@ -1,0 +1,7 @@
+open=0x1d  top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106
+open=0x1f  top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106
+open=0x18  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+open=0x1e  top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124
+open=0x3  top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106
+open=0x1  top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106
+open=0xff  top-1 49120 / 65687, 1900 of 75264 outputs equal, largest difference 106
