@@ -1,0 +1,96 @@
+# pipe-3576 2026-12-13T05:59:19Z 7.3.5-edge-rockchip64 v0.2.0-321-g8024d6947ab4
+# governor ondemand
+== prompt time and text (2 reps, arms interleaved)
+Qwen3-0.6B-Q8_0 p520 def rep1 rc=0 text 914135f9 | prompt 468 tok in 2394 ms | gen 32 tok in 1402 ms, 22.82 tok/s | 60->67C
+Qwen3-0.6B-Q8_0 p520 pipe rep1 rc=0 text 79b6b74d | prompt 468 tok in 3105 ms | gen 32 tok in 1405 ms, 22.78 tok/s | 61->70C | piped
+Qwen3-0.6B-Q8_0 p520 group0 rep1 rc=0 text 79b6b74d | prompt 468 tok in 2625 ms | gen 32 tok in 1395 ms, 22.94 tok/s | 62->71C
+Qwen3-0.6B-Q8_0 p520 rsplit rep1 rc=0 text 79b6b74d | prompt 468 tok in 2894 ms | gen 32 tok in 1395 ms, 22.94 tok/s | 64->72C
+Qwen3-0.6B-Q8_0 p520 pchunk rep1 rc=0 text 79b6b74d | prompt 468 tok in 3005 ms | gen 32 tok in 1393 ms, 22.98 tok/s | 63->72C | piped
+Qwen3-0.6B-Q8_0 p520 pread rep1 rc=0 text 914135f9 | prompt 468 tok in 2289 ms | gen 32 tok in 1404 ms, 22.79 tok/s | 63->72C
+Qwen3-0.6B-Q8_0 p520 def rep2 rc=0 text 914135f9 | prompt 468 tok in 2290 ms | gen 32 tok in 1393 ms, 22.98 tok/s | 64->72C
+Qwen3-0.6B-Q8_0 p520 pipe rep2 rc=0 text 79b6b74d | prompt 468 tok in 3070 ms | gen 32 tok in 1401 ms, 22.83 tok/s | 64->73C | piped
+Qwen3-0.6B-Q8_0 p520 group0 rep2 rc=0 text 79b6b74d | prompt 468 tok in 2615 ms | gen 32 tok in 1393 ms, 22.97 tok/s | 64->72C
+Qwen3-0.6B-Q8_0 p520 rsplit rep2 rc=0 text 79b6b74d | prompt 468 tok in 2902 ms | gen 32 tok in 1385 ms, 23.10 tok/s | 64->73C
+Qwen3-0.6B-Q8_0 p520 pchunk rep2 rc=0 text 79b6b74d | prompt 468 tok in 3005 ms | gen 32 tok in 1397 ms, 22.90 tok/s | 64->73C | piped
+Qwen3-0.6B-Q8_0 p520 pread rep2 rc=0 text 914135f9 | prompt 468 tok in 2298 ms | gen 32 tok in 1384 ms, 23.12 tok/s | 65->73C
+Qwen3-0.6B-Q8_0 p1500 def rep1 rc=0 text 6fb7dc8f | prompt 1336 tok in 8208 ms | gen 32 tok in 1974 ms, 16.21 tok/s | 65->75C
+Qwen3-0.6B-Q8_0 p1500 pipe rep1 rc=0 text d8ad2d77 | prompt 1336 tok in 9984 ms | gen 32 tok in 1967 ms, 16.27 tok/s | 64->76C | piped
+Qwen3-0.6B-Q8_0 p1500 group0 rep1 rc=0 text d8ad2d77 | prompt 1336 tok in 8767 ms | gen 32 tok in 1978 ms, 16.18 tok/s | 64->77C
+Qwen3-0.6B-Q8_0 p1500 rsplit rep1 rc=0 text d8ad2d77 | prompt 1336 tok in 9584 ms | gen 32 tok in 1969 ms, 16.25 tok/s | 65->77C
+Qwen3-0.6B-Q8_0 p1500 pchunk rep1 rc=0 text d8ad2d77 | prompt 1336 tok in 9879 ms | gen 32 tok in 1968 ms, 16.26 tok/s | 64->75C | piped
+Qwen3-0.6B-Q8_0 p1500 pread rep1 rc=0 text 6fb7dc8f | prompt 1336 tok in 7942 ms | gen 32 tok in 1965 ms, 16.28 tok/s | 64->76C
+Qwen3-0.6B-Q8_0 p1500 def rep2 rc=0 text 6fb7dc8f | prompt 1336 tok in 8044 ms | gen 32 tok in 1957 ms, 16.35 tok/s | 64->75C
+Qwen3-0.6B-Q8_0 p1500 pipe rep2 rc=0 text d8ad2d77 | prompt 1336 tok in 10004 ms | gen 32 tok in 1963 ms, 16.30 tok/s | 64->75C | piped
+Qwen3-0.6B-Q8_0 p1500 group0 rep2 rc=0 text d8ad2d77 | prompt 1336 tok in 8736 ms | gen 32 tok in 1967 ms, 16.27 tok/s | 65->76C
+Qwen3-0.6B-Q8_0 p1500 rsplit rep2 rc=0 text d8ad2d77 | prompt 1336 tok in 9582 ms | gen 32 tok in 1993 ms, 16.06 tok/s | 64->75C
+Qwen3-0.6B-Q8_0 p1500 pchunk rep2 rc=0 text d8ad2d77 | prompt 1336 tok in 9919 ms | gen 32 tok in 1970 ms, 16.25 tok/s | 65->76C | piped
+Qwen3-0.6B-Q8_0 p1500 pread rep2 rc=0 text 6fb7dc8f | prompt 1336 tok in 7973 ms | gen 32 tok in 1975 ms, 16.21 tok/s | 65->75C
+Qwen3-1.7B-Q8_0 p520 def rep1 rc=0 text ac41e41d | prompt 468 tok in 3723 ms | gen 32 tok in 2450 ms, 13.06 tok/s | 64->74C
+Qwen3-1.7B-Q8_0 p520 pipe rep1 rc=0 text ac41e41d | prompt 468 tok in 4385 ms | gen 32 tok in 2502 ms, 12.79 tok/s | 64->75C | piped
+Qwen3-1.7B-Q8_0 p520 group0 rep1 rc=0 text ac41e41d | prompt 468 tok in 3793 ms | gen 32 tok in 2567 ms, 12.47 tok/s | 64->73C
+Qwen3-1.7B-Q8_0 p520 rsplit rep1 rc=0 text ac41e41d | prompt 468 tok in 4468 ms | gen 32 tok in 2642 ms, 12.11 tok/s | 64->73C
+Qwen3-1.7B-Q8_0 p520 pchunk rep1 rc=0 text ac41e41d | prompt 468 tok in 4285 ms | gen 32 tok in 2438 ms, 13.12 tok/s | 64->74C | piped
+Qwen3-1.7B-Q8_0 p520 pread rep1 rc=0 text ac41e41d | prompt 468 tok in 3711 ms | gen 32 tok in 2556 ms, 12.52 tok/s | 64->73C
+Qwen3-1.7B-Q8_0 p520 def rep2 rc=0 text ac41e41d | prompt 468 tok in 3758 ms | gen 32 tok in 2552 ms, 12.54 tok/s | 65->72C
+Qwen3-1.7B-Q8_0 p520 pipe rep2 rc=0 text ac41e41d | prompt 468 tok in 4340 ms | gen 32 tok in 2445 ms, 13.09 tok/s | 64->74C | piped
+Qwen3-1.7B-Q8_0 p520 group0 rep2 rc=0 text ac41e41d | prompt 468 tok in 3784 ms | gen 32 tok in 2552 ms, 12.54 tok/s | 64->73C
+Qwen3-1.7B-Q8_0 p520 rsplit rep2 rc=0 text ac41e41d | prompt 468 tok in 4450 ms | gen 32 tok in 2551 ms, 12.55 tok/s | 64->74C
+Qwen3-1.7B-Q8_0 p520 pchunk rep2 rc=0 text ac41e41d | prompt 468 tok in 4300 ms | gen 32 tok in 2551 ms, 12.54 tok/s | 64->72C | piped
+Qwen3-1.7B-Q8_0 p520 pread rep2 rc=0 text ac41e41d | prompt 468 tok in 3722 ms | gen 32 tok in 2545 ms, 12.57 tok/s | 64->74C
+Qwen3-1.7B-Q8_0 p1500 def rep1 rc=0 text 2e055ee4 | prompt 1336 tok in 12555 ms | gen 32 tok in 3023 ms, 10.59 tok/s | 64->75C
+Qwen3-1.7B-Q8_0 p1500 pipe rep1 rc=0 text 2e055ee4 | prompt 1336 tok in 13598 ms | gen 32 tok in 3028 ms, 10.57 tok/s | 64->76C | piped
+Qwen3-1.7B-Q8_0 p1500 group0 rep1 rc=0 text 2e055ee4 | prompt 1336 tok in 12375 ms | gen 32 tok in 3019 ms, 10.60 tok/s | 65->76C
+Qwen3-1.7B-Q8_0 p1500 rsplit rep1 rc=0 text 2e055ee4 | prompt 1336 tok in 13985 ms | gen 32 tok in 3077 ms, 10.40 tok/s | 64->76C
+Qwen3-1.7B-Q8_0 p1500 pchunk rep1 rc=0 text 2e055ee4 | prompt 1336 tok in 13609 ms | gen 32 tok in 3003 ms, 10.66 tok/s | 64->76C | piped
+Qwen3-1.7B-Q8_0 p1500 pread rep1 rc=0 text 2e055ee4 | prompt 1336 tok in 12549 ms | gen 32 tok in 3011 ms, 10.63 tok/s | 64->76C
+Qwen3-1.7B-Q8_0 p1500 def rep2 rc=0 text 2e055ee4 | prompt 1336 tok in 12640 ms | gen 32 tok in 3008 ms, 10.64 tok/s | 64->75C
+Qwen3-1.7B-Q8_0 p1500 pipe rep2 rc=0 text 2e055ee4 | prompt 1336 tok in 13542 ms | gen 32 tok in 3017 ms, 10.61 tok/s | 65->76C | piped
+Qwen3-1.7B-Q8_0 p1500 group0 rep2 rc=0 text 2e055ee4 | prompt 1336 tok in 12469 ms | gen 32 tok in 3009 ms, 10.63 tok/s | 65->75C
+Qwen3-1.7B-Q8_0 p1500 rsplit rep2 rc=0 text 2e055ee4 | prompt 1336 tok in 14121 ms | gen 32 tok in 3011 ms, 10.63 tok/s | 64->77C
+Qwen3-1.7B-Q8_0 p1500 pchunk rep2 rc=0 text 2e055ee4 | prompt 1336 tok in 13591 ms | gen 32 tok in 2993 ms, 10.69 tok/s | 64->76C | piped
+Qwen3-1.7B-Q8_0 p1500 pread rep2 rc=0 text 2e055ee4 | prompt 1336 tok in 12614 ms | gen 32 tok in 3011 ms, 10.63 tok/s | 64->76C
+SmolLM2-1.7B-Instruct-Q4_0 p520 def rep1 rc=0 text df4dda0e | prompt 469 tok in 5902 ms | gen 9 tok in 793 ms, 11.35 tok/s | 65->85C
+SmolLM2-1.7B-Instruct-Q4_0 p520 pipe rep1 rc=0 text df4dda0e | prompt 469 tok in 5356 ms | gen 9 tok in 716 ms, 12.57 tok/s | 64->76C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p520 group0 rep1 rc=0 text df4dda0e | prompt 469 tok in 4989 ms | gen 9 tok in 712 ms, 12.64 tok/s | 65->75C
+SmolLM2-1.7B-Instruct-Q4_0 p520 rsplit rep1 rc=0 text df4dda0e | prompt 469 tok in 5773 ms | gen 9 tok in 713 ms, 12.62 tok/s | 64->74C
+SmolLM2-1.7B-Instruct-Q4_0 p520 pchunk rep1 rc=0 text df4dda0e | prompt 469 tok in 5288 ms | gen 9 tok in 713 ms, 12.62 tok/s | 65->75C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p520 pread rep1 rc=0 text df4dda0e | prompt 469 tok in 4939 ms | gen 9 tok in 712 ms, 12.64 tok/s | 65->74C
+SmolLM2-1.7B-Instruct-Q4_0 p520 def rep2 rc=0 text df4dda0e | prompt 469 tok in 4863 ms | gen 9 tok in 712 ms, 12.64 tok/s | 64->72C
+SmolLM2-1.7B-Instruct-Q4_0 p520 pipe rep2 rc=0 text df4dda0e | prompt 469 tok in 5672 ms | gen 9 tok in 712 ms, 12.64 tok/s | 64->74C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p520 group0 rep2 rc=0 text df4dda0e | prompt 469 tok in 5228 ms | gen 9 tok in 719 ms, 12.52 tok/s | 64->74C
+SmolLM2-1.7B-Instruct-Q4_0 p520 rsplit rep2 rc=0 text df4dda0e | prompt 469 tok in 5446 ms | gen 9 tok in 711 ms, 12.65 tok/s | 64->74C
+SmolLM2-1.7B-Instruct-Q4_0 p520 pchunk rep2 rc=0 text df4dda0e | prompt 469 tok in 5319 ms | gen 9 tok in 711 ms, 12.65 tok/s | 64->74C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p520 pread rep2 rc=0 text df4dda0e | prompt 469 tok in 5234 ms | gen 9 tok in 712 ms, 12.64 tok/s | 65->74C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 def rep1 rc=0 text 9991b726 | prompt 1338 tok in 16377 ms | gen 14 tok in 1494 ms, 9.37 tok/s | 64->75C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 pipe rep1 rc=0 text 9991b726 | prompt 1338 tok in 17576 ms | gen 14 tok in 1489 ms, 9.40 tok/s | 64->77C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p1500 group0 rep1 rc=0 text 9991b726 | prompt 1338 tok in 16149 ms | gen 14 tok in 1477 ms, 9.48 tok/s | 65->77C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 rsplit rep1 rc=0 text 9991b726 | prompt 1338 tok in 17549 ms | gen 14 tok in 1479 ms, 9.47 tok/s | 65->76C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 pchunk rep1 rc=0 text 9991b726 | prompt 1338 tok in 17440 ms | gen 14 tok in 1479 ms, 9.47 tok/s | 65->76C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p1500 pread rep1 rc=0 text 9991b726 | prompt 1338 tok in 16312 ms | gen 14 tok in 1476 ms, 9.48 tok/s | 64->76C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 def rep2 rc=0 text 9991b726 | prompt 1338 tok in 16108 ms | gen 14 tok in 1478 ms, 9.47 tok/s | 64->75C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 pipe rep2 rc=0 text 9991b726 | prompt 1338 tok in 17340 ms | gen 14 tok in 1479 ms, 9.47 tok/s | 65->76C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p1500 group0 rep2 rc=0 text 9991b726 | prompt 1338 tok in 16124 ms | gen 14 tok in 1480 ms, 9.46 tok/s | 65->76C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 rsplit rep2 rc=0 text 9991b726 | prompt 1338 tok in 17616 ms | gen 14 tok in 1474 ms, 9.50 tok/s | 64->76C
+SmolLM2-1.7B-Instruct-Q4_0 p1500 pchunk rep2 rc=0 text 9991b726 | prompt 1338 tok in 17591 ms | gen 14 tok in 1477 ms, 9.48 tok/s | 64->77C | piped
+SmolLM2-1.7B-Instruct-Q4_0 p1500 pread rep2 rc=0 text 9991b726 | prompt 1338 tok in 16324 ms | gen 14 tok in 1483 ms, 9.44 tok/s | 64->76C
+== charsiu_ppl logits fnv64 per arm (must equal def's)
+Qwen3-0.6B-Q8_0 ppl def fnv64 d8ec692263cc8f6d ppl 1766.7773  over
+Qwen3-0.6B-Q8_0 ppl pipe fnv64 213fcf0dc5e4418c ppl 36.4403  over | piped
+Qwen3-0.6B-Q8_0 ppl group0 fnv64 213fcf0dc5e4418c ppl 36.4403  over
+Qwen3-0.6B-Q8_0 ppl rsplit fnv64 213fcf0dc5e4418c ppl 36.4403  over
+Qwen3-0.6B-Q8_0 ppl pchunk fnv64 213fcf0dc5e4418c ppl 36.4403  over | piped
+Qwen3-0.6B-Q8_0 ppl pread fnv64 d8ec692263cc8f6d ppl 1766.7773  over
+Qwen3-1.7B-Q8_0 ppl def fnv64 315a290276effff4 ppl 21.1789  over
+Qwen3-1.7B-Q8_0 ppl pipe fnv64 315a290276effff4 ppl 21.1789  over | piped
+Qwen3-1.7B-Q8_0 ppl group0 fnv64 315a290276effff4 ppl 21.1789  over
+Qwen3-1.7B-Q8_0 ppl rsplit fnv64 315a290276effff4 ppl 21.1789  over
+Qwen3-1.7B-Q8_0 ppl pchunk fnv64 315a290276effff4 ppl 21.1789  over | piped
+Qwen3-1.7B-Q8_0 ppl pread fnv64 315a290276effff4 ppl 21.1789  over
+SmolLM2-1.7B-Instruct-Q4_0 ppl def fnv64 138c16fc645b8a0c ppl 22.4100  over
+SmolLM2-1.7B-Instruct-Q4_0 ppl pipe fnv64 138c16fc645b8a0c ppl 22.4100  over | piped
+SmolLM2-1.7B-Instruct-Q4_0 ppl group0 fnv64 138c16fc645b8a0c ppl 22.4100  over
+SmolLM2-1.7B-Instruct-Q4_0 ppl rsplit fnv64 138c16fc645b8a0c ppl 22.4100  over
+SmolLM2-1.7B-Instruct-Q4_0 ppl pchunk fnv64 138c16fc645b8a0c ppl 22.4100  over | piped
+SmolLM2-1.7B-Instruct-Q4_0 ppl pread fnv64 138c16fc645b8a0c ppl 22.4100  over
+PIPE3576DONE
+R528DONE
