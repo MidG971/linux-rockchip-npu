@@ -1,0 +1,56 @@
+default mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.2 ms a picture (28 of 31 operations on the NPU). 
+default mobilenet_v1 top3   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+default mobilenet_v2  NPU against CPU: top-1 907 / 653, 19 of 1001 outputs equal, largest difference 124 ran on the RK3576 NPU, 6.5 ms a picture (63 of 65 operations on the NPU). 
+default mobilenet_v2 top3   class 907 5.3%| class 534 2.7%| class 491 1.6%|
+icpad_always mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 4.6 ms a picture (28 of 31 operations on the NPU). 
+icpad_always mobilenet_v1 top3   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+icpad_always mobilenet_v2  NPU against CPU: top-1 907 / 653, 25 of 1001 outputs equal, largest difference 119 ran on the RK3576 NPU, 5.9 ms a picture (63 of 65 operations on the NPU). 
+icpad_always mobilenet_v2 top3   class 907 5.6%| class 534 2.8%| class 491 2.3%|
+tail64 mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 9.1 ms a picture (28 of 31 operations on the NPU). 
+tail64 mobilenet_v1 top3   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+tail64 mobilenet_v2  NPU against CPU: top-1 907 / 653, 29 of 1001 outputs equal, largest difference 122 ran on the RK3576 NPU, 6.3 ms a picture (63 of 65 operations on the NPU). 
+tail64 mobilenet_v2 top3   class 907 7.9%| class 534 3.9%| class 825 3.2%|
+nolift mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.0 ms a picture (28 of 31 operations on the NPU). 
+nolift mobilenet_v1 top3   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+nolift mobilenet_v2  NPU against CPU: top-1 534 / 653, 24 of 1001 outputs equal, largest difference 117 ran on the RK3576 NPU, 5.9 ms a picture (63 of 65 operations on the NPU). 
+nolift mobilenet_v2 top3   class 534 0.3%| class 978 0.3%| class 641 0.3%|
+== CPU top3 v2:  class 653 91.3%| class 753 1.1%| class 835 0.8%|
+== prefixes, default
+upto00_conv_2d             top-1 161 / 161, 401237 of 401408 outputs equal, largest difference 1
+upto01_depthwise_conv_2d   top-1 24 / 24, 353116 of 401408 outputs equal, largest difference 4
+upto02_conv_2d             top-1 199756 / 199756, 176597 of 200704 outputs equal, largest difference 2
+upto03_conv_2d             top-1 3 / 3, 791902 of 1204224 outputs equal, largest difference 60
+upto04_depthwise_conv_2d   top-1 186 / 186, 194190 of 301056 outputs equal, largest difference 17
+upto05_conv_2d             top-1 49120 / 49120, 51778 of 75264 outputs equal, largest difference 4
+upto06_conv_2d             top-1 1178 / 1178, 210736 of 451584 outputs equal, largest difference 26
+upto07_depthwise_conv_2d   top-1 22 / 22, 263390 of 451584 outputs equal, largest difference 38
+upto08_conv_2d             top-1 6729 / 6729, 37896 of 75264 outputs equal, largest difference 7
+upto09_add                 top-1 6729 / 65687, 3457 of 75264 outputs equal, largest difference 78
+upto10_conv_2d             top-1 9 / 9, 162433 of 451584 outputs equal, largest difference 255
+upto11_depthwise_conv_2d   top-1 1020 / 1303, 32541 of 112896 outputs equal, largest difference 245
+upto12_conv_2d             top-1 247 / 20364, 638 of 25088 outputs equal, largest difference 105
+upto13_conv_2d             top-1 23013 / 1509, 26493 of 150528 outputs equal, largest difference 225
+upto14_depthwise_conv_2d   top-1 96833 / 921, 80434 of 150528 outputs equal, largest difference 255
+upto15_conv_2d             top-1 233 / 20339, 1458 of 25088 outputs equal, largest difference 108
+upto16_add                 top-1 233 / 5385, 484 of 25088 outputs equal, largest difference 115
+upto17_conv_2d             top-1 1167 / 1382, 30586 of 150528 outputs equal, largest difference 255
+upto18_depthwise_conv_2d   top-1 5337 / 1466, 79284 of 150528 outputs equal, largest difference 255
+upto19_conv_2d             top-1 17084 / 19292, 1343 of 25088 outputs equal, largest difference 147
+upto20_add                 top-1 17084 / 23302, 551 of 25088 outputs equal, largest difference 139
+upto21_conv_2d             top-1 10609 / 28, 57139 of 150528 outputs equal, largest difference 255
+upto26_conv_2d             top-1 19 / 851, 546 of 12544 outputs equal, largest difference 206
+upto27_add                 top-1 19 / 379, 141 of 12544 outputs equal, largest difference 196
+upto30_conv_2d             top-1 11709 / 8931, 267 of 12544 outputs equal, largest difference 156
+upto31_add                 top-1 11709 / 5982, 148 of 12544 outputs equal, largest difference 166
+upto34_conv_2d             top-1 999 / 3832, 331 of 12544 outputs equal, largest difference 134
+upto35_add                 top-1 999 / 1174, 225 of 12544 outputs equal, largest difference 127
+upto41_conv_2d             top-1 17048 / 17121, 428 of 18816 outputs equal, largest difference 116
+upto42_add                 top-1 17048 / 18118, 320 of 18816 outputs equal, largest difference 121
+upto45_conv_2d             top-1 13653 / 5892, 558 of 18816 outputs equal, largest difference 130
+upto46_add                 top-1 13653 / 7430, 315 of 18816 outputs equal, largest difference 123
+upto52_conv_2d             top-1 3786 / 6213, 137 of 7840 outputs equal, largest difference 138
+upto53_add                 top-1 3786 / 1074, 132 of 7840 outputs equal, largest difference 124
+upto56_conv_2d             top-1 3032 / 4823, 113 of 7840 outputs equal, largest difference 147
+upto57_add                 top-1 3032 / 1607, 100 of 7840 outputs equal, largest difference 163
+upto63_conv_2d             top-1 907 / 653, 19 of 1001 outputs equal, largest difference 124
+upto64_reshape             top-1 907 / 653, 19 of 1001 outputs equal, largest difference 124

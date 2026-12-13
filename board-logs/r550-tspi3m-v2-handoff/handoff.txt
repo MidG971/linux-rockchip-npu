@@ -1,0 +1,14 @@
+op01  alone: 88.04% equal, max 1   chain: 100.00% equal, max 0
+op02  alone: 99.98% equal, max 1   chain: 100.00% equal, max 0
+op03  alone: 99.97% equal, max 1   chain: 100.00% equal, max 0
+op04  alone: 99.12% equal, max 1   chain: 100.00% equal, max 0
+op05  alone: 100.00% equal, max 1   chain: 100.00% equal, max 0
+op06  alone: 100.00% equal, max 0   chain: 27.33% equal, max 50
+op07  alone: 91.74% equal, max 1   chain: 100.00% equal, max 0
+op08  alone: 100.00% equal, max 0   chain: 100.00% equal, max 0
+op10  alone: 99.96% equal, max 1   chain: 36.34% equal, max 53
+op11  alone: 97.95% equal, max 1   chain: 100.00% equal, max 0
+op12  alone: 99.91% equal, max 1   chain: 100.00% equal, max 0
+op13  alone: 99.93% equal, max 1   chain: 100.00% equal, max 0
+op14  alone: 97.91% equal, max 1   chain: 100.00% equal, max 0
+op15  alone: 99.97% equal, max 1   chain: 100.00% equal, max 0

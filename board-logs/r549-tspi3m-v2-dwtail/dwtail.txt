@@ -1,0 +1,63 @@
+old op04  top-1 737 / 186, 230516 of 301056 outputs equal, largest difference 255
+old op05  top-1 0 / 49120, 0 of 75264 outputs equal, largest difference 235
+old op07  top-1 22 / 22, 383891 of 451584 outputs equal, largest difference 255
+old op11  top-1 129 / 1303, 101632 of 112896 outputs equal, largest difference 255
+old op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+old mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.4 ms a picture (28 of 31 operations on the NPU). 
+old mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+old mobilenet_v2  NPU against CPU: top-1 825 / 653, 26 of 1001 outputs equal, largest difference 120 ran on the RK3576 NPU, 6.5 ms a picture (63 of 65 operations on the NPU). 
+old mobilenet_v2 top5   class 825 7.4%| class 491 3.1%| class 534 3.1%|
+new/64 op04  top-1 737 / 186, 230516 of 301056 outputs equal, largest difference 255
+new/64 op05  top-1 49120 / 49120, 75254 of 75264 outputs equal, largest difference 1
+new/64 op07  top-1 22 / 22, 383891 of 451584 outputs equal, largest difference 255
+new/64 op11  top-1 129 / 1303, 101632 of 112896 outputs equal, largest difference 255
+new/64 op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+new/64 mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 4.6 ms a picture (28 of 31 operations on the NPU). 
+new/64 mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+new/64 mobilenet_v2  NPU against CPU: top-1 825 / 653, 27 of 1001 outputs equal, largest difference 124 ran on the RK3576 NPU, 8.4 ms a picture (63 of 65 operations on the NPU). 
+new/64 mobilenet_v2 top5   class 825 3.9%| class 907 3.9%| class 491 2.9%|
+new/64/nolift op04  top-1 737 / 186, 230516 of 301056 outputs equal, largest difference 255
+new/64/nolift op05  top-1 49120 / 49120, 38749 of 75264 outputs equal, largest difference 99
+new/64/nolift op07  top-1 22 / 22, 383891 of 451584 outputs equal, largest difference 255
+new/64/nolift op11  top-1 129 / 1303, 101632 of 112896 outputs equal, largest difference 255
+new/64/nolift op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+new/64/nolift mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.4 ms a picture (28 of 31 operations on the NPU). 
+new/64/nolift mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+new/64/nolift mobilenet_v2  NPU against CPU: top-1 534 / 653, 25 of 1001 outputs equal, largest difference 117 ran on the RK3576 NPU, 6.0 ms a picture (63 of 65 operations on the NPU). 
+new/64/nolift mobilenet_v2 top5   class 534 0.3%| class 978 0.3%| class 641 0.3%|
+new/32 op04  top-1 186 / 186, 298363 of 301056 outputs equal, largest difference 1
+new/32 op05  top-1 49120 / 49120, 75254 of 75264 outputs equal, largest difference 1
+new/32 op07  top-1 22 / 22, 384789 of 451584 outputs equal, largest difference 255
+new/32 op11  top-1 561 / 1303, 101590 of 112896 outputs equal, largest difference 234
+new/32 op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+new/32 mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.1 ms a picture (28 of 31 operations on the NPU). 
+new/32 mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+new/32 mobilenet_v2  NPU against CPU: top-1 825 / 653, 23 of 1001 outputs equal, largest difference 119 ran on the RK3576 NPU, 12.7 ms a picture (63 of 65 operations on the NPU). 
+new/32 mobilenet_v2 top5   class 825 5.1%| class 907 5.1%| class 534 4.2%|
+new/32/nolift op04  top-1 186 / 186, 298363 of 301056 outputs equal, largest difference 1
+new/32/nolift op05  top-1 49120 / 49120, 38749 of 75264 outputs equal, largest difference 99
+new/32/nolift op07  top-1 22 / 22, 384789 of 451584 outputs equal, largest difference 255
+new/32/nolift op11  top-1 561 / 1303, 101590 of 112896 outputs equal, largest difference 234
+new/32/nolift op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+new/32/nolift mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.2 ms a picture (28 of 31 operations on the NPU). 
+new/32/nolift mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+new/32/nolift mobilenet_v2  NPU against CPU: top-1 534 / 653, 25 of 1001 outputs equal, largest difference 117 ran on the RK3576 NPU, 6.3 ms a picture (63 of 65 operations on the NPU). 
+new/32/nolift mobilenet_v2 top5   class 534 0.3%| class 978 0.3%| class 641 0.3%|
+new/16 op04  top-1 186 / 186, 298363 of 301056 outputs equal, largest difference 1
+new/16 op05  top-1 49120 / 49120, 75254 of 75264 outputs equal, largest difference 1
+new/16 op07  top-1 22 / 22, 417143 of 451584 outputs equal, largest difference 1
+new/16 op11  top-1 1303 / 1303, 111393 of 112896 outputs equal, largest difference 1
+new/16 op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+new/16 mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 5.1 ms a picture (28 of 31 operations on the NPU). 
+new/16 mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+new/16 mobilenet_v2  NPU against CPU: top-1 907 / 653, 25 of 1001 outputs equal, largest difference 119 ran on the RK3576 NPU, 12.5 ms a picture (63 of 65 operations on the NPU). 
+new/16 mobilenet_v2 top5   class 907 5.6%| class 534 2.8%| class 491 2.3%|
+new/16/nolift op04  top-1 186 / 186, 298363 of 301056 outputs equal, largest difference 1
+new/16/nolift op05  top-1 49120 / 49120, 38749 of 75264 outputs equal, largest difference 99
+new/16/nolift op07  top-1 22 / 22, 417143 of 451584 outputs equal, largest difference 1
+new/16/nolift op11  top-1 1303 / 1303, 111393 of 112896 outputs equal, largest difference 1
+new/16/nolift op14  top-1 921 / 921, 146986 of 150528 outputs equal, largest difference 1
+new/16/nolift mobilenet_v1  NPU against CPU: top-1 653 / 653, 997 of 1001 outputs equal, largest difference 9 ran on the RK3576 NPU, 4.5 ms a picture (28 of 31 operations on the NPU). 
+new/16/nolift mobilenet_v1 top5   class 653 74.6%| class 907 14.1%| class 458 2.0%|
+new/16/nolift mobilenet_v2  NPU against CPU: top-1 534 / 653, 26 of 1001 outputs equal, largest difference 117 ran on the RK3576 NPU, 5.9 ms a picture (63 of 65 operations on the NPU). 
+new/16/nolift mobilenet_v2 top5   class 534 0.3%| class 978 0.3%| class 641 0.3%|

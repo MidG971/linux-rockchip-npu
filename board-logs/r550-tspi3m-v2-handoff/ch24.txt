@@ -1,0 +1,8 @@
+X=0  top-1 1189 / 1178, 123518 of 451584 outputs equal, largest difference 54
+ROCKET_OC_ATOM=1  top-1 1189 / 1178, 123518 of 451584 outputs equal, largest difference 54
+ROCKET_OC_ODD=1  top-1 1189 / 1178, 123518 of 451584 outputs equal, largest difference 54
+ROCKET_PW_ICPAD32=1  top-1 1189 / 1178, 123518 of 451584 outputs equal, largest difference 54
+ROCKET_NO_ICPAD_REGS=1  top-1 108 / 1178, 94904 of 451584 outputs equal, largest difference 255
+ROCKET_NO_ICPAD_SUM=1  top-1 1178 / 1178, 451126 of 451584 outputs equal, largest difference 5
+ROCKET_PW_NO_ICPAD=1  top-1 22 / 1178, 62218 of 451584 outputs equal, largest difference 255
+ROCKET_NO_LIFT=1  top-1 1178 / 1178, 119895 of 451584 outputs equal, largest difference 255
