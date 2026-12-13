@@ -1,0 +1,7 @@
+X=0  NPU against CPU: top-1 23446 / 65687, 2800 of 75264 outputs equal, largest difference 124 ran on the RK3576 NPU, 534.8 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_NO_LIFT=1  NPU against CPU: top-1 5 / 65687, 2319 of 75264 outputs equal, largest difference 124 ran on the RK3576 NPU, 504.0 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_EWF_KADJ=1  NPU against CPU: top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124 ran on the RK3576 NPU, 2568.2 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_EWF_KADJ=-1  NPU against CPU: top-1 23446 / 65687, 2097 of 75264 outputs equal, largest difference 124 ran on the RK3576 NPU, 515.9 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_EW_SWAP=1  NPU against CPU: top-1 19744 / 65687, 2332 of 75264 outputs equal, largest difference 154 ran on the RK3576 NPU, 510.3 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_REG_SET=0x5044=0x40000000  NPU against CPU: top-1 0 / 65687, 2219 of 75264 outputs equal, largest difference 124 ran on the RK3576 NPU, 2566.1 ms a picture (5 of 5 operations on the NPU). 
+ROCKET_RK3576_ADD=0  NPU against CPU: top-1 65687 / 65687, 69673 of 75264 outputs equal, largest difference 2 ran on the RK3576 NPU, 2.9 ms a picture (4 of 5 operations on the NPU). 
