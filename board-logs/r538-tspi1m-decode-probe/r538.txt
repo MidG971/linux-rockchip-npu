@@ -1,0 +1,30 @@
+700000000
+./rk3588_gemm_test_r537 v0.2.0-328-g2d8f40ea1753
+./charsiu_run v0.2.0-319-g0777043e4976-dirty
+./charsiu_membw v0.2.0-319-g0777043e4976-dirty
+./npu356x_check gguf: open --version: No such file or directory
+da2572f16c061335
+timeouts since boot: 0
+temp 40625
+== 1. CPU read bandwidth, 1/2/4 threads
+MEMBW: 1 thread over 256 MB for 5 s: 5.16 GB/s  (sink 0000002767ffdde6)
+MEMBW: 2 threads over 256 MB for 5 s: 5.46 GB/s  (sink 0000008f6fffdc7e)
+MEMBW: 4 threads over 256 MB for 5 s: 5.28 GB/s  (sink 0000008addffdde6)
+temp 48333
+== 2. int8 in, fp16 out (the new arm), small operands, shift 0
+RK3588 emitter, int8 in, fp16 out (rk356x_out_f16), K=256 N=64
+
+OUT_CVT shift 0, operands in [-8, 7]
+
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells    224 off    0 nan/inf  worst 1.38e+02 rel  rotated 256 off  FAIL
+      got :     260.00    -138.00    -530.00     192.00    -170.00     -32.00
+      want:     260.00    -138.00    -530.00     192.00    -170.00     -32.00
+
+THE CONTROL DID NOT PASS. The emitter is wrong; nothing below would mean anything, so nothing below runs.
+== 2b. K = 1024
+      want:     341.00    -205.00    -754.00    -200.00     302.00    -982.00
+
+THE CONTROL DID NOT PASS. The emitter is wrong; nothing below would mean anything, so nothing below runs.
+STOP: 1 new timeout(s) in section 2b
+R538DONE
