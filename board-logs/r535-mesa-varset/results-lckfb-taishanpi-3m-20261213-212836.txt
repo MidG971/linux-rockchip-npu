@@ -1,0 +1,37 @@
+host lckfb-taishanpi-3m  kernel 7.3.5-edge-rockchip64  glibc 2.43
+compatible: rockchip,rk3576-rknn-core rockchip,rk3576-rknn-core 
+libteflon sha256 4e1c3a3f35848c70
+
+=== conv2d-cal.tflite ===
+HWPATH  RK3576 via compatible
+NPU     partitions 1, nodes 1 -> 1
+TIME    cpu 2.6 ms, npu first 2.8 ms, npu second 2.3 ms
+RESULT  PASS  maxdiff 1, 99.8% exact
+=== cal_k3.tflite ===
+HWPATH  RK3576 via compatible
+NPU     partitions 1, nodes 1 -> 1
+TIME    cpu 1.4 ms, npu first 2.8 ms, npu second 2.1 ms
+RESULT  PASS  maxdiff 1, 99.8% exact
+=== cal_k5_imp.tflite ===
+HWPATH  RK3576 via compatible
+NPU     partitions 1, nodes 1 -> 1
+TIME    cpu 2.9 ms, npu first 2.5 ms, npu second 2.2 ms
+RESULT  PASS  maxdiff 0, 100.0% exact
+=== mobilenet_v1_1.0_224_quant.tflite ===
+HWPATH  RK3576 via compatible
+NPU     partitions 0, nodes 31 -> 31
+TIME    cpu 18.5 ms, npu first 27.8 ms, npu second 18.6 ms
+RESULT  PASS  top-1 npu 653 cpu 653, maxdiff 0, 100.0% exact
+
+      4 HWPATH  RK3576 via compatible
+dmesg (rocket/iommu/timeout, last 10):
+[    0.205097] iommu: Default domain type: Translated
+[    0.205109] iommu: DMA domain TLB invalidation policy: strict mode
+[    1.650718] platform 27b00000.video-codec: Adding to iommu group 0
+[    1.652405] platform 27d00000.vop: Adding to iommu group 1
+[    2.064050] platform 27700000.npu: Adding to iommu group 2
+[    2.070579] platform 27708000.npu: Adding to iommu group 3
+[    5.451028] [drm] Initialized rocket 0.0.0 for rknn on minor 0
+[    5.452272] rocket 27700000.npu: Rockchip NPU core 0 version: 1179210311
+[    5.494849] rocket 27708000.npu: Rockchip NPU core 1 version: 1179210311
+ALL PASS

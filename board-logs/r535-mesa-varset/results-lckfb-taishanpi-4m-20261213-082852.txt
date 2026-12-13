@@ -1,0 +1,38 @@
+host lckfb-taishanpi-4m  kernel 7.3.8-edge-rockchip64  glibc 2.41
+compatible: rockchip,rk3588-rknn-core rockchip,rk3588-rknn-core rockchip,rk3588-rknn-core 
+libteflon sha256 4e1c3a3f35848c70
+
+=== conv2d-cal.tflite ===
+HWPATH  RK3588 via compatible
+NPU     partitions 1, nodes 1 -> 1
+TIME    cpu 1.1 ms, npu first 3.3 ms, npu second 2.8 ms
+RESULT  PASS  maxdiff 1, 100.0% exact
+=== cal_k3.tflite ===
+HWPATH  RK3588 via compatible
+NPU     partitions 1, nodes 1 -> 1
+TIME    cpu 0.5 ms, npu first 1.0 ms, npu second 0.9 ms
+RESULT  PASS  maxdiff 1, 100.0% exact
+=== cal_k5_imp.tflite ===
+HWPATH  RK3588 via compatible
+NPU     partitions 1, nodes 1 -> 1
+TIME    cpu 1.1 ms, npu first 3.1 ms, npu second 2.8 ms
+RESULT  PASS  maxdiff 1, 99.9% exact
+=== mobilenet_v1_1.0_224_quant.tflite ===
+HWPATH  RK3588 via compatible
+NPU     partitions 1, nodes 31 -> 3
+TIME    cpu 11.6 ms, npu first 4.3 ms, npu second 3.0 ms
+RESULT  PASS  top-1 npu 653 cpu 653, maxdiff 2, 99.7% exact
+
+      4 HWPATH  RK3588 via compatible
+dmesg (rocket/iommu/timeout, last 10):
+[209811.491410] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[209811.715406] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[211502.480735] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[211502.736704] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[212016.473307] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[212016.709517] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[216080.965650] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[216081.193758] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[216278.868229] rtw89_8852be 0002:21:00.0: timed out to flush queues
+[216279.096328] rtw89_8852be 0002:21:00.0: timed out to flush queues
+ALL PASS
