@@ -1,0 +1,17 @@
+# run-dattn-confirm 0dfc5af65833 charsiu_run (v0.2.0-334-gf9a5cfa393eb), 2026-12-13T10:03:55Z 7.3.8-edge-rockchip64 boot f66e9f63
+# other NPU users: none
+# temps C: 42 42 42 43 41 41 42  memavail 7341 MB
+R1-dflt-p1000 123c74be302870a0 prompt 1001 tok in 10837 ms gen 128 tok in 13203 ms, 9.69 tok/s 
+R1-cpu-p1000 123c74be302870a0 prompt 1001 tok in 10483 ms gen 128 tok in 13362 ms, 9.58 tok/s 
+R1-dflt-p3800 69a929e74566d8a7 prompt 3800 tok in 48646 ms gen 128 tok in 16504 ms, 7.76 tok/s 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 5000.8 ms inside, 5016.2 ms begin to end
+R1-cpu-p3800 e635cbc0b777b443 prompt 3800 tok in 48709 ms gen 128 tok in 17705 ms, 7.23 tok/s 
+# temps C: 47 47 47 47 46 45 46  memavail 7338 MB
+R2-dflt-p1000 123c74be302870a0 prompt 1001 tok in 10589 ms gen 128 tok in 13332 ms, 9.60 tok/s 
+R2-cpu-p1000 123c74be302870a0 prompt 1001 tok in 10373 ms gen 128 tok in 13299 ms, 9.62 tok/s 
+R2-dflt-p3800 69a929e74566d8a7 prompt 3800 tok in 49961 ms gen 128 tok in 16782 ms, 7.63 tok/s 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 5067.6 ms inside, 5082.9 ms begin to end
+R2-cpu-p3800 e635cbc0b777b443 prompt 3800 tok in 49910 ms gen 128 tok in 17941 ms, 7.13 tok/s 
+# temps C: 46 47 47 47 45 45 45  memavail 7333 MB
+# done 2026-12-13T10:13:16Z
+CONFIRMDONE

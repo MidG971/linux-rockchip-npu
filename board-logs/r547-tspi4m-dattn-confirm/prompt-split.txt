@@ -1,0 +1,49 @@
+# run-prompt-split 53dabcc979f5 charsiu_run (v0.2.0-332-gc4a71e2235cc), 2026-12-13T09:47:43Z 7.3.8-edge-rockchip64 boot f66e9f63
+# other NPU users: none
+# temps C: 37 37 37 37 37 36 37  memavail 7340 MB
+R1-stages d272af1ac4a34c33 prompt 512 tok in 5261 ms
+charsiu batched stages: 512 rows in 4 chunks, 10.20 ms a row (5224 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.10 ms a row       1.0%
+  q k v                1.36 ms a row      13.3%
+  rope + kv copy       0.15 ms a row       1.5%
+  attention            2.08 ms a row      20.4%
+  o proj               0.76 ms a row       7.4%
+  residual             0.11 ms a row       1.1%
+  gate + up            3.65 ms a row      35.8%
+  silu * up            0.00 ms a row       0.0%
+  down                 1.94 ms a row      19.0%
+  residual             0.05 ms a row       0.5%
+  ("residual" after o proj carries the ffn rmsnorm too, and "rope + kv copy" only the rope)
+  matmul rows:     576 calls: 0.00 ms a row inside the NPU entry, 5.01 in its wrapper (staging included), 0.00 on the CPU (0 rows fell back)
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 118.5, prep 5.1, pack+streams 204.6, fini 132.4, submit 54.0, exposed wait 1801.0, sums+dequant 1600.3, deq+outliers+join 0.3; 0.7 ms of CPU stages ran under pipelined rounds
+R1-pipe d272af1ac4a34c33 prompt 512 tok in 4721 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 3210.0 ms in their begins and ends, 1100.3 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 107.3, prep 5.1, pack+streams 184.7, fini 130.2, submit 60.9, exposed wait 1100.5, sums+dequant 1579.2, deq+outliers+join 0.3; 1450.7 ms of CPU stages ran under pipelined rounds
+R1-plain d272af1ac4a34c33 prompt 512 tok in 4950 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 3437.9 ms in their begins and ends, 1303.5 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 45 45 45 45 44 43 44  memavail 7333 MB
+R2-stages d272af1ac4a34c33 prompt 512 tok in 4895 ms
+charsiu batched stages: 512 rows in 4 chunks, 9.48 ms a row (4856 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.10 ms a row       1.0%
+  q k v                1.03 ms a row      10.9%
+  rope + kv copy       0.16 ms a row       1.7%
+  attention            2.05 ms a row      21.6%
+  o proj               0.69 ms a row       7.2%
+  residual             0.11 ms a row       1.2%
+  gate + up            3.51 ms a row      37.0%
+  silu * up            0.00 ms a row       0.0%
+  down                 1.79 ms a row      18.9%
+  residual             0.05 ms a row       0.5%
+  ("residual" after o proj carries the ffn rmsnorm too, and "rope + kv copy" only the rope)
+  matmul rows:     576 calls: 0.00 ms a row inside the NPU entry, 4.54 in its wrapper (staging included), 0.00 on the CPU (0 rows fell back)
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 102.7, prep 5.2, pack+streams 177.3, fini 120.0, submit 50.6, exposed wait 1543.5, sums+dequant 1560.2, deq+outliers+join 0.3; 0.7 ms of CPU stages ran under pipelined rounds
+R2-pipe d272af1ac4a34c33 prompt 512 tok in 4502 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 3023.9 ms in their begins and ends, 1075.2 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 106.6, prep 5.0, pack+streams 182.7, fini 93.2, submit 53.2, exposed wait 1075.5, sums+dequant 1476.4, deq+outliers+join 0.3; 1419.9 ms of CPU stages ran under pipelined rounds
+R2-plain d272af1ac4a34c33 prompt 512 tok in 5135 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 3326.1 ms in their begins and ends, 1059.6 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 47 49 49 48 45 45 45  memavail 7349 MB
+# done 2026-12-13T09:50:51Z
+SPLITDONE

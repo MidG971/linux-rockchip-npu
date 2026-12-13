@@ -1,0 +1,12 @@
+# run-dattn-gate 706185de7736 charsiu_run (v0.2.0-330-g8b016927ebc0), 2026-12-13T09:35:55Z 7.3.8-edge-rockchip64 boot f66e9f63
+# governors:       3 performance 
+# other NPU users: none
+# temps C: 41 41 41 41 40 40 41  memavail 7323 MB
+## B: ppl where the NPU arm runs (token loop past a prompt)
+B Qwen3-4B-Q8_0 base wiki fnv64 edee205592b93fa6 ppl 11.5770  over 948 scored  maxrss  MB
+B Qwen3-4B-Q8_0 base p3800 fnv64 4256e00c8067a66e ppl 16.8830  over 900 scored  maxrss  MB
+B Qwen3-4B-Q8_0 npu wiki fnv64 52da3b3fd9b0def9 ppl 11.6182  over 948 scored  maxrss  MB
+B Qwen3-4B-Q8_0 npu p3800 fnv64 ded99b360d0610ef ppl 16.9724  over 900 scored  maxrss  MB
+# temps C: 42 43 43 43 41 41 41  memavail 7331 MB
+# done 2026-12-13T09:47:09Z
+GATE4BDONE
