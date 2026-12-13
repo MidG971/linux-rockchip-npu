@@ -1,0 +1,28 @@
+# run-dattn-kb 81de2195c11f charsiu_run (v0.2.0-324-g7fc134b2d00b), 2026-12-13T06:53:50Z 7.3.8-edge-rockchip64 boot f66e9f63
+# governors:       3 performance 
+# other NPU users: none
+# temps C: 43 43 43 43 42 41 42  memavail 7343 MB
+R1-base fb9cc82dd935bfcc prompt 3800 tok in 51704 ms gen 128 tok in 17843 ms, 7.17 tok/s peak 5553 MB 
+R1-kv8 3d388dccdbd52ef0 prompt 3800 tok in 48883 ms gen 128 tok in 18158 ms, 7.05 tok/s peak 5603 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 589824 tasks, 0 refused, 6397.7 ms inside, 6419.4 ms begin to end; ms mirror 335.2, plan+q+streams 185.8, submits 476.0, scores wait 2166.6, softmax 1035.8, values wait 2105.8, sum 88.1; 0 mirror appends by cache line
+R1-kv8kb 69a929e74566d8a7 prompt 3800 tok in 46276 ms gen 128 tok in 17153 ms, 7.46 tok/s peak 5579 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 5578.4 ms inside, 5614.8 ms begin to end; ms mirror 694.1, plan+q+streams 118.6, submits 411.3, scores wait 1719.1, softmax 964.6, values wait 1604.6, sum 61.7; 0 mirror appends by cache line
+R1-kv8kbdcc 69a929e74566d8a7 prompt 3800 tok in 46962 ms gen 128 tok in 17006 ms, 7.53 tok/s peak 5344 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 5084.9 ms inside, 5101.6 ms begin to end; ms mirror 132.2, plan+q+streams 122.7, submits 408.1, scores wait 1730.2, softmax 992.4, values wait 1609.9, sum 84.7; 4608 mirror appends by cache line
+R1-kv4kbdcc 544daa74636a4f9c prompt 3800 tok in 47328 ms gen 128 tok in 19546 ms, 6.55 tok/s peak 5615 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 147456 tasks, 0 refused, 1265.1 ms inside, 7668.9 ms begin to end; ms mirror 130.5, plan+q+streams 72.2, submits 390.7, scores wait 62.6, softmax 535.8, values wait 33.0, sum 35.1; 4608 mirror appends by cache line
+R1-kb e635cbc0b777b443 prompt 3800 tok in 46777 ms gen 128 tok in 18134 ms, 7.06 tok/s peak 5288 MB 
+# temps C: 47 47 47 47 46 45 46  memavail 7341 MB
+R2-base fb9cc82dd935bfcc prompt 3800 tok in 47595 ms gen 128 tok in 17847 ms, 7.17 tok/s peak 5607 MB 
+R2-kv8 3d388dccdbd52ef0 prompt 3800 tok in 46129 ms gen 128 tok in 18120 ms, 7.06 tok/s peak 5553 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 589824 tasks, 0 refused, 6421.8 ms inside, 6453.0 ms begin to end; ms mirror 356.9, plan+q+streams 192.1, submits 486.1, scores wait 2145.3, softmax 1024.8, values wait 2122.6, sum 89.2; 0 mirror appends by cache line
+R2-kv8kb 69a929e74566d8a7 prompt 3800 tok in 46562 ms gen 128 tok in 17032 ms, 7.52 tok/s peak 5406 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 5416.6 ms inside, 5451.1 ms begin to end; ms mirror 533.4, plan+q+streams 119.9, submits 399.7, scores wait 1705.8, softmax 976.5, values wait 1609.7, sum 66.9; 0 mirror appends by cache line
+R2-kv8kbdcc 69a929e74566d8a7 prompt 3800 tok in 46279 ms gen 128 tok in 16628 ms, 7.70 tok/s peak 5592 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 4984.4 ms inside, 4996.3 ms begin to end; ms mirror 128.4, plan+q+streams 118.2, submits 370.3, scores wait 1725.4, softmax 976.1, values wait 1601.3, sum 60.0; 4608 mirror appends by cache line
+R2-kv4kbdcc 544daa74636a4f9c prompt 3800 tok in 46048 ms gen 128 tok in 19559 ms, 6.54 tok/s peak 5507 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 147456 tasks, 0 refused, 1258.5 ms inside, 7656.3 ms begin to end; ms mirror 130.6, plan+q+streams 72.4, submits 387.6, scores wait 61.2, softmax 534.2, values wait 32.9, sum 34.2; 4608 mirror appends by cache line
+R2-kb e635cbc0b777b443 prompt 3800 tok in 45558 ms gen 128 tok in 17560 ms, 7.29 tok/s peak 5225 MB 
+# temps C: 47 47 47 47 46 45 46  memavail 7332 MB
+# done 2026-12-13T07:12:37Z
+R530DONE
