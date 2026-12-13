@@ -1,0 +1,19 @@
+rk356x_npu_test: mode=synth tail=vendor no-cmac guard=1 regcmd_count=135
+  iova: regcmd=0x1000 in=0x3000 wt=0x5000 bias=0x7000 out=0x9000
+  PC_DATA_AMOUNT the PC needs: scale 1 -> 0x86, scale 2 -> 0x43
+  expect: in=2 wt=1 acc=64 shift=0 -> 64  (or 32 if the hardware shifts one more)
+run 0: 0.7 ms
+  raw out[0..63]:
+   80 00 80 00 80 00 80 00 80 00 80 00 80 00 80 00
+   80 00 80 00 80 00 80 00 80 00 80 00 80 00 80 00
+   80 00 80 00 80 00 80 00 80 00 80 00 80 00 80 00
+   80 00 80 00 80 00 80 00 80 00 80 00 80 00 80 00
+  raw out[2016..2047]:
+   80 00 80 00 80 00 80 00 80 00 80 00 80 00 80 00
+   80 00 80 00 80 00 80 00 80 00 80 00 80 00 80 00
+  histogram (byte:count): 00:1024 80:1024
+  L1 written: 2048/2048 bytes changed from the canary a5 (first at 0), 0 past the end
+  L2 uniform: no
+  L3 value:   0/2048 bytes == 64 (0x40), 0/2048 == 32 (0x20, one more shift)
+  FAIL (written, wrong value)
+exit=1

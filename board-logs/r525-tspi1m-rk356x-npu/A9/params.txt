@@ -1,0 +1,2 @@
+params: dump=7 amount_scale=1
+test: --repeat 20

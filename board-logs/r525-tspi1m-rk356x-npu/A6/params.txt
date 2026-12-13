@@ -1,0 +1,2 @@
+params: dump=7 amount_scale=1
+test: --tail-next 0xfff00000 --tail-amount 0x48

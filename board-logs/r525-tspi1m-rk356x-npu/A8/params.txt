@@ -1,0 +1,2 @@
+params: dump=7 amount_scale=1
+test: --mode replay --wfile conv1x1_u_rk3566.rknn --wofs 0x5300 --bs-bypass --in 1 --shift 5
