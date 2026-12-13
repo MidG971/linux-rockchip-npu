@@ -1,0 +1,69 @@
+# run-prompt4b f868f8d9e283 charsiu_run (v0.2.0-322-gb782ea2e9687), 2026-12-13T05:21:38Z 7.3.8-edge-rockchip64 boot f66e9f63
+# governors:       3 performance 
+# npu devfreq: 1000000000 cur, 1000000000 min
+# other NPU users: none
+# temps C: 49 49 49 49 49 48 49  memavail 7321 MB
+## B: int4 jobs past 128 rows (rk3588_w4_probe, 3 cores, DATA_REUSE on)
+w4probe K=1024 N=4096 M=64 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=1024 N=4096 M=128 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=64 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=128 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=1024 N=4096 M=128 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=128 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=1024 N=4096 M=128 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=1024 N=4096 M=256 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=128 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=256 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=1024 N=4096 M=128 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=1024 N=4096 M=256 kslice=1024 REFUSED: 2 of 4096 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=128 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+w4probe K=3072 N=2560 M=256 kslice=1024 REFUSED: 3 of 7680 kernels could overflow int16 (use a narrower slice or --out 32)
+# heights exact at 128 tokens: none
+# temps C: 49 49 50 49 49 48 49  memavail 7307 MB
+## C: prompt timing, 2 reps interleaved (-n 16)
+# arms: base lmin512 lmin256 asplit
+C1-base 284c9bbe09aedcb4 prompt 512 tok in 4085 ms gen 16 tok in 1643 ms, 9.74 tok/s peak 4224 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C1-lmin512 17b2b081a877f9ed prompt 512 tok in 4304 ms gen 16 tok in 1677 ms, 9.54 tok/s peak 5039 MB 
+#   long-prompt attention (LATTN_MIN 512, QK 1): 36 layer calls, 4608 rows
+C1-lmin256 17b2b081a877f9ed prompt 512 tok in 4121 ms gen 16 tok in 1677 ms, 9.54 tok/s peak 5503 MB 
+#   long-prompt attention (LATTN_MIN 256, QK 1): 108 layer calls, 13824 rows
+C1-asplit f2b8aeca822ac5ed prompt 512 tok in 4617 ms gen 16 tok in 1684 ms, 9.50 tok/s peak 5561 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+# temps C: 48 48 48 48 46 46 47  memavail 7291 MB
+C2-base 284c9bbe09aedcb4 prompt 512 tok in 4450 ms gen 16 tok in 1645 ms, 9.73 tok/s peak 5109 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C2-lmin512 17b2b081a877f9ed prompt 512 tok in 4212 ms gen 16 tok in 1604 ms, 9.97 tok/s peak 5590 MB 
+#   long-prompt attention (LATTN_MIN 512, QK 1): 36 layer calls, 4608 rows
+C2-lmin256 17b2b081a877f9ed prompt 512 tok in 4133 ms gen 16 tok in 1628 ms, 9.83 tok/s peak 5229 MB 
+#   long-prompt attention (LATTN_MIN 256, QK 1): 108 layer calls, 13824 rows
+C2-asplit f2b8aeca822ac5ed prompt 512 tok in 6208 ms gen 16 tok in 1630 ms, 9.82 tok/s peak 5525 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+# temps C: 49 49 49 49 48 48 49  memavail 7343 MB
+## D: the prompt's batched stage table (CHARSIU_STAGES=1)
+D-base 284c9bbe09aedcb4 prompt 512 tok in 4607 ms gen 16 tok in 1576 ms, 10.15 tok/s peak 5608 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+### D-base
+charsiu batched stages: 512 rows in 4 chunks, 8.93 ms a row (4570 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.09 ms a row       1.0%
+  q k v                1.03 ms a row      11.5%
+  rope + kv copy       0.15 ms a row       1.6%
+  attention            2.05 ms a row      23.0%
+  o proj               0.72 ms a row       8.0%
+  residual             0.10 ms a row       1.2%
+  gate + up            2.71 ms a row      30.3%
+  silu * up            0.33 ms a row       3.7%
+  down                 1.70 ms a row      19.1%
+  residual             0.05 ms a row       0.6%
+  ("residual" after o proj carries the ffn rmsnorm too, and "rope + kv copy" only the rope)
+  matmul rows:     576 calls: 0.00 ms a row inside the NPU entry, 3.74 in its wrapper (staging included), 0.00 on the CPU (0 rows fell back)
+charsiu stages: 7 tokens, 99.1 ms a token
+  token embedding      0.01 ms a token     0.0%
+# temps C: 47 48 48 48 46 45 47  memavail 7335 MB
+## E: WikiText-2, 32 x 512 windows, --batch
+E base fnv64 41c07269a2989b5e ppl 12.6236  over 
+E lmin256 fnv64 48c7af3a5aa25cad ppl 12.6130  over 
+E lmin512 fnv64 a082c0d38e11f176 ppl 12.6622  over 
+# done 2026-12-13T06:51:58Z
+R526DONE
