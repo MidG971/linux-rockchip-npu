@@ -1,0 +1,227 @@
+# run-decode4b2 74a5e0d7b395 charsiu_run (v0.2.0-289-gdd0d32c64278), 2026-12-13T01:24:18Z 7.3.8-edge-rockchip64 boot f66e9f63
+# governors:       3 performance 
+# npu devfreq: 1000000000 cur, 1000000000 min
+# other NPU users: none
+# temps C: 41 41 41 42 40 40 41  memavail 7318 MB
+## C: stage tables (CHARSIU_STAGES=1 CHARSIU_NPU3588_PROF=1)
+C-base-short 29ad8117638bdeca prompt 1 tok in 278 ms gen 128 tok in 11821 ms, 10.83 tok/s peak 5309 MB 
+### C-base-short, the decode table (the last 64 tokens) and the backend's lines
+charsiu stages: 65 tokens, 89.8 ms a token
+  token embedding      0.01 ms a token     0.0%
+  attn rmsnorm         0.26 ms a token     0.3%
+  q k v               14.37 ms a token    16.0%
+  rope + kv copy       0.72 ms a token     0.8%
+  attention            2.09 ms a token     2.3%
+  o proj               8.83 ms a token     9.8%
+  residual             0.10 ms a token     0.1%
+  ffn rmsnorm          0.24 ms a token     0.3%
+  gate + up           34.08 ms a token    37.9%
+  silu * up            0.43 ms a token     0.5%
+  down                21.41 ms a token    23.8%
+  residual             0.09 ms a token     0.1%
+  final rmsnorm        0.01 ms a token     0.0%
+  output head          7.20 ms a token     8.0%
+  quantising x         0.49 ms a token          (inside the rows above)
+charsiu: rk3588 NPU: 32637 calls, 32637 rows, 419121 tasks, 253 tensors packed, 0 refused to the CPU, 9876.5 ms on the device
+charsiu: rk3588 NPU decode knobs: stream decode (task width up to 4096), decode h = 1, K slice 1024 (batched rows a job 64), register cache on, flag wait on, K diagonal off, host pool on, fuse off, batched calls of up to 8 rows stream
+charsiu: rk3588 NPU rounds: 32637 tensor-calls in 18705 rounds (9288 of them grouped, 23220 tensors in those); per token over 129 tokens: 253.0 tensor-calls, 145.0 rounds
+charsiu: rk3588 NPU per call, us: prep 2.9, input+streams 3.7, fini 3.0, submit 8.7, wait 117.1, sums+fini 33.9 (32637 calls)
+charsiu: rk3588 CPU share of decode calls (CHARSIU_NPU3588_CPU_FRAC 0.15, head 0, SDOT): 18576 calls, 22291200 rows, 5766.7 ms, 310.4 us a call
+charsiu: rk3588 NPU out prep at the end of a wait, out < 1 MiB: 55728, 4.6 us each, 256.7 ms in all
+charsiu: rk3588 NPU out prep at the end of a wait, out >= 1 MiB: 387, 35.3 us each, 13.6 ms in all
+charsiu: rk3588 NPU wait by shape: n 4096 k 2560: 4644 calls, 9.0 tasks a call, 34.9 us a call
+charsiu: rk3588 NPU wait by shape: n 1024 k 2560: 9288 calls, 9.0 tasks a call, 34.9 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 4096: 4644 calls, 12.0 tasks a call, 73.3 us a call
+charsiu: rk3588 NPU wait by shape: n 9728 k 2560: 9288 calls, 9.0 tasks a call, 127.9 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 9728: 4644 calls, 30.0 tasks a call, 206.6 us a call
+charsiu: rk3588 NPU wait by shape: n 151936 k 2560: 129 calls, 117.0 tasks a call, 6583.3 us a call
+C-spool0-short 29ad8117638bdeca prompt 1 tok in 167 ms gen 128 tok in 12849 ms, 9.96 tok/s peak 5611 MB 
+### C-spool0-short, the decode table (the last 64 tokens) and the backend's lines
+charsiu stages: 65 tokens, 99.9 ms a token
+  token embedding      0.03 ms a token     0.0%
+  attn rmsnorm         0.26 ms a token     0.3%
+  q k v               15.46 ms a token    15.5%
+  rope + kv copy       0.75 ms a token     0.7%
+  attention            2.42 ms a token     2.4%
+  o proj               9.61 ms a token     9.6%
+  residual             0.09 ms a token     0.1%
+  ffn rmsnorm          0.24 ms a token     0.2%
+  gate + up           36.44 ms a token    36.5%
+  silu * up            1.64 ms a token     1.6%
+  down                25.41 ms a token    25.4%
+  residual             0.09 ms a token     0.1%
+  final rmsnorm        0.01 ms a token     0.0%
+  output head          7.43 ms a token     7.4%
+  quantising x         0.48 ms a token          (inside the rows above)
+charsiu: rk3588 NPU: 32637 calls, 32637 rows, 419121 tasks, 253 tensors packed, 0 refused to the CPU, 9981.8 ms on the device
+charsiu: rk3588 NPU decode knobs: stream decode (task width up to 4096), decode h = 1, K slice 1024 (batched rows a job 64), register cache on, flag wait on, K diagonal off, host pool on, fuse off, batched calls of up to 8 rows stream
+charsiu: rk3588 NPU rounds: 32637 tensor-calls in 18705 rounds (9288 of them grouped, 23220 tensors in those); per token over 129 tokens: 253.0 tensor-calls, 145.0 rounds
+charsiu: rk3588 NPU per call, us: prep 2.8, input+streams 3.6, fini 3.1, submit 8.8, wait 116.6, sums+fini 54.7 (32637 calls)
+charsiu: rk3588 CPU share of decode calls (CHARSIU_NPU3588_CPU_FRAC 0.15, head 0, SDOT): 18576 calls, 22291200 rows, 5884.9 ms, 316.8 us a call
+charsiu: rk3588 NPU out prep at the end of a wait, out < 1 MiB: 55728, 4.5 us each, 250.5 ms in all
+charsiu: rk3588 NPU out prep at the end of a wait, out >= 1 MiB: 387, 41.4 us each, 16.0 ms in all
+charsiu: rk3588 NPU wait by shape: n 4096 k 2560: 4644 calls, 9.0 tasks a call, 21.1 us a call
+charsiu: rk3588 NPU wait by shape: n 1024 k 2560: 9288 calls, 9.0 tasks a call, 21.1 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 4096: 4644 calls, 12.0 tasks a call, 54.0 us a call
+charsiu: rk3588 NPU wait by shape: n 9728 k 2560: 9288 calls, 9.0 tasks a call, 149.3 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 9728: 4644 calls, 30.0 tasks a call, 213.3 us a call
+charsiu: rk3588 NPU wait by shape: n 151936 k 2560: 129 calls, 117.0 tasks a call, 6842.6 us a call
+C-diag-short 29ad8117638bdeca prompt 1 tok in 298 ms gen 128 tok in 12996 ms, 9.85 tok/s peak 5612 MB 
+### C-diag-short, the decode table (the last 64 tokens) and the backend's lines
+charsiu stages: 65 tokens, 99.0 ms a token
+  token embedding      0.08 ms a token     0.1%
+  attn rmsnorm         0.25 ms a token     0.3%
+  q k v               14.58 ms a token    14.7%
+  rope + kv copy       0.74 ms a token     0.8%
+  attention            2.09 ms a token     2.1%
+  o proj              10.03 ms a token    10.1%
+  residual             0.09 ms a token     0.1%
+  ffn rmsnorm          0.24 ms a token     0.2%
+  gate + up           34.71 ms a token    35.1%
+  silu * up            0.40 ms a token     0.4%
+  down                28.32 ms a token    28.6%
+  residual             0.09 ms a token     0.1%
+  final rmsnorm        0.01 ms a token     0.0%
+  output head          7.33 ms a token     7.4%
+  quantising x         0.48 ms a token          (inside the rows above)
+charsiu: rk3588 NPU: 32637 calls, 32637 rows, 282510 tasks, 253 tensors packed, 0 refused to the CPU, 10618.9 ms on the device
+charsiu: rk3588 NPU decode knobs: stream decode (task width up to 4096), decode h = 1, K slice 1024 (batched rows a job 64), register cache on, flag wait on, K diagonal off, host pool on, fuse off, batched calls of up to 8 rows stream
+charsiu: rk3588 NPU rounds: 32637 tensor-calls in 18705 rounds (9288 of them grouped, 23220 tensors in those); per token over 129 tokens: 253.0 tensor-calls, 145.0 rounds
+charsiu: rk3588 NPU K diagonal (KDIAG 0, W4DIAG 1): 9159 of 18705 rounds
+charsiu: rk3588 NPU per call, us: prep 4.6, input+streams 7.3, fini 3.2, submit 9.0, wait 194.7, sums+fini 42.5 (32637 calls)
+charsiu: rk3588 CPU share of decode calls (CHARSIU_NPU3588_CPU_FRAC 0.15, head 0, SDOT): 9417 calls, 18774144 rows, 3968.9 ms, 421.5 us a call
+charsiu: rk3588 NPU out prep at the end of a wait, out < 1 MiB: 42288, 5.7 us each, 240.6 ms in all
+charsiu: rk3588 NPU out prep at the end of a wait, out >= 1 MiB: 13827, 65.0 us each, 898.6 ms in all
+charsiu: rk3588 NPU wait by shape: n 4096 k 2560: 4644 calls, 9.0 tasks a call, 34.2 us a call
+charsiu: rk3588 NPU wait by shape: n 1024 k 2560: 9288 calls, 9.0 tasks a call, 34.2 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 4096: 4644 calls, 3.0 tasks a call, 197.8 us a call
+charsiu: rk3588 NPU wait by shape: n 9728 k 2560: 9288 calls, 9.0 tasks a call, 128.7 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 9728: 4644 calls, 9.6 tasks a call, 622.9 us a call
+charsiu: rk3588 NPU wait by shape: n 151936 k 2560: 129 calls, 117.0 tasks a call, 6758.2 us a call
+C-kv4-p3800 b0a8953b237fb37f prompt 3800 tok in 54637 ms gen 128 tok in 20183 ms, 6.34 tok/s peak 5417 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1668.4 ms inside, 8270.2 ms begin to end; ms mirror 335.9, plan+q+streams 102.3, submits 432.1, scores wait 57.9, softmax 540.0, values wait 33.0, sum 162.1
+### C-kv4-p3800, the decode table (the last 64 tokens) and the backend's lines
+charsiu stages: 65 tokens, 156.3 ms a token
+  token embedding      0.01 ms a token     0.0%
+  attn rmsnorm         0.27 ms a token     0.2%
+  q k v               14.81 ms a token     9.5%
+  rope + kv copy       0.80 ms a token     0.5%
+  attention           64.71 ms a token    41.4%
+  o proj               9.79 ms a token     6.3%
+  residual             0.13 ms a token     0.1%
+  ffn rmsnorm          0.27 ms a token     0.2%
+  gate + up           35.42 ms a token    22.7%
+  silu * up            0.44 ms a token     0.3%
+  down                22.19 ms a token    14.2%
+  residual             0.11 ms a token     0.1%
+  final rmsnorm        0.01 ms a token     0.0%
+  output head          7.30 ms a token     4.7%
+  quantising x         0.52 ms a token          (inside the rows above)
+charsiu: rk3588 NPU: 39974 calls, 990014 rows, 908802 tasks, 253 tensors packed, 0 refused to the CPU, 22141.5 ms on the device
+charsiu: rk3588 NPU decode knobs: stream decode (task width up to 4096), decode h = 1, K slice 1024 (batched rows a job 64), register cache on, flag wait on, K diagonal off, host pool on, fuse off, batched calls of up to 8 rows stream
+charsiu: rk3588 NPU rounds: 39974 tensor-calls in 27230 rounds (13536 of them grouped, 33840 tensors in those); per token over 3928 tokens: 10.2 tensor-calls, 6.9 rounds
+charsiu: rk3588 NPU per call, us: prep 3.6, input+streams 40.1, fini 26.6, submit 17.7, wait 401.4, sums+fini 246.5 (39974 calls)
+charsiu: rk3588 CPU share of decode calls (CHARSIU_NPU3588_CPU_FRAC 0.15, head 0, SDOT): 18432 calls, 22118400 rows, 5383.9 ms, 292.1 us a call
+charsiu: rk3588 NPU out prep at the end of a wait, out < 1 MiB: 55296, 4.7 us each, 259.5 ms in all
+charsiu: rk3588 NPU out prep at the end of a wait, out >= 1 MiB: 26394, 64.9 us each, 1714.1 ms in all
+charsiu: rk3588 NPU wait by shape: n 4096 k 2560: 6768 calls, 13.8 tasks a call, 231.8 us a call
+charsiu: rk3588 NPU wait by shape: n 1024 k 2560: 13536 calls, 9.0 tasks a call, 109.1 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 4096: 6768 calls, 15.8 tasks a call, 234.6 us a call
+charsiu: rk3588 NPU wait by shape: n 9728 k 2560: 13536 calls, 22.4 tasks a call, 468.6 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 9728: 6768 calls, 39.1 tasks a call, 591.7 us a call
+charsiu: rk3588 NPU wait by shape: n 151936 k 2560: 158 calls, 117.0 tasks a call, 6741.9 us a call
+### C-base-p512: the PROMPT's batched stage table (512 tokens) and the backend's lines
+C-base-p512 60a594573f30ca9c prompt 512 tok in 4472 ms gen 128 tok in 12669 ms, 10.10 tok/s peak 5373 MB 
+charsiu batched stages: 512 rows in 4 chunks, 8.66 ms a row (4432 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.09 ms a row       1.0%
+  q k v                0.97 ms a row      11.2%
+  rope + kv copy       0.16 ms a row       1.8%
+  attention            2.03 ms a row      23.5%
+  o proj               0.68 ms a row       7.8%
+  residual             0.11 ms a row       1.3%
+  gate + up            2.51 ms a row      29.0%
+  silu * up            0.31 ms a row       3.6%
+  down                 1.76 ms a row      20.3%
+  residual             0.05 ms a row       0.5%
+  ("residual" after o proj carries the ffn rmsnorm too, and "rope + kv copy" only the rope)
+  matmul rows:     576 calls: 0.00 ms a row inside the NPU entry, 3.48 in its wrapper (staging included), 0.00 on the CPU (0 rows fell back)
+charsiu stages: 63 tokens, 99.5 ms a token
+  token embedding      0.01 ms a token     0.0%
+  attn rmsnorm         0.27 ms a token     0.3%
+  q k v               15.10 ms a token    15.2%
+  rope + kv copy       0.74 ms a token     0.7%
+  attention            7.31 ms a token     7.3%
+  o proj               9.56 ms a token     9.6%
+  residual             0.10 ms a token     0.1%
+  ffn rmsnorm          0.26 ms a token     0.3%
+  gate + up           35.77 ms a token    36.0%
+  silu * up            0.58 ms a token     0.6%
+  down                22.43 ms a token    22.6%
+  residual             0.10 ms a token     0.1%
+  final rmsnorm        0.01 ms a token     0.0%
+  output head          7.22 ms a token     7.3%
+  quantising x         0.51 ms a token          (inside the rows above)
+--- and the last 64, whose table is at the end ---
+charsiu batched stages: 512 rows in 4 chunks, 8.66 ms a row (4432 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.09 ms a row       1.0%
+  q k v                0.97 ms a row      11.2%
+  rope + kv copy       0.16 ms a row       1.8%
+  attention            2.03 ms a row      23.5%
+  o proj               0.68 ms a row       7.8%
+  residual             0.11 ms a row       1.3%
+  gate + up            2.51 ms a row      29.0%
+charsiu: the prompt pipeline is off under CHARSIU_STAGES (its stages overlap)
+charsiu: rk3588 NPU long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows, 0 tasks, 0.0 ms, 0 refused to the CPU, 0 positions mirrored; ms mirror 0.0, q pack 0.0, scores 0.0, softmax 0.0, values 0.0, sum 0.0, alloc 0.0
+charsiu: rk3588 NPU per call, us: prep 3.0, input+streams 9.2, fini 6.0, submit 10.6, wait 167.1, sums+fini 67.2 (33396 calls)
+charsiu: rk3588 NPU wait by shape: n 4096 k 2560: 4896 calls, 9.9 tasks a call, 71.2 us a call
+charsiu: rk3588 NPU wait by shape: n 1024 k 2560: 9792 calls, 9.0 tasks a call, 53.5 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 4096: 4896 calls, 12.7 tasks a call, 122.8 us a call
+charsiu: rk3588 NPU wait by shape: n 9728 k 2560: 9792 calls, 11.5 tasks a call, 196.1 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 9728: 4896 calls, 31.7 tasks a call, 267.7 us a call
+charsiu: rk3588 NPU wait by shape: n 151936 k 2560: 132 calls, 117.0 tasks a call, 6633.9 us a call
+# temps C: 48 48 48 48 47 46 46  memavail 7323 MB
+## D: timing, 2 reps interleaved
+D1-base-p512 60a594573f30ca9c prompt 512 tok in 4305 ms gen 128 tok in 12579 ms, 10.18 tok/s peak 5274 MB 
+D1-spool0-p512 60a594573f30ca9c prompt 512 tok in 4358 ms gen 128 tok in 14192 ms, 9.02 tok/s peak 5380 MB 
+D1-fma-p512 92634937a3f766c5 prompt 512 tok in 4285 ms gen 128 tok in 12511 ms, 10.23 tok/s peak 5613 MB 
+D1-diag-p512 60a594573f30ca9c prompt 512 tok in 4198 ms gen 128 tok in 13254 ms, 9.66 tok/s peak 5375 MB 
+D1-base-p3800 fb9cc82dd935bfcc prompt 3800 tok in 55882 ms gen 128 tok in 18096 ms, 7.07 tok/s peak 5430 MB 
+D1-fma-p3800 aaf0f79c79899cc7 prompt 3800 tok in 58390 ms gen 128 tok in 18479 ms, 6.93 tok/s peak 5552 MB 
+D1-kv3-p3800 8dae316fd3309bae prompt 3800 tok in 56629 ms gen 128 tok in 19589 ms, 6.53 tok/s peak 5475 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 221184 tasks, 0 refused, 1451.9 ms inside, 7758.1 ms begin to end; ms mirror 344.4, plan+q+streams 80.0, submits 399.9, scores wait 59.6, softmax 425.8, values wait 34.3, sum 102.9
+D1-kv4-p3800 b0a8953b237fb37f prompt 3800 tok in 52741 ms gen 128 tok in 20610 ms, 6.21 tok/s peak 5490 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1824.4 ms inside, 8576.9 ms begin to end; ms mirror 400.6, plan+q+streams 99.6, submits 455.2, scores wait 79.1, softmax 556.2, values wait 45.4, sum 183.1
+D1-kv5-p3800 dfbb7b3bed9f4998 prompt 3800 tok in 54475 ms gen 128 tok in 20035 ms, 6.39 tok/s peak 5616 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 368640 tasks, 0 refused, 1846.8 ms inside, 8304.6 ms begin to end; ms mirror 391.9, plan+q+streams 121.8, submits 432.0, scores wait 72.1, softmax 638.0, values wait 40.2, sum 146.3
+D1-kv8-p3800 3d388dccdbd52ef0 prompt 3800 tok in 57150 ms gen 128 tok in 18573 ms, 6.89 tok/s peak 5599 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 589824 tasks, 0 refused, 6531.9 ms inside, 6714.3 ms begin to end; ms mirror 396.8, plan+q+streams 185.7, submits 500.6, scores wait 2054.8, softmax 1038.1, values wait 2164.5, sum 187.4
+D1-kv4fma-p3800 b7b8511ec6d87d7d prompt 3800 tok in 52943 ms gen 128 tok in 20071 ms, 6.38 tok/s peak 5546 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1770.7 ms inside, 8063.2 ms begin to end; ms mirror 368.4, plan+q+streams 103.8, submits 479.9, scores wait 78.7, softmax 537.4, values wait 42.2, sum 155.2
+D1-diag-p3800 fb9cc82dd935bfcc prompt 3800 tok in 56019 ms gen 128 tok in 18473 ms, 6.93 tok/s peak 5473 MB 
+D1-diagkv4-p3800 b0a8953b237fb37f prompt 3800 tok in 54960 ms gen 128 tok in 20981 ms, 6.10 tok/s peak 5511 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1800.8 ms inside, 8539.5 ms begin to end; ms mirror 372.0, plan+q+streams 100.0, submits 442.6, scores wait 66.0, softmax 561.5, values wait 41.0, sum 212.9
+# temps C: 44 45 45 45 43 43 44  memavail 7331 MB
+D2-base-p512 60a594573f30ca9c prompt 512 tok in 4204 ms gen 128 tok in 12738 ms, 10.05 tok/s peak 5433 MB 
+D2-spool0-p512 60a594573f30ca9c prompt 512 tok in 4320 ms gen 128 tok in 14129 ms, 9.06 tok/s peak 5525 MB 
+D2-fma-p512 92634937a3f766c5 prompt 512 tok in 4500 ms gen 128 tok in 12535 ms, 10.21 tok/s peak 5549 MB 
+D2-diag-p512 60a594573f30ca9c prompt 512 tok in 4162 ms gen 128 tok in 13074 ms, 9.79 tok/s peak 5132 MB 
+D2-base-p3800 fb9cc82dd935bfcc prompt 3800 tok in 53231 ms gen 128 tok in 17991 ms, 7.11 tok/s peak 5571 MB 
+D2-fma-p3800 aaf0f79c79899cc7 prompt 3800 tok in 55312 ms gen 128 tok in 17252 ms, 7.42 tok/s peak 5180 MB 
+D2-kv3-p3800 8dae316fd3309bae prompt 3800 tok in 55167 ms gen 128 tok in 20354 ms, 6.29 tok/s peak 5612 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 221184 tasks, 0 refused, 1619.8 ms inside, 8307.4 ms begin to end; ms mirror 357.5, plan+q+streams 81.3, submits 463.2, scores wait 95.7, softmax 430.1, values wait 49.4, sum 137.1
+D2-kv4-p3800 b0a8953b237fb37f prompt 3800 tok in 53978 ms gen 128 tok in 20204 ms, 6.34 tok/s peak 5579 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1716.3 ms inside, 8393.3 ms begin to end; ms mirror 351.6, plan+q+streams 97.7, submits 437.0, scores wait 79.7, softmax 536.9, values wait 41.7, sum 166.5
+D2-kv5-p3800 dfbb7b3bed9f4998 prompt 3800 tok in 52701 ms gen 128 tok in 20222 ms, 6.33 tok/s peak 5328 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 368640 tasks, 0 refused, 1925.7 ms inside, 8454.2 ms begin to end; ms mirror 424.1, plan+q+streams 122.3, submits 447.9, scores wait 68.9, softmax 646.8, values wait 42.1, sum 168.5
+D2-kv8-p3800 3d388dccdbd52ef0 prompt 3800 tok in 53046 ms gen 128 tok in 18568 ms, 6.89 tok/s peak 5372 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 589824 tasks, 0 refused, 6464.4 ms inside, 6675.6 ms begin to end; ms mirror 394.0, plan+q+streams 183.5, submits 491.2, scores wait 2024.4, softmax 1041.7, values wait 2134.4, sum 191.1
+D2-kv4fma-p3800 b7b8511ec6d87d7d prompt 3800 tok in 55009 ms gen 128 tok in 19771 ms, 6.47 tok/s peak 5298 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1785.8 ms inside, 8003.5 ms begin to end; ms mirror 427.3, plan+q+streams 101.1, submits 458.7, scores wait 97.8, softmax 515.9, values wait 46.9, sum 133.2
+D2-diag-p3800 fb9cc82dd935bfcc prompt 3800 tok in 57276 ms gen 128 tok in 18384 ms, 6.96 tok/s peak 5576 MB 
+D2-diagkv4-p3800 b0a8953b237fb37f prompt 3800 tok in 56533 ms gen 128 tok in 21370 ms, 5.99 tok/s peak 5597 MB 
+#   decode attention (CHARSIU_NPU3588_DATTN): 4608 layer calls, 294912 tasks, 0 refused, 1843.4 ms inside, 8655.2 ms begin to end; ms mirror 406.0, plan+q+streams 104.3, submits 444.3, scores wait 69.7, softmax 562.7, values wait 37.5, sum 214.0
+# temps C: 45 45 45 45 44 43 44  memavail 7333 MB
+# done 2026-12-13T02:05:03Z
+R519DONE
