@@ -1,0 +1,287 @@
+# sched_ab rk3588 2026-12-13T00:14:31Z 7.3.8-edge-rockchip64 boot f66e9f63 charsiu_run v0.2.0-286-gcf83de13be0f
+# policy0: cpus 0 1 2 3 governor performance max 1800000
+# policy4: cpus 4 5 governor performance max 2400000
+# policy6: cpus 6 7 governor performance max 2400000
+cpu0:397 cpu1:397 cpu2:397 cpu3:397 cpu4:1024 cpu5:1024 cpu6:1024 cpu7:1024 
+# arms: fixed sched chunk split fixed8 sched8; NPU env: CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3
+# temps C: 37 37 37 37 37 37 37
+1 Qwen3-0.6B-Q8_0 dec fixed c5e5ce98b45a3a7c gen 128 tok in 3080 ms, 41.56 tok/s prompt 12 tok in 70 ms 
+1 Qwen3-0.6B-Q8_0 dec sched c5e5ce98b45a3a7c gen 128 tok in 3036 ms, 42.16 tok/s prompt 12 tok in 59 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/5/6 (112 us vs 119 none); attn_output 2/3/9 (70 us vs 74 none); ffn_gate+ffn_up 0/0/0 (a share lost: 143 us vs 139 none); ffn_down 3/6/5 (136 us vs 149 none); ffn_down 2/4/7 (93 us vs 98 none); attn_q+attn_k+attn_v 3/6/7 (166 us vs 179 none); attn_output 4/7/7 (97 us vs 109 none); 7 of 7 shapes frozen, 1365 polls
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.96 0.99 0.97 0.58 (13477 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 dec chunk c5e5ce98b45a3a7c gen 128 tok in 3034 ms, 42.19 tok/s prompt 12 tok in 60 ms 
+    sched: pool speeds by CPU 0.92 1.00 1.00 1.00 0.97 0.98 0.97 0.62 (17075 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 dec split c5e5ce98b45a3a7c gen 128 tok in 3064 ms, 41.77 tok/s prompt 12 tok in 59 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/3/6 (114 us vs 119 none); attn_output 0/7/7 (71 us vs 74 none); ffn_gate+ffn_up 0/0/0 (a share lost: 146 us vs 139 none); ffn_down 2/5/5 (138 us vs 148 none); ffn_down 0/0/0 (a share lost: 99 us vs 97 none); attn_q+attn_k+attn_v 4/6/6 (165 us vs 177 none); attn_output 3/7/7 (96 us vs 108 none); 7 of 7 shapes frozen, 1299 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+1 Qwen3-0.6B-Q8_0 dec fixed8 c5e5ce98b45a3a7c gen 128 tok in 8495 ms, 15.07 tok/s prompt 12 tok in 177 ms 
+1 Qwen3-0.6B-Q8_0 dec sched8 c5e5ce98b45a3a7c gen 128 tok in 4026 ms, 31.79 tok/s prompt 12 tok in 432 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 122 us vs 121 none); attn_output 1/1/1 (74 us vs 75 none); ffn_gate+ffn_up 0/0/0 (139 us vs 141 none); ffn_down 0/0/0 (a share lost: 148 us vs 149 none); ffn_down 0/0/0 (a share lost: 100 us vs 99 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 179 us vs 180 none); attn_output 0/0/0 (a share lost: 109 us vs 108 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.32 0.30 0.38 0.32 0.97 0.88 0.95 0.79 (3290 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p512 fixed dd84a150faa72324 gen 16 tok in 428 ms, 37.36 tok/s prompt 520 tok in 1459 ms 
+1 Qwen3-0.6B-Q8_0 p512 sched dd84a150faa72324 gen 16 tok in 437 ms, 36.65 tok/s prompt 520 tok in 1344 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/7/7 (115 us vs 119 none); attn_output 0/7/7 (74 us vs 75 none); ffn_gate+ffn_up 0/0/0 (a share lost: 141 us vs 139 none); ffn_down 3/7/7 (141 us vs 149 none); ffn_down 0/0/0 (a share lost: 97 us vs 97 none); attn_q+attn_k+attn_v 3/6/6 (166 us vs 179 none); attn_output 4/7/7 (98 us vs 110 none); 7 of 7 shapes frozen, 1134 polls
+    sched: pool speeds by CPU 0.39 0.32 0.39 0.39 0.97 0.99 0.96 0.66 (6974 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p512 chunk dd84a150faa72324 gen 16 tok in 422 ms, 37.88 tok/s prompt 520 tok in 1355 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.96 0.96 0.96 0.58 (7659 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p512 split dd84a150faa72324 gen 16 tok in 435 ms, 36.74 tok/s prompt 520 tok in 1366 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/4 (111 us vs 123 none); attn_output 0/7/7 (73 us vs 75 none); ffn_gate+ffn_up 0/0/0 (a share lost: 141 us vs 138 none); ffn_down 2/6/6 (139 us vs 148 none); ffn_down 0/0/0 (a share lost: 97 us vs 97 none); attn_q+attn_k+attn_v 3/6/6 (162 us vs 178 none); attn_output 3/7/7 (99 us vs 109 none); 7 of 7 shapes frozen, 1326 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+1 Qwen3-0.6B-Q8_0 p512 fixed8 dd84a150faa72324 gen 16 tok in 1166 ms, 13.72 tok/s prompt 520 tok in 1971 ms 
+1 Qwen3-0.6B-Q8_0 p512 sched8 dd84a150faa72324 gen 16 tok in 695 ms, 23.03 tok/s prompt 520 tok in 1754 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 122 us vs 122 none); attn_output 0/0/0 (a share lost: 76 us vs 76 none); ffn_gate+ffn_up 0/0/0 (a share lost: 141 us vs 141 none); ffn_down 0/0/0 (a share lost: 148 us vs 148 none); ffn_down 0/0/0 (a share lost: 100 us vs 100 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 179 us vs 178 none); attn_output 0/0/0 (a share lost: 110 us vs 111 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.33 0.32 0.33 0.32 0.89 0.96 0.98 0.97 (5793 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p3400 fixed 556130b2f0e232bb gen 16 tok in 793 ms, 20.18 tok/s prompt 3407 tok in 14351 ms 
+1 Qwen3-0.6B-Q8_0 p3400 sched 556130b2f0e232bb gen 16 tok in 831 ms, 19.25 tok/s prompt 3407 tok in 14055 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/6/6 (114 us vs 122 none); attn_output 0/0/0 (a share lost: 110 us vs 108 none); ffn_gate+ffn_up 0/0/0 (a share lost: 144 us vs 141 none); ffn_down 0/2/3 (147 us vs 149 none); ffn_down 0/0/0 (a share lost: 111 us vs 99 none); attn_q+attn_k+attn_v 4/6/6 (166 us vs 180 none); attn_output 5/6/6 (131 us vs 137 none); 7 of 7 shapes frozen, 1272 polls
+    sched: pool speeds by CPU 0.35 0.39 0.39 0.39 0.97 0.98 0.95 0.58 (31549 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p3400 chunk 556130b2f0e232bb gen 16 tok in 813 ms, 19.68 tok/s prompt 3407 tok in 13984 ms 
+    sched: pool speeds by CPU 0.52 1.00 1.00 1.00 0.98 0.94 0.95 0.53 (32428 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p3400 split 556130b2f0e232bb gen 16 tok in 845 ms, 18.93 tok/s prompt 3407 tok in 14163 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 124 us vs 119 none); attn_output 0/0/0 (a share lost: 104 us vs 102 none); ffn_gate+ffn_up 0/0/0 (a share lost: 144 us vs 142 none); ffn_down 0/0/0 (a share lost: 149 us vs 149 none); ffn_down 0/0/0 (a share lost: 113 us vs 99 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 179 us vs 179 none); attn_output 5/8/8 (133 us vs 136 none); 7 of 7 shapes frozen, 1299 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+1 Qwen3-0.6B-Q8_0 p3400 fixed8 556130b2f0e232bb gen 16 tok in 1417 ms, 11.29 tok/s prompt 3407 tok in 29851 ms 
+1 Qwen3-0.6B-Q8_0 p3400 sched8 556130b2f0e232bb gen 16 tok in 1092 ms, 14.65 tok/s prompt 3407 tok in 30867 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 124 us vs 123 none); attn_output 1/1/1 (103 us vs 105 none); ffn_gate+ffn_up 0/0/0 (a share lost: 143 us vs 143 none); ffn_down 0/0/0 (a share lost: 149 us vs 149 none); ffn_down 0/0/0 (a share lost: 100 us vs 100 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 180 us vs 179 none); attn_output 0/0/0 (134 us vs 137 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.34 0.34 0.34 0.34 0.99 0.94 0.96 0.97 (30113 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 dec fixed 2fdeaa59ffd1405f gen 128 tok in 6570 ms, 19.48 tok/s prompt 12 tok in 161 ms 
+1 Qwen3-1.7B-Q8_0 dec sched 2fdeaa59ffd1405f gen 128 tok in 6878 ms, 18.61 tok/s prompt 12 tok in 167 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 3/5/5 (200 us vs 222 none); attn_output 1/7/7 (109 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 465 us vs 448 none); ffn_down 0/6/6 (267 us vs 279 none); 4 of 4 shapes frozen, 576 polls
+    sched: pool speeds by CPU 0.45 0.39 0.39 0.39 0.98 0.95 0.96 0.61 (13740 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 dec chunk 2fdeaa59ffd1405f gen 128 tok in 6605 ms, 19.38 tok/s prompt 12 tok in 164 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.98 0.95 0.94 0.53 (17284 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 dec split 2fdeaa59ffd1405f gen 128 tok in 6897 ms, 18.56 tok/s prompt 12 tok in 162 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/4 (204 us vs 222 none); attn_output 0/0/0 (a share lost: 122 us vs 111 none); ffn_gate+ffn_up 0/0/0 (a share lost: 450 us vs 447 none); ffn_down 1/6/6 (267 us vs 277 none); 4 of 4 shapes frozen, 744 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+1 Qwen3-1.7B-Q8_0 dec fixed8 2fdeaa59ffd1405f gen 128 tok in 13112 ms, 9.76 tok/s prompt 12 tok in 550 ms 
+1 Qwen3-1.7B-Q8_0 dec sched8 2fdeaa59ffd1405f gen 128 tok in 9246 ms, 13.84 tok/s prompt 12 tok in 906 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 222 us vs 223 none); attn_output 0/0/0 (a share lost: 110 us vs 110 none); ffn_gate+ffn_up 0/0/0 (a share lost: 445 us vs 445 none); ffn_down 0/0/0 (a share lost: 277 us vs 278 none); 4 of 4 shapes frozen, 192 polls
+    sched: pool speeds by CPU 0.37 0.36 0.35 0.38 0.91 0.99 0.91 0.98 (3887 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p512 fixed 88becbb12592fa5b gen 16 tok in 897 ms, 17.84 tok/s prompt 520 tok in 3029 ms 
+1 Qwen3-1.7B-Q8_0 p512 sched 88becbb12592fa5b gen 16 tok in 935 ms, 17.12 tok/s prompt 520 tok in 3014 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/4 (194 us vs 225 none); attn_output 0/6/6 (110 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 459 us vs 448 none); ffn_down 1/6/6 (268 us vs 277 none); 4 of 4 shapes frozen, 624 polls
+    sched: pool speeds by CPU 0.36 0.35 0.39 0.39 0.98 0.96 0.93 0.65 (7480 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p512 chunk 88becbb12592fa5b gen 16 tok in 890 ms, 17.98 tok/s prompt 520 tok in 2989 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.99 0.96 0.94 0.58 (7889 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p512 split 88becbb12592fa5b gen 16 tok in 945 ms, 16.92 tok/s prompt 520 tok in 3020 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/4 (201 us vs 222 none); attn_output 0/6/6 (110 us vs 113 none); ffn_gate+ffn_up 0/0/0 (a share lost: 452 us vs 451 none); ffn_down 0/5/5 (275 us vs 281 none); 4 of 4 shapes frozen, 696 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+1 Qwen3-1.7B-Q8_0 p512 fixed8 88becbb12592fa5b gen 16 tok in 1723 ms, 9.28 tok/s prompt 520 tok in 3653 ms 
+1 Qwen3-1.7B-Q8_0 p512 sched8 88becbb12592fa5b gen 16 tok in 1291 ms, 12.40 tok/s prompt 520 tok in 6408 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 223 us vs 225 none); attn_output 0/0/0 (a share lost: 113 us vs 113 none); ffn_gate+ffn_up 0/0/0 (a share lost: 443 us vs 447 none); ffn_down 0/0/0 (a share lost: 280 us vs 280 none); 4 of 4 shapes frozen, 264 polls
+    sched: pool speeds by CPU 0.36 0.35 0.37 0.36 0.93 0.99 0.94 0.97 (6340 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p3400 fixed c624d86fa7e38cce gen 16 tok in 1216 ms, 13.16 tok/s prompt 3407 tok in 25194 ms 
+1 Qwen3-1.7B-Q8_0 p3400 sched c624d86fa7e38cce gen 16 tok in 1280 ms, 12.50 tok/s prompt 3407 tok in 24700 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/6/6 (207 us vs 220 none); attn_output 3/5/5 (122 us vs 129 none); ffn_gate+ffn_up 0/0/0 (a share lost: 466 us vs 465 none); ffn_down 1/7/5 (269 us vs 278 none); 4 of 4 shapes frozen, 768 polls
+    sched: pool speeds by CPU 0.39 0.33 0.41 0.39 0.96 0.98 0.96 0.56 (33238 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p3400 chunk c624d86fa7e38cce gen 16 tok in 1251 ms, 12.79 tok/s prompt 3407 tok in 24776 ms 
+    sched: pool speeds by CPU 0.48 1.00 0.40 1.00 0.97 0.99 0.92 0.49 (33642 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p3400 split c624d86fa7e38cce gen 16 tok in 1259 ms, 12.71 tok/s prompt 3407 tok in 25270 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 2/4/3 (204 us vs 222 none); attn_output 3/6/5 (108 us vs 117 none); ffn_gate+ffn_up 0/0/0 (a share lost: 448 us vs 450 none); ffn_down 4/4/4 (261 us vs 278 none); 4 of 4 shapes frozen, 888 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+1 Qwen3-1.7B-Q8_0 p3400 fixed8 c624d86fa7e38cce gen 16 tok in 2063 ms, 7.76 tok/s prompt 3407 tok in 58406 ms 
+1 Qwen3-1.7B-Q8_0 p3400 sched8 c624d86fa7e38cce gen 16 tok in 1636 ms, 9.78 tok/s prompt 3407 tok in 55085 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 222 us vs 223 none); attn_output 0/0/0 (a share lost: 117 us vs 116 none); ffn_gate+ffn_up 0/0/0 (a share lost: 451 us vs 447 none); ffn_down 0/0/0 (a share lost: 280 us vs 280 none); 4 of 4 shapes frozen, 288 polls
+    sched: pool speeds by CPU 0.39 0.37 0.38 0.37 0.97 0.95 0.93 0.97 (32261 jobs timed, guided chunks on)
+# temps C: 44 44 44 45 42 42 43
+2 Qwen3-0.6B-Q8_0 dec fixed c5e5ce98b45a3a7c gen 128 tok in 3034 ms, 42.19 tok/s prompt 12 tok in 59 ms 
+2 Qwen3-0.6B-Q8_0 dec sched c5e5ce98b45a3a7c gen 128 tok in 3060 ms, 41.83 tok/s prompt 12 tok in 61 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/7/7 (114 us vs 122 none); attn_output 2/3/7 (69 us vs 74 none); ffn_gate+ffn_up 0/0/0 (a share lost: 142 us vs 139 none); ffn_down 3/6/6 (139 us vs 149 none); ffn_down 1/7/7 (96 us vs 99 none); attn_q+attn_k+attn_v 2/7/7 (168 us vs 179 none); attn_output 3/7/7 (97 us vs 108 none); 7 of 7 shapes frozen, 1158 polls
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.98 0.97 0.96 0.57 (13482 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 dec chunk c5e5ce98b45a3a7c gen 128 tok in 3020 ms, 42.38 tok/s prompt 12 tok in 60 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.98 0.96 0.96 0.62 (17075 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 dec split c5e5ce98b45a3a7c gen 128 tok in 3045 ms, 42.04 tok/s prompt 12 tok in 60 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/4/5 (115 us vs 121 none); attn_output 0/7/7 (72 us vs 74 none); ffn_gate+ffn_up 0/0/0 (a share lost: 144 us vs 139 none); ffn_down 2/7/7 (143 us vs 149 none); ffn_down 3/3/3 (93 us vs 98 none); attn_q+attn_k+attn_v 3/7/6 (165 us vs 179 none); attn_output 3/6/6 (95 us vs 108 none); 7 of 7 shapes frozen, 1203 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+2 Qwen3-0.6B-Q8_0 dec fixed8 c5e5ce98b45a3a7c gen 128 tok in 8552 ms, 14.97 tok/s prompt 12 tok in 146 ms 
+2 Qwen3-0.6B-Q8_0 dec sched8 c5e5ce98b45a3a7c gen 128 tok in 4054 ms, 31.57 tok/s prompt 12 tok in 200 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 121 us vs 121 none); attn_output 1/1/1 (74 us vs 75 none); ffn_gate+ffn_up 0/0/0 (a share lost: 140 us vs 140 none); ffn_down 0/0/0 (a share lost: 149 us vs 149 none); ffn_down 0/0/0 (a share lost: 99 us vs 100 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 182 us vs 181 none); attn_output 0/0/0 (a share lost: 109 us vs 109 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.26 0.28 0.33 0.27 0.88 0.91 0.94 0.86 (3282 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p512 fixed dd84a150faa72324 gen 16 tok in 424 ms, 37.74 tok/s prompt 520 tok in 1368 ms 
+2 Qwen3-0.6B-Q8_0 p512 sched dd84a150faa72324 gen 16 tok in 437 ms, 36.58 tok/s prompt 520 tok in 1350 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/6/6 (113 us vs 120 none); attn_output 3/6/6 (68 us vs 76 none); ffn_gate+ffn_up 0/0/0 (a share lost: 141 us vs 138 none); ffn_down 2/5/5 (not settled, 112 calls); ffn_down 0/0/0 (a share lost: 97 us vs 97 none); attn_q+attn_k+attn_v 3/7/7 (173 us vs 177 none); attn_output 5/6/6 (96 us vs 110 none); 6 of 7 shapes frozen, 1290 polls
+    sched: pool speeds by CPU 0.38 0.39 0.35 0.39 0.96 0.97 0.98 0.63 (6956 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p512 chunk dd84a150faa72324 gen 16 tok in 419 ms, 38.15 tok/s prompt 520 tok in 1349 ms 
+    sched: pool speeds by CPU 1.00 0.54 1.00 1.00 0.98 0.97 0.96 0.57 (7664 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p512 split dd84a150faa72324 gen 16 tok in 436 ms, 36.73 tok/s prompt 520 tok in 1355 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/5/5 (113 us vs 119 none); attn_output 0/0/0 (a share lost: 79 us vs 75 none); ffn_gate+ffn_up 0/0/0 (a share lost: 142 us vs 138 none); ffn_down 3/7/7 (140 us vs 148 none); ffn_down 1/3/3 (93 us vs 98 none); attn_q+attn_k+attn_v 3/7/7 (166 us vs 178 none); attn_output 5/6/6 (97 us vs 109 none); 7 of 7 shapes frozen, 1368 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+2 Qwen3-0.6B-Q8_0 p512 fixed8 dd84a150faa72324 gen 16 tok in 1171 ms, 13.66 tok/s prompt 520 tok in 2334 ms 
+2 Qwen3-0.6B-Q8_0 p512 sched8 dd84a150faa72324 gen 16 tok in 690 ms, 23.18 tok/s prompt 520 tok in 1851 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 122 us vs 120 none); attn_output 0/0/0 (a share lost: 76 us vs 76 none); ffn_gate+ffn_up 0/0/0 (a share lost: 140 us vs 139 none); ffn_down 0/0/0 (a share lost: 149 us vs 148 none); ffn_down 0/0/0 (a share lost: 100 us vs 100 none); attn_q+attn_k+attn_v 0/0/0 (179 us vs 182 none); attn_output 0/0/0 (a share lost: 111 us vs 110 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.40 0.31 0.31 0.40 0.96 0.98 0.90 0.77 (5790 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p3400 fixed 556130b2f0e232bb gen 16 tok in 786 ms, 20.36 tok/s prompt 3407 tok in 14326 ms 
+2 Qwen3-0.6B-Q8_0 p3400 sched 556130b2f0e232bb gen 16 tok in 818 ms, 19.57 tok/s prompt 3407 tok in 14112 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/7/7 (114 us vs 122 none); attn_output 1/1/3 (91 us vs 92 none); ffn_gate+ffn_up 0/0/0 (a share lost: 142 us vs 141 none); ffn_down 1/8/5 (141 us vs 149 none); ffn_down 0/0/0 (a share lost: 107 us vs 99 none); attn_q+attn_k+attn_v 4/7/7 (164 us vs 178 none); attn_output 6/8/7 (111 us vs 124 none); 7 of 7 shapes frozen, 1275 polls
+    sched: pool speeds by CPU 0.34 0.39 0.39 0.39 0.98 0.98 0.95 0.61 (31615 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p3400 chunk 556130b2f0e232bb gen 16 tok in 781 ms, 20.49 tok/s prompt 3407 tok in 14112 ms 
+    sched: pool speeds by CPU 0.39 0.36 1.00 1.00 0.98 0.98 0.98 0.56 (32630 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p3400 split 556130b2f0e232bb gen 16 tok in 788 ms, 20.31 tok/s prompt 3407 tok in 14180 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/2/4 (109 us vs 120 none); attn_output 1/1/4 (82 us vs 83 none); ffn_gate+ffn_up 0/0/0 (a share lost: 141 us vs 140 none); ffn_down 3/7/7 (139 us vs 149 none); ffn_down 0/0/0 (a share lost: 100 us vs 98 none); attn_q+attn_k+attn_v 3/6/6 (165 us vs 178 none); attn_output 7/7/7 (103 us vs 117 none); 7 of 7 shapes frozen, 1230 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+2 Qwen3-0.6B-Q8_0 p3400 fixed8 556130b2f0e232bb gen 16 tok in 1429 ms, 11.20 tok/s prompt 3407 tok in 29378 ms 
+2 Qwen3-0.6B-Q8_0 p3400 sched8 556130b2f0e232bb gen 16 tok in 1098 ms, 14.57 tok/s prompt 3407 tok in 28530 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 122 us vs 121 none); attn_output 0/0/0 (a share lost: 105 us vs 105 none); ffn_gate+ffn_up 0/0/0 (a share lost: 142 us vs 143 none); ffn_down 0/0/0 (a share lost: 149 us vs 149 none); ffn_down 0/0/0 (a share lost: 100 us vs 98 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 178 us vs 180 none); attn_output 0/0/0 (a share lost: 136 us vs 135 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.35 0.35 0.34 0.35 0.97 0.93 0.94 0.94 (29789 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 dec fixed 2fdeaa59ffd1405f gen 128 tok in 6602 ms, 19.39 tok/s prompt 12 tok in 161 ms 
+2 Qwen3-1.7B-Q8_0 dec sched 2fdeaa59ffd1405f gen 128 tok in 6862 ms, 18.65 tok/s prompt 12 tok in 165 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 2/5/5 (200 us vs 223 none); attn_output 0/6/6 (107 us vs 113 none); ffn_gate+ffn_up 0/0/0 (a share lost: 471 us vs 446 none); ffn_down 0/5/6 (271 us vs 277 none); 4 of 4 shapes frozen, 720 polls
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.96 0.97 0.96 0.56 (13739 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 dec chunk 2fdeaa59ffd1405f gen 128 tok in 6584 ms, 19.44 tok/s prompt 12 tok in 164 ms 
+    sched: pool speeds by CPU 1.00 0.78 1.00 1.00 0.99 0.95 0.93 0.59 (17281 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 dec split 2fdeaa59ffd1405f gen 128 tok in 6851 ms, 18.68 tok/s prompt 12 tok in 161 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/5/5 (211 us vs 243 none); attn_output 0/6/6 (107 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 449 us vs 448 none); ffn_down 2/5/5 (258 us vs 278 none); 4 of 4 shapes frozen, 648 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+2 Qwen3-1.7B-Q8_0 dec fixed8 2fdeaa59ffd1405f gen 128 tok in 13117 ms, 9.76 tok/s prompt 12 tok in 564 ms 
+2 Qwen3-1.7B-Q8_0 dec sched8 2fdeaa59ffd1405f gen 128 tok in 9249 ms, 13.84 tok/s prompt 12 tok in 1094 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 223 us vs 221 none); attn_output 0/0/0 (a share lost: 110 us vs 111 none); ffn_gate+ffn_up 0/0/0 (a share lost: 447 us vs 445 none); ffn_down 0/0/0 (a share lost: 279 us vs 279 none); 4 of 4 shapes frozen, 264 polls
+    sched: pool speeds by CPU 0.33 0.32 0.35 0.37 0.99 0.89 0.88 0.91 (3949 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p512 fixed 88becbb12592fa5b gen 16 tok in 894 ms, 17.91 tok/s prompt 520 tok in 3012 ms 
+2 Qwen3-1.7B-Q8_0 p512 sched 88becbb12592fa5b gen 16 tok in 931 ms, 17.18 tok/s prompt 520 tok in 2955 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 2/5/5 (193 us vs 223 none); attn_output 0/6/6 (110 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 462 us vs 451 none); ffn_down 3/5/4 (254 us vs 281 none); 4 of 4 shapes frozen, 888 polls
+    sched: pool speeds by CPU 0.39 0.37 0.39 0.39 0.98 0.97 0.97 0.57 (7482 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p512 chunk 88becbb12592fa5b gen 16 tok in 895 ms, 17.88 tok/s prompt 520 tok in 2967 ms 
+    sched: pool speeds by CPU 0.37 0.49 1.00 1.00 0.95 0.99 0.94 0.63 (7890 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p512 split 88becbb12592fa5b gen 16 tok in 929 ms, 17.22 tok/s prompt 520 tok in 3026 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/4 (201 us vs 223 none); attn_output 0/6/6 (109 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 460 us vs 449 none); ffn_down 1/6/6 (269 us vs 277 none); 4 of 4 shapes frozen, 744 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+2 Qwen3-1.7B-Q8_0 p512 fixed8 88becbb12592fa5b gen 16 tok in 1738 ms, 9.21 tok/s prompt 520 tok in 4898 ms 
+2 Qwen3-1.7B-Q8_0 p512 sched8 88becbb12592fa5b gen 16 tok in 1308 ms, 12.24 tok/s prompt 520 tok in 6838 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (221 us vs 223 none); attn_output 0/0/0 (a share lost: 112 us vs 113 none); ffn_gate+ffn_up 0/0/0 (a share lost: 445 us vs 447 none); ffn_down 0/0/0 (a share lost: 278 us vs 278 none); 4 of 4 shapes frozen, 192 polls
+    sched: pool speeds by CPU 0.35 0.35 0.33 0.34 0.99 0.97 0.96 0.89 (6317 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p3400 fixed c624d86fa7e38cce gen 16 tok in 1230 ms, 13.00 tok/s prompt 3407 tok in 25177 ms 
+2 Qwen3-1.7B-Q8_0 p3400 sched c624d86fa7e38cce gen 16 tok in 1290 ms, 12.41 tok/s prompt 3407 tok in 24648 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 5/5/5 (207 us vs 216 none); attn_output 4/4/4 (134 us vs 140 none); ffn_gate+ffn_up 0/0/0 (a share lost: 473 us vs 453 none); ffn_down 0/0/0 (a share lost: 275 us vs 277 none); 4 of 4 shapes frozen, 648 polls
+    sched: pool speeds by CPU 0.33 0.39 0.39 0.39 0.97 0.98 0.97 0.60 (32885 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p3400 chunk c624d86fa7e38cce gen 16 tok in 1262 ms, 12.68 tok/s prompt 3407 tok in 24726 ms 
+    sched: pool speeds by CPU 1.00 0.40 1.00 1.00 0.98 0.98 0.96 0.51 (33642 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p3400 split c624d86fa7e38cce gen 16 tok in 1293 ms, 12.38 tok/s prompt 3407 tok in 25245 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/4/6 (207 us vs 223 none); attn_output 0/6/6 (137 us vs 139 none); ffn_gate+ffn_up 0/0/0 (a share lost: 452 us vs 455 none); ffn_down 3/4/4 (270 us vs 278 none); 4 of 4 shapes frozen, 672 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+2 Qwen3-1.7B-Q8_0 p3400 fixed8 c624d86fa7e38cce gen 16 tok in 2076 ms, 7.71 tok/s prompt 3407 tok in 57001 ms 
+2 Qwen3-1.7B-Q8_0 p3400 sched8 c624d86fa7e38cce gen 16 tok in 1688 ms, 9.48 tok/s prompt 3407 tok in 56268 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (222 us vs 226 none); attn_output 0/0/0 (139 us vs 142 none); ffn_gate+ffn_up 0/0/0 (a share lost: 463 us vs 448 none); ffn_down 0/0/0 (a share lost: 280 us vs 280 none); 4 of 4 shapes frozen, 288 polls
+    sched: pool speeds by CPU 0.38 0.38 0.38 0.38 0.99 0.96 0.97 0.96 (32278 jobs timed, guided chunks on)
+# temps C: 44 44 44 44 43 42 42
+3 Qwen3-0.6B-Q8_0 dec fixed c5e5ce98b45a3a7c gen 128 tok in 3021 ms, 42.38 tok/s prompt 12 tok in 60 ms 
+3 Qwen3-0.6B-Q8_0 dec sched c5e5ce98b45a3a7c gen 128 tok in 3039 ms, 42.12 tok/s prompt 12 tok in 60 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/7/7 (115 us vs 121 none); attn_output 1/8/8 (73 us vs 74 none); ffn_gate+ffn_up 0/0/0 (a share lost: 140 us vs 138 none); ffn_down 2/6/6 (138 us vs 149 none); ffn_down 2/5/6 (93 us vs 97 none); attn_q+attn_k+attn_v 3/6/6 (162 us vs 178 none); attn_output 4/8/6 (93 us vs 107 none); 7 of 7 shapes frozen, 1182 polls
+    sched: pool speeds by CPU 0.33 0.39 0.39 0.39 0.99 0.95 0.95 0.55 (13485 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 dec chunk c5e5ce98b45a3a7c gen 128 tok in 3020 ms, 42.38 tok/s prompt 12 tok in 62 ms 
+    sched: pool speeds by CPU 1.00 0.36 0.74 1.00 0.97 0.95 0.97 0.61 (17081 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 dec split c5e5ce98b45a3a7c gen 128 tok in 3021 ms, 42.37 tok/s prompt 12 tok in 60 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/4 (111 us vs 120 none); attn_output 0/6/6 (71 us vs 74 none); ffn_gate+ffn_up 2/4/4 (137 us vs 139 none); ffn_down 3/6/6 (132 us vs 157 none); ffn_down 2/5/5 (95 us vs 99 none); attn_q+attn_k+attn_v 4/6/6 (163 us vs 179 none); attn_output 4/8/6 (96 us vs 108 none); 7 of 7 shapes frozen, 1278 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+3 Qwen3-0.6B-Q8_0 dec fixed8 c5e5ce98b45a3a7c gen 128 tok in 8522 ms, 15.02 tok/s prompt 12 tok in 1153 ms 
+3 Qwen3-0.6B-Q8_0 dec sched8 c5e5ce98b45a3a7c gen 128 tok in 4044 ms, 31.65 tok/s prompt 12 tok in 148 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 121 us vs 121 none); attn_output 1/1/1 (73 us vs 74 none); ffn_gate+ffn_up 0/0/0 (a share lost: 139 us vs 139 none); ffn_down 0/0/0 (a share lost: 149 us vs 148 none); ffn_down 0/0/0 (a share lost: 98 us vs 98 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 178 us vs 178 none); attn_output 0/0/0 (a share lost: 107 us vs 108 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.34 0.32 0.30 0.24 0.75 0.94 0.86 0.80 (3289 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p512 fixed dd84a150faa72324 gen 16 tok in 426 ms, 37.56 tok/s prompt 520 tok in 1352 ms 
+3 Qwen3-0.6B-Q8_0 p512 sched dd84a150faa72324 gen 16 tok in 439 ms, 36.41 tok/s prompt 520 tok in 1353 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/7/7 (114 us vs 122 none); attn_output 2/3/9 (71 us vs 76 none); ffn_gate+ffn_up 0/0/0 (a share lost: 140 us vs 138 none); ffn_down 2/6/6 (139 us vs 149 none); ffn_down 1/1/6 (95 us vs 97 none); attn_q+attn_k+attn_v 4/7/7 (162 us vs 179 none); attn_output 5/6/6 (97 us vs 109 none); 7 of 7 shapes frozen, 1278 polls
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.96 0.98 0.96 0.59 (7182 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p512 chunk dd84a150faa72324 gen 16 tok in 424 ms, 37.70 tok/s prompt 520 tok in 1370 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.96 0.97 0.97 0.58 (7651 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p512 split dd84a150faa72324 gen 16 tok in 439 ms, 36.46 tok/s prompt 520 tok in 1356 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/4/6 (117 us vs 119 none); attn_output 0/0/0 (a share lost: 75 us vs 75 none); ffn_gate+ffn_up 0/0/0 (a share lost: 142 us vs 139 none); ffn_down 2/6/6 (140 us vs 149 none); ffn_down 0/0/0 (a share lost: 101 us vs 97 none); attn_q+attn_k+attn_v 3/6/6 (169 us vs 178 none); attn_output 5/6/6 (98 us vs 109 none); 7 of 7 shapes frozen, 1278 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+3 Qwen3-0.6B-Q8_0 p512 fixed8 dd84a150faa72324 gen 16 tok in 1185 ms, 13.50 tok/s prompt 520 tok in 2782 ms 
+3 Qwen3-0.6B-Q8_0 p512 sched8 dd84a150faa72324 gen 16 tok in 692 ms, 23.11 tok/s prompt 520 tok in 2185 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (122 us vs 125 none); attn_output 0/0/0 (a share lost: 76 us vs 76 none); ffn_gate+ffn_up 0/0/0 (a share lost: 139 us vs 140 none); ffn_down 0/0/0 (a share lost: 149 us vs 149 none); ffn_down 0/0/0 (a share lost: 98 us vs 98 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 179 us vs 178 none); attn_output 0/0/0 (a share lost: 110 us vs 109 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.31 0.31 0.32 0.32 0.99 0.96 0.89 0.98 (5807 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p3400 fixed 556130b2f0e232bb gen 16 tok in 783 ms, 20.42 tok/s prompt 3407 tok in 14286 ms 
+3 Qwen3-0.6B-Q8_0 p3400 sched 556130b2f0e232bb gen 16 tok in 835 ms, 19.16 tok/s prompt 3407 tok in 14097 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/6/6 (116 us vs 122 none); attn_output 0/0/0 (a share lost: 107 us vs 105 none); ffn_gate+ffn_up 0/0/0 (a share lost: 144 us vs 142 none); ffn_down 0/0/0 (a share lost: 149 us vs 149 none); ffn_down 0/0/0 (a share lost: 109 us vs 99 none); attn_q+attn_k+attn_v 3/5/5 (169 us vs 178 none); attn_output 6/6/6 (128 us vs 138 none); 7 of 7 shapes frozen, 1065 polls
+    sched: pool speeds by CPU 0.34 0.39 0.39 0.39 1.00 0.95 0.94 0.59 (31419 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p3400 chunk 556130b2f0e232bb gen 16 tok in 788 ms, 20.29 tok/s prompt 3407 tok in 14179 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.97 0.96 0.95 0.56 (32520 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p3400 split 556130b2f0e232bb gen 16 tok in 829 ms, 19.30 tok/s prompt 3407 tok in 14184 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/4/4 (116 us vs 121 none); attn_output 2/2/2 (88 us vs 92 none); ffn_gate+ffn_up 0/0/0 (a share lost: 145 us vs 141 none); ffn_down 2/4/5 (145 us vs 150 none); ffn_down 0/0/0 (a share lost: 104 us vs 101 none); attn_q+attn_k+attn_v 3/6/6 (172 us vs 178 none); attn_output 7/7/7 (114 us vs 125 none); 7 of 7 shapes frozen, 1179 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+3 Qwen3-0.6B-Q8_0 p3400 fixed8 556130b2f0e232bb gen 16 tok in 1434 ms, 11.16 tok/s prompt 3407 tok in 29173 ms 
+3 Qwen3-0.6B-Q8_0 p3400 sched8 556130b2f0e232bb gen 16 tok in 1088 ms, 14.71 tok/s prompt 3407 tok in 28791 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (121 us vs 124 none); attn_output 1/1/1 (102 us vs 104 none); ffn_gate+ffn_up 0/0/0 (142 us vs 144 none); ffn_down 0/0/0 (a share lost: 149 us vs 148 none); ffn_down 0/0/0 (a share lost: 99 us vs 100 none); attn_q+attn_k+attn_v 0/0/0 (a share lost: 179 us vs 181 none); attn_output 0/0/0 (134 us vs 136 none); 7 of 7 shapes frozen, 525 polls
+    sched: pool speeds by CPU 0.35 0.34 0.36 0.34 0.98 0.99 0.96 0.96 (29808 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 dec fixed 2fdeaa59ffd1405f gen 128 tok in 6598 ms, 19.40 tok/s prompt 12 tok in 164 ms 
+3 Qwen3-1.7B-Q8_0 dec sched 2fdeaa59ffd1405f gen 128 tok in 6857 ms, 18.67 tok/s prompt 12 tok in 162 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/4/5 (202 us vs 223 none); attn_output 0/6/6 (107 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 467 us vs 448 none); ffn_down 0/6/6 (269 us vs 277 none); 4 of 4 shapes frozen, 624 polls
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.99 0.93 0.94 0.61 (13738 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 dec chunk 2fdeaa59ffd1405f gen 128 tok in 6597 ms, 19.40 tok/s prompt 12 tok in 163 ms 
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 0.99 0.95 0.96 0.58 (17284 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 dec split 2fdeaa59ffd1405f gen 128 tok in 6924 ms, 18.49 tok/s prompt 12 tok in 162 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/5/5 (202 us vs 223 none); attn_output 0/0/0 (a share lost: 126 us vs 110 none); ffn_gate+ffn_up 0/0/0 (a share lost: 448 us vs 445 none); ffn_down 0/0/0 (a share lost: 274 us vs 276 none); 4 of 4 shapes frozen, 744 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+3 Qwen3-1.7B-Q8_0 dec fixed8 2fdeaa59ffd1405f gen 128 tok in 13149 ms, 9.73 tok/s prompt 12 tok in 1349 ms 
+3 Qwen3-1.7B-Q8_0 dec sched8 2fdeaa59ffd1405f gen 128 tok in 9234 ms, 13.86 tok/s prompt 12 tok in 1623 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (219 us vs 223 none); attn_output 0/0/0 (a share lost: 109 us vs 109 none); ffn_gate+ffn_up 0/0/0 (a share lost: 444 us vs 444 none); ffn_down 0/0/0 (a share lost: 277 us vs 277 none); 4 of 4 shapes frozen, 192 polls
+    sched: pool speeds by CPU 0.36 0.35 0.45 0.35 0.89 0.98 0.90 0.88 (3880 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p512 fixed 88becbb12592fa5b gen 16 tok in 893 ms, 17.92 tok/s prompt 520 tok in 3045 ms 
+3 Qwen3-1.7B-Q8_0 p512 sched 88becbb12592fa5b gen 16 tok in 932 ms, 17.17 tok/s prompt 520 tok in 2958 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 2/4/6 (197 us vs 222 none); attn_output 0/6/6 (109 us vs 113 none); ffn_gate+ffn_up 0/0/0 (a share lost: 465 us vs 450 none); ffn_down 2/5/5 (262 us vs 277 none); 4 of 4 shapes frozen, 648 polls
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.98 0.96 0.95 0.62 (7480 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p512 chunk 88becbb12592fa5b gen 16 tok in 895 ms, 17.87 tok/s prompt 520 tok in 2977 ms 
+    sched: pool speeds by CPU 0.53 1.00 1.00 1.00 0.99 0.97 0.97 0.57 (7888 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p512 split 88becbb12592fa5b gen 16 tok in 933 ms, 17.15 tok/s prompt 520 tok in 3020 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/5/7 (204 us vs 220 none); attn_output 0/6/6 (110 us vs 112 none); ffn_gate+ffn_up 0/0/0 (a share lost: 468 us vs 450 none); ffn_down 2/5/5 (252 us vs 277 none); 4 of 4 shapes frozen, 672 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+3 Qwen3-1.7B-Q8_0 p512 fixed8 88becbb12592fa5b gen 16 tok in 1719 ms, 9.31 tok/s prompt 520 tok in 6404 ms 
+3 Qwen3-1.7B-Q8_0 p512 sched8 88becbb12592fa5b gen 16 tok in 1310 ms, 12.21 tok/s prompt 520 tok in 5673 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (221 us vs 225 none); attn_output 0/0/0 (a share lost: 115 us vs 114 none); ffn_gate+ffn_up 0/0/0 (a share lost: 445 us vs 447 none); ffn_down 0/0/0 (a share lost: 279 us vs 279 none); 4 of 4 shapes frozen, 264 polls
+    sched: pool speeds by CPU 0.34 0.34 0.35 0.34 0.95 0.99 0.96 0.94 (6333 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p3400 fixed c624d86fa7e38cce gen 16 tok in 1238 ms, 12.92 tok/s prompt 3407 tok in 25149 ms 
+3 Qwen3-1.7B-Q8_0 p3400 sched c624d86fa7e38cce gen 16 tok in 1292 ms, 12.39 tok/s prompt 3407 tok in 24794 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 4/4/4 (213 us vs 220 none); attn_output 0/0/0 (a share lost: 138 us vs 136 none); ffn_gate+ffn_up 0/0/0 (a share lost: 478 us vs 453 none); ffn_down 0/5/5 (271 us vs 279 none); 4 of 4 shapes frozen, 576 polls
+    sched: pool speeds by CPU 0.33 0.39 0.39 0.39 1.00 0.90 0.92 0.60 (32871 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p3400 chunk c624d86fa7e38cce gen 16 tok in 1227 ms, 13.04 tok/s prompt 3407 tok in 24831 ms 
+    sched: pool speeds by CPU 0.45 0.46 1.00 1.00 0.98 0.97 0.96 0.57 (33643 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p3400 split c624d86fa7e38cce gen 16 tok in 1306 ms, 12.25 tok/s prompt 3407 tok in 25254 ms 
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 1/5/5 (209 us vs 225 none); attn_output 2/5/5 (140 us vs 142 none); ffn_gate+ffn_up 0/0/0 (a share lost: 454 us vs 455 none); ffn_down 1/6/6 (278 us vs 281 none); 4 of 4 shapes frozen, 720 polls
+    sched: pool speeds by CPU 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (0 jobs timed, guided chunks off)
+3 Qwen3-1.7B-Q8_0 p3400 fixed8 c624d86fa7e38cce gen 16 tok in 2040 ms, 7.84 tok/s prompt 3407 tok in 56086 ms 
+3 Qwen3-1.7B-Q8_0 p3400 sched8 c624d86fa7e38cce gen 16 tok in 1708 ms, 9.37 tok/s prompt 3407 tok in 55683 ms 
+    sched: CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode on the fast ones
+    sched: rk3588 CPU share in sixteenths of each core's channels: attn_q+attn_k+attn_v 0/0/0 (a share lost: 224 us vs 226 none); attn_output 0/0/0 (139 us vs 141 none); ffn_gate+ffn_up 0/0/0 (a share lost: 496 us vs 449 none); ffn_down 0/0/0 (a share lost: 280 us vs 280 none); 4 of 4 shapes frozen, 288 polls
+    sched: pool speeds by CPU 0.38 0.38 0.38 0.39 0.99 0.95 0.95 0.96 (32281 jobs timed, guided chunks on)
+# text shas per model and workload, over every arm and rep:
+Qwen3-0.6B-Q8_0 dec: one text (c5e5ce98b45a3a7c)
+Qwen3-0.6B-Q8_0 p512: one text (dd84a150faa72324)
+Qwen3-0.6B-Q8_0 p3400: one text (556130b2f0e232bb)
+Qwen3-1.7B-Q8_0 dec: one text (2fdeaa59ffd1405f)
+Qwen3-1.7B-Q8_0 p512: one text (88becbb12592fa5b)
+Qwen3-1.7B-Q8_0 p3400: one text (c624d86fa7e38cce)
+R516DONE

@@ -1,0 +1,38 @@
+# 2026-12-12T23:00:15Z lckfb-taishanpi-4m /home/gahingwoo/kit-asplit/charsiu_run v0.2.0-283-g953c48a14355
+## SmolLM2-1.7B-Instruct-Q4_0.gguf
+  CHARSIU_NPU_ASPLIT=0   prompt 529 tok in 3375 ms | gen 64 tok in 7452 ms, 8.59 tok/s | no split stats 
+  default                prompt 529 tok in 3664 ms | gen 64 tok in 7432 ms, 8.61 tok/s | 4805 of 57283 activations split (4805 past the quick test), 6444 channels; float half 7052 calls 21692416 rows 166.6 ms, 1431 columns copied in 103.6 ms, 768 channel reads in place 
+  CHARSIU_NPU_ASPLIT=1   prompt 529 tok in 3317 ms | gen 64 tok in 7412 ms, 8.63 tok/s | 4805 of 57283 activations split (4805 past the quick test), 6444 channels; float half 7052 calls 21692416 rows 159.5 ms, 1431 columns copied in 107.7 ms, 768 channel reads in place 
+  CHARSIU_NPU_ASPLIT=0   prompt 529 tok in 3068 ms | gen 64 tok in 7360 ms, 8.70 tok/s | no split stats 
+  default                prompt 529 tok in 3271 ms | gen 64 tok in 7351 ms, 8.71 tok/s | 4805 of 57283 activations split (4805 past the quick test), 6444 channels; float half 7052 calls 21692416 rows 160.0 ms, 1431 columns copied in 102.4 ms, 768 channel reads in place 
+  CHARSIU_NPU_ASPLIT=1   prompt 529 tok in 2968 ms | gen 64 tok in 7439 ms, 8.60 tok/s | 4805 of 57283 activations split (4805 past the quick test), 6444 channels; float half 7052 calls 21692416 rows 157.9 ms, 1431 columns copied in 102.3 ms, 768 channel reads in place 
+  chat_quality: 30/30 passed, 0 broken, 0 missed the answer (allowed 2), 156 s
+  chat_quality: PASS
+## Qwen3-0.6B-Q8_0.gguf
+  CHARSIU_NPU_ASPLIT=0   prompt 520 tok in 1810 ms | gen 64 tok in 4552 ms, 14.06 tok/s | no split stats 
+  default                prompt 520 tok in 1790 ms | gen 64 tok in 4564 ms, 14.02 tok/s | no split stats outlier split off for Qwen3-0.6B Q8_0 (validated without it)
+  CHARSIU_NPU_ASPLIT=1   prompt 520 tok in 1994 ms | gen 64 tok in 4574 ms, 13.99 tok/s | 1011 of 65477 activations split (1011 past the quick test), 1055 channels; float half 1011 calls 1035264 rows 7.3 ms, 467 columns copied in 10.7 ms, 0 channel reads in place 
+  CHARSIU_NPU_ASPLIT=0   prompt 520 tok in 1731 ms | gen 64 tok in 4536 ms, 14.11 tok/s | no split stats 
+  default                prompt 520 tok in 1906 ms | gen 64 tok in 4539 ms, 14.10 tok/s | no split stats outlier split off for Qwen3-0.6B Q8_0 (validated without it)
+  CHARSIU_NPU_ASPLIT=1   prompt 520 tok in 1621 ms | gen 64 tok in 4586 ms, 13.96 tok/s | 1011 of 65477 activations split (1011 past the quick test), 1055 channels; float half 1011 calls 1035264 rows 7.0 ms, 467 columns copied in 10.8 ms, 0 channel reads in place 
+  chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 299 s
+  chat_quality: PASS
+## Qwen3-1.7B-Q8_0.gguf
+  CHARSIU_NPU_ASPLIT=0   prompt 520 tok in 3279 ms | gen 64 tok in 6329 ms, 10.11 tok/s | no split stats 
+  default                prompt 520 tok in 4963 ms | gen 64 tok in 6348 ms, 10.08 tok/s | no split stats outlier split off for Qwen3-1.7B Q8_0 (validated without it)
+  CHARSIU_NPU_ASPLIT=1   prompt 520 tok in 5142 ms | gen 64 tok in 6380 ms, 10.03 tok/s | 4777 of 65477 activations split (4777 past the quick test), 8386 channels; float half 5020 calls 11110400 rows 252.3 ms, 1451 columns copied in 76.6 ms, 1131 channel reads in place 
+  CHARSIU_NPU_ASPLIT=0   prompt 520 tok in 3964 ms | gen 64 tok in 6312 ms, 10.14 tok/s | no split stats 
+  default                prompt 520 tok in 3914 ms | gen 64 tok in 6347 ms, 10.08 tok/s | no split stats outlier split off for Qwen3-1.7B Q8_0 (validated without it)
+  CHARSIU_NPU_ASPLIT=1   prompt 520 tok in 4529 ms | gen 64 tok in 6352 ms, 10.07 tok/s | 4777 of 65477 activations split (4777 past the quick test), 8386 channels; float half 5020 calls 11110400 rows 256.6 ms, 1451 columns copied in 75.6 ms, 1131 channel reads in place 
+  chat_quality: 30/30 passed, 0 broken, 0 missed the answer (allowed 2), 613 s
+  chat_quality: PASS
+## Phi-3.5-mini-instruct-Q4_0.gguf
+  CHARSIU_NPU_ASPLIT=0   prompt 558 tok in 108089 ms | gen 64 tok in 15418 ms, 4.15 tok/s | no split stats 
+  default                prompt 558 tok in 89786 ms | gen 64 tok in 15416 ms, 4.15 tok/s | no split stats 
+  CHARSIU_NPU_ASPLIT=1   prompt 558 tok in 91431 ms | gen 64 tok in 15423 ms, 4.15 tok/s | no split stats 
+  CHARSIU_NPU_ASPLIT=0   prompt 558 tok in 91364 ms | gen 64 tok in 15341 ms, 4.17 tok/s | no split stats 
+  default                prompt 558 tok in 91196 ms | gen 64 tok in 15465 ms, 4.14 tok/s | no split stats 
+  CHARSIU_NPU_ASPLIT=1   prompt 558 tok in 90834 ms | gen 64 tok in 15483 ms, 4.13 tok/s | no split stats 
+  chat_quality: 30/30 passed, 0 broken, 0 missed the answer (allowed 2), 451 s
+  chat_quality: PASS
+R513DONE
