@@ -1,0 +1,134 @@
+# startup-3576 2026-12-13T01:33:01Z 7.3.5-edge-rockchip64 v0.2.0-290-g02ad30cdfdbc
+== A. off / cold / warm / warm / codes only
+A Qwen3-0.6B-Q8_0 off rep1 rc=0 text bf1845ab | staging 6568 ms | gen 32 tok in 1128 ms, 28.37 tok/s
+    rk3576 NPU staged: 6583 ms (quantise 3664, pack and upload 2882, prewarm 9, the rest 28)
+    pack and upload, by part: 897 buffer objects in 372 ms (0.41 ms each), packing 1629 ms, the weight copy 448 ms, coefficients 392 ms, register streams 6 ms, from the packed cache 0 ms (0 slices, 0 written)
+    of which the int8 device: 1414 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 cold rep1 rc=0 text bf1845ab | staging 5100 ms | gen 32 tok in 1108 ms, 28.88 tok/s
+    keeping this model's prepared weights in Qwen3-0.6B-Q8_0.gguf.wq (about 920 MB, once; later starts skip the preparation; CHARSIU_WCACHE=0 turns this off)
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, writing
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, writing
+    rk3576 NPU staged: 5114 ms (quantise 1894, pack and upload 3183, prewarm 10, the rest 28)
+    pack and upload, by part: 897 buffer objects in 368 ms (0.41 ms each), packing 1613 ms, the weight copy 456 ms, coefficients 700 ms, register streams 12 ms, from the packed cache 0 ms (0 slices, 299 written)
+    of which the int8 device: 1505 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 warm rep1 rc=0 text bf1845ab | staging 833 ms | gen 32 tok in 1106 ms, 28.95 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 848 ms (quantise 19, pack and upload 804, prewarm 10, the rest 15)
+    pack and upload, by part: 897 buffer objects in 368 ms (0.41 ms each), packing 1 ms, the weight copy 0 ms, coefficients 0 ms, register streams 7 ms, from the packed cache 398 ms (299 slices, 0 written)
+    of which the int8 device: 249 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 warm2 rep1 rc=0 text bf1845ab | staging 820 ms | gen 32 tok in 1111 ms, 28.80 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 834 ms (quantise 20, pack and upload 790, prewarm 10, the rest 15)
+    pack and upload, by part: 897 buffer objects in 368 ms (0.41 ms each), packing 1 ms, the weight copy 0 ms, coefficients 0 ms, register streams 7 ms, from the packed cache 385 ms (299 slices, 0 written)
+    of which the int8 device: 246 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 codes rep1 rc=0 text bf1845ab | staging 2923 ms | gen 32 tok in 1109 ms, 28.85 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    rk3576 NPU staged: 2938 ms (quantise 18, pack and upload 2895, prewarm 9, the rest 16)
+    pack and upload, by part: 897 buffer objects in 373 ms (0.42 ms each), packing 1632 ms, the weight copy 455 ms, coefficients 400 ms, register streams 6 ms, from the packed cache 0 ms (0 slices, 0 written)
+    of which the int8 device: 1419 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-1.7B-Q8_0 off rep1 rc=0 text 9e740b8c | staging 14646 ms | gen 32 tok in 2198 ms, 14.56 tok/s
+    rk3576 NPU staged: 14662 ms (quantise 9504, pack and upload 5106, prewarm 10, the rest 42)
+    pack and upload, by part: 1626 buffer objects in 885 ms (0.54 ms each), packing 2876 ms, the weight copy 1102 ms, coefficients 189 ms, register streams 11 ms, from the packed cache 0 ms (0 slices, 0 written)
+A Qwen3-1.7B-Q8_0 cold rep1 rc=0 text 9e740b8c | staging 12518 ms | gen 32 tok in 2274 ms, 14.07 tok/s
+    keeping this model's prepared weights in Qwen3-1.7B-Q8_0.gguf.wq (about 2099 MB, once; later starts skip the preparation; CHARSIU_WCACHE=0 turns this off)
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, writing
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, writing
+    rk3576 NPU staged: 12533 ms (quantise 6644, pack and upload 5835, prewarm 10, the rest 44)
+    pack and upload, by part: 1626 buffer objects in 878 ms (0.54 ms each), packing 2897 ms, the weight copy 1104 ms, coefficients 883 ms, register streams 22 ms, from the packed cache 0 ms (0 slices, 542 written)
+A Qwen3-1.7B-Q8_0 warm rep1 rc=0 text 9e740b8c | staging 4235 ms | gen 32 tok in 2191 ms, 14.60 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 4250 ms (quantise 825, pack and upload 3398, prewarm 10, the rest 16)
+    pack and upload, by part: 1626 buffer objects in 904 ms (0.56 ms each), packing 15 ms, the weight copy 0 ms, coefficients 0 ms, register streams 13 ms, from the packed cache 2427 ms (542 slices, 0 written)
+A Qwen3-1.7B-Q8_0 warm2 rep1 rc=0 text 9e740b8c | staging 2390 ms | gen 32 tok in 2174 ms, 14.72 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 2405 ms (quantise 389, pack and upload 1990, prewarm 10, the rest 15)
+    pack and upload, by part: 1626 buffer objects in 848 ms (0.52 ms each), packing 14 ms, the weight copy 0 ms, coefficients 0 ms, register streams 13 ms, from the packed cache 1077 ms (542 slices, 0 written)
+A Qwen3-1.7B-Q8_0 codes rep1 rc=0 text 9e740b8c | staging 8196 ms | gen 32 tok in 2166 ms, 14.78 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    rk3576 NPU staged: 8211 ms (quantise 34, pack and upload 8151, prewarm 10, the rest 16)
+    pack and upload, by part: 1626 buffer objects in 843 ms (0.52 ms each), packing 5959 ms, the weight copy 1098 ms, coefficients 202 ms, register streams 11 ms, from the packed cache 0 ms (0 slices, 0 written)
+A Qwen3-0.6B-Q8_0 off rep2 rc=0 text bf1845ab | staging 6593 ms | gen 32 tok in 1135 ms, 28.20 tok/s
+    rk3576 NPU staged: 6608 ms (quantise 3682, pack and upload 2889, prewarm 9, the rest 28)
+    pack and upload, by part: 897 buffer objects in 373 ms (0.42 ms each), packing 1627 ms, the weight copy 454 ms, coefficients 394 ms, register streams 6 ms, from the packed cache 0 ms (0 slices, 0 written)
+    of which the int8 device: 1416 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 cold rep2 rc=0 text bf1845ab | staging 5236 ms | gen 32 tok in 1180 ms, 27.13 tok/s
+    keeping this model's prepared weights in Qwen3-0.6B-Q8_0.gguf.wq (about 920 MB, once; later starts skip the preparation; CHARSIU_WCACHE=0 turns this off)
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, writing
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, writing
+    rk3576 NPU staged: 5251 ms (quantise 1915, pack and upload 3297, prewarm 10, the rest 29)
+    pack and upload, by part: 897 buffer objects in 382 ms (0.43 ms each), packing 1627 ms, the weight copy 456 ms, coefficients 699 ms, register streams 12 ms, from the packed cache 0 ms (0 slices, 299 written)
+    of which the int8 device: 1505 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 warm rep2 rc=0 text bf1845ab | staging 1697 ms | gen 32 tok in 1133 ms, 28.25 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 1712 ms (quantise 363, pack and upload 1322, prewarm 10, the rest 16)
+    pack and upload, by part: 897 buffer objects in 377 ms (0.42 ms each), packing 2 ms, the weight copy 0 ms, coefficients 0 ms, register streams 7 ms, from the packed cache 907 ms (299 slices, 0 written)
+    of which the int8 device: 423 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 warm2 rep2 rc=0 text bf1845ab | staging 1003 ms | gen 32 tok in 1110 ms, 28.82 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 1018 ms (quantise 78, pack and upload 913, prewarm 10, the rest 16)
+    pack and upload, by part: 897 buffer objects in 375 ms (0.42 ms each), packing 1 ms, the weight copy 0 ms, coefficients 0 ms, register streams 7 ms, from the packed cache 500 ms (299 slices, 0 written)
+    of which the int8 device: 275 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-0.6B-Q8_0 codes rep2 rc=0 text bf1845ab | staging 3937 ms | gen 32 tok in 1109 ms, 28.85 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    rk3576 NPU staged: 3953 ms (quantise 25, pack and upload 3902, prewarm 10, the rest 16)
+    pack and upload, by part: 897 buffer objects in 373 ms (0.42 ms each), packing 2644 ms, the weight copy 448 ms, coefficients 400 ms, register streams 6 ms, from the packed cache 0 ms (0 slices, 0 written)
+    of which the int8 device: 1696 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-1.7B-Q8_0 off rep2 rc=0 text 9e740b8c | staging 14055 ms | gen 32 tok in 2191 ms, 14.60 tok/s
+    rk3576 NPU staged: 14070 ms (quantise 8881, pack and upload 5138, prewarm 9, the rest 42)
+    pack and upload, by part: 1626 buffer objects in 886 ms (0.55 ms each), packing 2897 ms, the weight copy 1110 ms, coefficients 190 ms, register streams 11 ms, from the packed cache 0 ms (0 slices, 0 written)
+A Qwen3-1.7B-Q8_0 cold rep2 rc=0 text 9e740b8c | staging 18406 ms | gen 32 tok in 2251 ms, 14.22 tok/s
+    keeping this model's prepared weights in Qwen3-1.7B-Q8_0.gguf.wq (about 2099 MB, once; later starts skip the preparation; CHARSIU_WCACHE=0 turns this off)
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, writing
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, writing
+    rk3576 NPU staged: 18421 ms (quantise 12481, pack and upload 5886, prewarm 10, the rest 43)
+    pack and upload, by part: 1626 buffer objects in 879 ms (0.54 ms each), packing 2916 ms, the weight copy 1099 ms, coefficients 873 ms, register streams 22 ms, from the packed cache 0 ms (0 slices, 542 written)
+A Qwen3-1.7B-Q8_0 warm rep2 rc=0 text 9e740b8c | staging 4089 ms | gen 32 tok in 2219 ms, 14.42 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 4104 ms (quantise 654, pack and upload 3423, prewarm 10, the rest 16)
+    pack and upload, by part: 1626 buffer objects in 875 ms (0.54 ms each), packing 15 ms, the weight copy 0 ms, coefficients 0 ms, register streams 13 ms, from the packed cache 2483 ms (542 slices, 0 written)
+A Qwen3-1.7B-Q8_0 warm2 rep2 rc=0 text 9e740b8c | staging 2959 ms | gen 32 tok in 2182 ms, 14.67 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 2974 ms (quantise 416, pack and upload 2532, prewarm 10, the rest 16)
+    pack and upload, by part: 1626 buffer objects in 844 ms (0.52 ms each), packing 13 ms, the weight copy 0 ms, coefficients 0 ms, register streams 13 ms, from the packed cache 1625 ms (542 slices, 0 written)
+A Qwen3-1.7B-Q8_0 codes rep2 rc=0 text 9e740b8c | staging 8371 ms | gen 32 tok in 2169 ms, 14.76 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    rk3576 NPU staged: 8386 ms (quantise 190, pack and upload 8171, prewarm 10, the rest 16)
+    pack and upload, by part: 1626 buffer objects in 853 ms (0.52 ms each), packing 5976 ms, the weight copy 1092 ms, coefficients 201 ms, register streams 11 ms, from the packed cache 0 ms (0 slices, 0 written)
+    total 2405452
+    drwxr-xr-x 2 root root      4096 Dec 13 14:37 .
+    drwxr-xr-x 3 root root      4096 Dec 13 13:40 ..
+    -rw-r--r-- 1 root root        54 Dec 13 13:40 Qwen3-0.6B-Q8_0.gguf.md5
+    -rw-r--r-- 1 root root 357261960 Dec 13 14:36 Qwen3-0.6B-Q8_0.gguf.wq
+    -rw-r--r-- 1 root root 358904012 Dec 13 14:36 Qwen3-0.6B-Q8_0.gguf.wq.pk
+    -rw-r--r-- 1 root root        55 Dec 13 13:42 Qwen3-1.7B-Q8_0.gguf.md5
+    -rw-r--r-- 1 root root 869869704 Dec 13 14:38 Qwen3-1.7B-Q8_0.gguf.wq
+    -rw-r--r-- 1 root root 877101756 Dec 13 14:38 Qwen3-1.7B-Q8_0.gguf.wq.pk
+== B. charsiu_ppl fnv64: none / writing / reading (must be equal)
+B Qwen3-0.6B-Q8_0 none fnv64 1d04216abb1c1b2d ppl 40.4237  over | 
+B Qwen3-0.6B-Q8_0 write fnv64 1d04216abb1c1b2d ppl 40.4237  over | weight cache Qwen3-0.6B-Q8_0.wq, writing packed cache Qwen3-0.6B-Q8_0.wq.pk, writing 
+B Qwen3-0.6B-Q8_0 read fnv64 1d04216abb1c1b2d ppl 40.4237  over | weight cache Qwen3-0.6B-Q8_0.wq, reading (mapped) packed cache Qwen3-0.6B-Q8_0.wq.pk, reading 
+B Qwen3-1.7B-Q8_0 none fnv64 556f97f6f1d1693a ppl 22.6157  over | 
+B Qwen3-1.7B-Q8_0 write fnv64 556f97f6f1d1693a ppl 22.6157  over | weight cache Qwen3-1.7B-Q8_0.wq, writing packed cache Qwen3-1.7B-Q8_0.wq.pk, writing 
+B Qwen3-1.7B-Q8_0 read fnv64 556f97f6f1d1693a ppl 22.6157  over | weight cache Qwen3-1.7B-Q8_0.wq, reading (mapped) packed cache Qwen3-1.7B-Q8_0.wq.pk, reading 
+== C. warm with the page cache dropped (root)
+A Qwen3-0.6B-Q8_0 warm-cold-disk repd rc=0 text bf1845ab | staging 1836 ms | gen 32 tok in 1120 ms, 28.57 tok/s
+    weight cache Qwen3-0.6B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-0.6B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 1851 ms (quantise 448, pack and upload 1376, prewarm 10, the rest 16)
+    pack and upload, by part: 897 buffer objects in 382 ms (0.43 ms each), packing 2 ms, the weight copy 0 ms, coefficients 0 ms, register streams 7 ms, from the packed cache 955 ms (299 slices, 0 written)
+    of which the int8 device: 429 ms in charsiu_npu_add (273 buffer objects)
+A Qwen3-1.7B-Q8_0 warm-cold-disk repd rc=0 text 9e740b8c | staging 4194 ms | gen 32 tok in 2159 ms, 14.82 tok/s
+    weight cache Qwen3-1.7B-Q8_0.gguf.wq, reading (mapped)
+    packed cache Qwen3-1.7B-Q8_0.gguf.wq.pk, reading
+    rk3576 NPU staged: 4209 ms (quantise 703, pack and upload 3479, prewarm 10, the rest 16)
+    pack and upload, by part: 1626 buffer objects in 906 ms (0.56 ms each), packing 14 ms, the weight copy 0 ms, coefficients 0 ms, register streams 13 ms, from the packed cache 2508 ms (542 slices, 0 written)
+STARTUP3576DONE
+R520DONE
