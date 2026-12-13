@@ -1,0 +1,26 @@
+N1   rc=0 diff  max 255  mean 127.087  exact 49.99%  within1 50.00%  nonzero-out 103882/204800  distinct 161 TOP1 MATCH LAYER FAIL 
+N2   rc=0 diff  max 255  mean 50.731  exact 0.63%  within1 1.88%  nonzero-out 204305/204800  distinct 256 TOP1 MISMATCH LAYER FAIL 
+N3   rc=0 diff  max 255  mean 127.087  exact 49.99%  within1 50.00%  nonzero-out 103882/204800  distinct 161 TOP1 MATCH LAYER FAIL 
+L26  rc=0 diff  max 255  mean 22.423  exact 87.10%  within1 87.12%  nonzero-out 4536/50176  distinct 255 TOP1 MISMATCH LAYER FAIL 
+L24  rc=0 diff  max 255  mean 60.422  exact 52.39%  within1 52.65%  nonzero-out 17843/50176  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L25  rc=0 diff  max 255  mean 70.463  exact 65.64%  within1 65.70%  nonzero-out 25459/50176  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L22  rc=0 diff  max 255  mean 41.659  exact 56.85%  within1 57.23%  nonzero-out 29236/100352  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L21  rc=0 diff  max 255  mean 76.362  exact 38.20%  within1 38.55%  nonzero-out 57422/100352  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L23  rc=0 diff  max 255  mean 79.945  exact 40.21%  within1 40.62%  nonzero-out 15534/25088  distinct 256 TOP1 MATCH LAYER FAIL 
+L12  rc=0 diff  max 255  mean 67.755  exact 24.18%  within1 24.78%  nonzero-out 55156/100352  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L10  rc=0 diff  max 255  mean 71.139  exact 27.70%  within1 28.14%  nonzero-out 118614/200704  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L09  rc=0 diff  max 255  mean 99.517  exact 28.63%  within1 28.91%  nonzero-out 104700/200704  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L11  rc=0 diff  max 255  mean 80.060  exact 44.93%  within1 45.22%  nonzero-out 29403/50176  distinct 256 TOP1 MATCH LAYER FAIL 
+L08  rc=0 diff  max 255  mean 55.945  exact 13.44%  within1 14.38%  nonzero-out 139922/200704  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L06  rc=0 diff  max 255  mean 91.796  exact 15.91%  within1 16.35%  nonzero-out 290822/401408  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L05  rc=0 diff  max 255  mean 99.722  exact 13.45%  within1 13.84%  nonzero-out 288364/401408  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L07  rc=0 diff  max 255  mean 98.120  exact 25.42%  within1 25.67%  nonzero-out 73912/100352  distinct 256 TOP1 MATCH LAYER FAIL 
+L04  rc=0 diff  max 255  mean 77.127  exact 21.36%  within1 21.86%  nonzero-out 233317/401408  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L02  rc=0 diff  max 255  mean 79.389  exact 13.34%  within1 13.93%  nonzero-out 624536/802816  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L01  rc=0 diff  max 255  mean 93.273  exact 19.70%  within1 20.03%  nonzero-out 318679/401408  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L03  rc=0 diff  max 255  mean 94.549  exact 20.29%  within1 20.59%  nonzero-out 151530/200704  distinct 256 TOP1 MATCH LAYER FAIL 
+L00  rc=0 diff  max 255  mean 60.363  exact 17.21%  within1 18.28%  nonzero-out 300849/401408  distinct 256 TOP1 MISMATCH LAYER FAIL 
+L28  rc=0 diff  max 142  mean 37.768  exact 0.60%  within1 2.10%  nonzero-out 994/1001  distinct 148 TOP1 MISMATCH LAYER FAIL 
+L27  rc=0 diff  max 36  mean 8.396  exact 3.03%  within1 11.43%  nonzero-out 1024/1024  distinct 55 TOP1 MISMATCH LAYER FAIL 
+M2   rc=0 
+SEQ DONE

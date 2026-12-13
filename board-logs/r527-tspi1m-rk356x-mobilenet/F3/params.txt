@@ -1,0 +1,3 @@
+ko: /root/rk3566-npu-fix/rocket.ko 6dfcaaa3ec78e659
+params: 
+test: --tail mesa3588

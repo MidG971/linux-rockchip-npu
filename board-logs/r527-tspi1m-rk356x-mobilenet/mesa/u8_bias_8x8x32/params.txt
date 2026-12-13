@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+kp: 
+args: unit/u8_bias_8x8x32.tflite --runs 0 --ramp
+env: SAVE=/root/rk3566-mesa/results/u8_bias_8x8x32.npz
+teflon: 6ab6b51dc523e566

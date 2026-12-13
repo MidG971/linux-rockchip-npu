@@ -1,0 +1,10 @@
+== M2 (mobilenet_v1_1.0_224_quant.tflite grace hopper.jpg --runs 10) timeouts=0
+Traceback (most recent call last):
+  File "/root/rk3566-mesa/infer_rk.py", line 47, in <module>
+    data = np.array(Image.open(img).convert("RGB").resize((shape[2], shape[1])), dtype=np.uint8)[None]
+                    ~~~~~~~~~~^^^^^
+  File "/root/rk3566-mesa/site/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'grace'
+exit=1
+59444

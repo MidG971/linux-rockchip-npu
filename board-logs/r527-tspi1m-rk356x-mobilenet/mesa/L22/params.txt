@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+kp: 
+args: mb-single/mobilenet_v1_1.0_224_quant_op22_conv_2d.tflite --runs 0
+env: 
+teflon: 6ab6b51dc523e566

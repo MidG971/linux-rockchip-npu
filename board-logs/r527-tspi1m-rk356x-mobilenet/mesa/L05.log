@@ -1,0 +1,9 @@
+== L05 (mb-single/mobilenet_v1_1.0_224_quant_op05_depthwise_conv_2d.tflite --runs 0) timeouts=0
+model mobilenet_v1_1.0_224_quant_op05_depthwise_conv_2d.tflite input [np.int32(1), np.int32(56), np.int32(56), np.int32(128)] uint8
+CPU   first 4.5 ms  avg 2.7 ms  top5 [295434, 235308, 104924, 104930, 104939] top1 12 val 255
+NPU   first 11.3 ms  avg 0.0 ms  min 0.0 ms  top5 [39457, 248863, 248661, 248666, 248669] top1 8 val 255
+diff  max 255  mean 99.722  exact 13.45%  within1 13.84%  nonzero-out 288364/401408  distinct 256
+TOP1 MISMATCH
+LAYER FAIL
+exit=1
+58888

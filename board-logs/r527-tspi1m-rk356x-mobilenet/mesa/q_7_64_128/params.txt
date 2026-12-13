@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+kp: 
+args: unit/q_7_64_128.tflite --runs 0 --rand
+env: 
+teflon: c062e3bf125a3a16

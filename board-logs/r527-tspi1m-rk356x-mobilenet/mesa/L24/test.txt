@@ -1,0 +1,9 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+model mobilenet_v1_1.0_224_quant_op24_conv_2d.tflite input [np.int32(1), np.int32(7), np.int32(7), np.int32(512)] uint8
+CPU   first 4.7 ms  avg 4.6 ms  top5 [23302, 47597, 34483, 18659, 15027] top1 16 val 255
+NPU   first 1.6 ms  avg 0.0 ms  min 0.0 ms  top5 [32722, 38738, 23889, 38744, 13551] top1 24 val 255
+diff  max 255  mean 60.422  exact 52.39%  within1 52.65%  nonzero-out 17843/50176  distinct 256
+TOP1 MISMATCH
+LAYER FAIL
+exit=1
+57777

@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+kp: 
+args: mobilenet_v1_1.0_224_quant.tflite gracehopper.jpg --runs 20
+env: 
+teflon: 3ffb5ceb2096c196

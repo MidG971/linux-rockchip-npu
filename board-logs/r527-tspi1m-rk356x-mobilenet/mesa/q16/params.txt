@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket-test.ko d2408cb68f4bf104
+kp: amount_scale=1 dump=1
+args: unit/p_c16.tflite --runs 0 --rand
+env: ROCKET_DUMP_REGCMD=1
+teflon: 48d64ab33f7a7f2d

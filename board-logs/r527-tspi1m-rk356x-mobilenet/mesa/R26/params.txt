@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+kp: 
+args: mb-single/mobilenet_v1_1.0_224_quant_op26_conv_2d.tflite --runs 0 --npy mb-inputs/op26.npy
+env: 
+teflon: 179f0e8d1caca5e9

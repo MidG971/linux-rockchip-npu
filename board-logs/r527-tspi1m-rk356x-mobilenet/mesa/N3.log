@@ -1,0 +1,9 @@
+== N3 (conv2d.tflite --runs 20) timeouts=0
+model conv2d.tflite input [np.int32(1), np.int32(80), np.int32(80), np.int32(16)] uint8
+CPU   first 15.3 ms  avg 14.9 ms  top5 [0, 41872, 119863, 119864, 119867] top1 0 val 255
+NPU   first 5.5 ms  avg 4.9 ms  min 4.9 ms  top5 [0, 41662, 41660, 119712, 119714] top1 0 val 255
+diff  max 255  mean 127.087  exact 49.99%  within1 50.00%  nonzero-out 103882/204800  distinct 161
+TOP1 MATCH
+LAYER FAIL
+exit=1
+57222

@@ -1,0 +1,3 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+params: 
+test: --repeat 200

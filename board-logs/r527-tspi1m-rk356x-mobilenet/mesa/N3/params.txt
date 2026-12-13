@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket.ko 96376d53b6ff368b
+kp: 
+args: conv2d.tflite --runs 20
+env: 
+teflon: 6ab6b51dc523e566

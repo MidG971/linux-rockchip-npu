@@ -1,0 +1,9 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+model conv2d-cal.tflite input [np.int32(1), np.int32(80), np.int32(80), np.int32(16)] uint8
+CPU   first 15.3 ms  avg 15.0 ms  top5 [178982, 177139, 93755, 36514, 130297] top1 767 val 255
+NPU   first 5.6 ms  avg 0.0 ms  min 0.0 ms  top5 [52811, 167856, 45665, 101853, 150993] top1 217 val 255
+diff  max 255  mean 50.731  exact 0.63%  within1 1.88%  nonzero-out 204305/204800  distinct 256
+TOP1 MISMATCH
+LAYER FAIL
+exit=1
+57222

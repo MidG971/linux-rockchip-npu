@@ -1,0 +1,9 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+model t3_10.tflite input [np.int32(1), np.int32(8), np.int32(8), np.int32(32)] uint8
+CPU   first 0.1 ms  avg 0.1 ms  top5 [627, 760, 510, 236, 428] top1 83 val 160
+NPU   first 0.5 ms  avg 0.0 ms  min 0.0 ms  top5 [680, 36, 106, 271, 655] top1 680 val 189
+diff  max 85  mean 20.246  exact 1.91%  within1 4.60%  nonzero-out 1152/1152  distinct 116
+TOP1 MISMATCH
+LAYER FAIL
+exit=1
+47777

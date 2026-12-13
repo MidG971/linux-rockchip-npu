@@ -1,0 +1,9 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+model q_8_256_256.tflite input [np.int32(1), np.int32(8), np.int32(8), np.int32(256)] uint8
+CPU   first 0.8 ms  avg 0.8 ms  top5 [2523, 8051, 13663, 11744, 3127] top1 187 val 160
+NPU   first 0.8 ms  avg 0.0 ms  min 0.0 ms  top5 [2523, 8051, 13663, 11744, 3127] top1 187 val 160
+diff  max 0  mean 0.000  exact 100.00%  within1 100.00%  nonzero-out 16384/16384  distinct 65
+TOP1 MATCH
+LAYER PASS
+exit=0
+59444
