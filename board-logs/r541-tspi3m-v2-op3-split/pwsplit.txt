@@ -1,0 +1,8 @@
+p1_op02_real_ic32_zp0_control  1 of 1   top-1 5083 / 5083, 200392 of 200704 outputs equal, largest difference 1
+p2_op03_real_ic16_zp129        1 of 1   top-1 94 / 94, 1203702 of 1204224 outputs equal, largest difference 1
+p3_op03_ic16_zp0               1 of 1   top-1 143 / 143, 1203879 of 1204224 outputs equal, largest difference 1
+p4_op03_ic16_zp128             1 of 1   top-1 94 / 94, 1203702 of 1204224 outputs equal, largest difference 1
+p5_op03_ic32_zp129             1 of 1   top-1 63 / 63, 1203678 of 1204224 outputs equal, largest difference 1
+p6_op03_ic32_zp0               1 of 1   top-1 36 / 36, 1203771 of 1204224 outputs equal, largest difference 1
+p7_op06_real_ic24_zp119        1 of 1   top-1 1271 / 1271, 451584 of 451584 outputs equal, largest difference 0
+p8_op06_ic32_zp119             1 of 1   top-1 119 / 119, 451584 of 451584 outputs equal, largest difference 0
