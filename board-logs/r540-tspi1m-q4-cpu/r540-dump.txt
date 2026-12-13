@@ -1,0 +1,13 @@
+RK3588 emitter, int8 in, fp16 out (rk356x_out_f16), K=256 N=64
+
+OUT_CVT shift 0, operands in [-8, 7]
+
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells    224 off    0 nan/inf  worst 1.38e+02 rel  rotated 256 off  FAIL
+      got :     260.00    -138.00    -530.00     192.00    -170.00     -32.00
+      want:     260.00    -138.00    -530.00     192.00    -170.00     -32.00
+
+THE CONTROL DID NOT PASS. The emitter is wrong; nothing below would mean anything, so nothing below runs.
+new timeouts: 0
+-rw-r--r-- 1 root root 34304 Dec 13 22:31 /root/i8f16_256.bin
+DUMPDONE

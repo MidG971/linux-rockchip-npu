@@ -1,0 +1,34 @@
+performance
+charsiu_run v0.2.0-319-g0777043e4976-dirty
+361cc68159042c36
+da2572f16c061335
+temp 39444
+== decode: Q8_0, Q4_0, Q8_0 again (drift check), -f p128.txt -n 64 --spec 0 --repeat 2
+-- /root/zoo/Qwen3-0.6B-Q8_0.gguf
+[load 179 ms | prompt 141 tok in 13789 ms, 10.23 tok/s | gen 64 tok in 9157 ms, 6.99 tok/s | peak 720 MB]
+[load 179 ms | prompt 141 tok in 13636 ms, 10.34 tok/s | gen 64 tok in 9106 ms, 7.03 tok/s | peak 720 MB]
+temp 57222
+-- /root/zoo/Qwen3-0.6B-Q4_0.gguf
+[load 168 ms | prompt 141 tok in 10275 ms, 13.72 tok/s | gen 64 tok in 6857 ms, 9.33 tok/s | peak 434 MB]
+[load 168 ms | prompt 141 tok in 10146 ms, 13.90 tok/s | gen 64 tok in 6824 ms, 9.38 tok/s | peak 434 MB]
+temp 58333
+-- /root/zoo/Qwen3-0.6B-Q8_0.gguf
+[load 170 ms | prompt 141 tok in 13684 ms, 10.30 tok/s | gen 64 tok in 9103 ms, 7.03 tok/s | peak 720 MB]
+[load 170 ms | prompt 141 tok in 13526 ms, 10.42 tok/s | gen 64 tok in 9064 ms, 7.06 tok/s | peak 720 MB]
+temp 58888
+== Q4_0 ppl (long.txt, long2.txt; the Q8_0 CPU control is 34.2756 / 50.7764)
+ppl 43.3981  over 511 scored positions of 512 tokens  (/root/zoo/Qwen3-0.6B-Q4_0.gguf, --batch in chunks of 80, ceiling 160)
+ppl 64.4190  over 511 scored positions of 512 tokens  (/root/zoo/Qwen3-0.6B-Q4_0.gguf, --batch in chunks of 80, ceiling 160)
+temp 56111
+== Q4_0 chat_quality, greedy, 5 prompts
+  passes  greedy, 128 tokens a reply
+PASS  greedy  hi          | <think> Okay, the user just said "Hi". I need to respond appropriately. Since the user is 
+PASS  greedy  howareyou   | <think> Okay, the user asked, "Hello! How are you today?" So I need to respond in a friend
+PASS  greedy  cap_france  | <think> Okay, the user is asking about the capital of France. I know that France's capital
+PASS  greedy  add         | <think> Okay, the user is asking, "What is 2 + 2? Answer with just the number." Hmm, let m
+PASS  greedy  water       | <think> Okay, so the user is asking for the chemical formula of water. Let me think. Water
+chat_quality: 5/5 passed, 0 broken, 0 missed the answer (allowed 2), 76 s
+chat_quality: PASS
+temp 56111
+== done
+R540DONE
