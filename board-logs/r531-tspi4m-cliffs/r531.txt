@@ -1,0 +1,79 @@
+# cliffs A/B 2026-12-13T07:16:58Z lckfb-taishanpi-4m 7.3.8-edge-rockchip64
+# A /home/gahingwoo/kit-cliffs/dev/charsiu_run dev-0777043
+# B /home/gahingwoo/kit-cliffs/cliffs/charsiu_run v0.2.0-321-g5bf449c8e225
+# governor performance; other NPU users: none; MemAvailable 7281 MB
+# models /home/gahingwoo/zoo, 2 reps, prompt 2264 bytes, -n 64, no -c, --spec 0 --temp 0; logs /root/cliffs-ab.20261213-071658
+## gemma-3-1b-it-Q4_0.gguf (688 MB)
+#   B first load 161 s (rc 0), it said:
+#     charsiu: rk3588 int4 weights (W4A8): the gguf is 4-bit (q4_0/q4_1), steps from this model's own calibration, eight bits on layers 0-1; CHARSIU_NPU3588_W4=0 for int8
+#     charsiu: calibrating int4 steps for this model, once: ~183 s (1.00 G weights; CHARSIU_ACLIP_SELFCAL=0 to skip)
+#     charsiu: int4 steps calibrated in 152.5 s (pass 1 87.1 s, pass 2 65.4 s), 183 tensors: <cache>
+#     charsiu: int4 steps from this model's own calibration, kept for every later load; CHARSIU_NPU_W4_ACLIP=0 for the plain ones
+  A rep 1 rc 0  prompt 519 tok   1245 ms  decode  21.29 tok/s  text a680776bab  int8 weights (w8a8) runs on the CPU 
+  B rep 1 rc 0  prompt 519 tok   1275 ms  decode  28.45 tok/s  text e831ad0190  int4 weights (W4A8) runs on the CPU 
+  A rep 2 rc 0  prompt 519 tok   1246 ms  decode  21.12 tok/s  text a680776bab  int8 weights (w8a8) runs on the CPU 
+  B rep 2 rc 0  prompt 519 tok   1260 ms  decode  28.35 tok/s  text e831ad0190  int4 weights (W4A8) runs on the CPU 
+#   cpu: prompt 10510 ms, decode 22.17 tok/s, text 31758167da
+#   chat_quality A: 5/5, 0 broken PASS
+#   chat_quality B: 5/5, 0 broken PASS
+## SmolLM2-1.7B-Instruct-Q4_0.gguf (947 MB)
+#   B first load 273 s (rc 0), it said:
+#     charsiu: rk3588 int4 weights (W4A8): the gguf is 4-bit (q4_0/q4_1), steps from this model's own calibration, eight bits on layers 0-1; CHARSIU_NPU3588_W4=0 for int8
+#     charsiu: calibrating int4 steps for this model, once: ~313 s (1.71 G weights; CHARSIU_ACLIP_SELFCAL=0 to skip)
+#     charsiu: int4 steps calibrated in 259.4 s (pass 1 148.1 s, pass 2 111.3 s), 169 tensors: <cache>
+#     charsiu: int4 steps from this model's own calibration, kept for every later load; CHARSIU_NPU_W4_ACLIP=0 for the plain ones
+  A rep 1 rc 0  prompt 529 tok   2240 ms  decode  14.14 tok/s  text 03db2e0ec3  int8 weights (w8a8) runs on the CPU 
+  B rep 1 rc 0  prompt 529 tok   2398 ms  decode  20.75 tok/s  text 5c581a04d8  int4 weights (W4A8) runs on the CPU 
+  A rep 2 rc 0  prompt 529 tok   2299 ms  decode  14.46 tok/s  text 03db2e0ec3  int8 weights (w8a8) runs on the CPU 
+  B rep 2 rc 0  prompt 529 tok   2421 ms  decode  20.58 tok/s  text 5c581a04d8  int4 weights (W4A8) runs on the CPU 
+#   cpu: prompt 27787 ms, decode 13.14 tok/s, text 6a2c99805e
+#   chat_quality A: 5/5, 0 broken PASS
+#   chat_quality B: 5/5, 0 broken PASS
+## Phi-3.5-mini-instruct-Q4_0.gguf (2081 MB)
+#   B first load 607 s (rc 0), it said:
+#     charsiu: rk3588 int4 weights (W4A8): the gguf is 4-bit (q4_0/q4_1), steps from this model's own calibration, eight bits on layers 0-1; CHARSIU_NPU3588_W4=0 for int8
+#     charsiu: calibrating int4 steps for this model, once: ~681 s (3.72 G weights; CHARSIU_ACLIP_SELFCAL=0 to skip)
+#     charsiu: int4 steps calibrated in 579.3 s (pass 1 337.2 s, pass 2 242.1 s), 225 tensors: <cache>
+#     charsiu: int4 steps from this model's own calibration, kept for every later load; CHARSIU_NPU_W4_ACLIP=0 for the plain ones
+#     charsiu: memory: int4 W4A8 at -c 4096 (rk3588) needs 8524 MB with a host copy of every weight and 7278 MB is available (6823 after the margin): the host copies are dropped after staging (6688 MB), and the CPU's share of decode is off; CHARSIU_MEM_BUDGET=0 to keep them
+#     charsiu: int8 activation outliers stay in the one scale (no float half): the memory plan frees int4 host codes
+#     charsiu: memory: the long-prompt attention mirror (1536 MB at -c 4096) does not fit beside the weights; long prompts' attention stays on the CPU
+  A rep 1 rc 0  prompt 558 tok  66185 ms  decode   6.52 tok/s  text 827906fa83  int8 weights (w8a8) runs on the CPU 
+  B rep 1 rc 0  prompt 558 tok   4988 ms  decode   9.85 tok/s  text 26cb6c2255  int4 weights (W4A8) memory plan frees 
+  B8 rep 1 rc 0  prompt 558 tok   5530 ms  decode   6.47 tok/s  text bacde550c2  int8 weights (w8a8) runs on the CPU context 2560 instead of 4096
+  A rep 2 rc 0  prompt 558 tok  65969 ms  decode   6.54 tok/s  text 827906fa83  int8 weights (w8a8) runs on the CPU 
+  B rep 2 rc 0  prompt 558 tok   4567 ms  decode   9.83 tok/s  text 26cb6c2255  int4 weights (W4A8) memory plan frees 
+  B8 rep 2 rc 0  prompt 558 tok   5772 ms  decode   6.44 tok/s  text bacde550c2  int8 weights (w8a8) runs on the CPU context 2560 instead of 4096
+#   cpu: prompt 66372 ms, decode 6.57 tok/s, text 827906fa83
+#   chat_quality A: 5/5, 0 broken PASS
+#   chat_quality B: 5/5, 0 broken PASS
+## Qwen3-0.6B-Q8_0.gguf (767 MB)
+#   B first load 7 s (rc 0), it said:
+#     charsiu: rk3588 int4 weights (W4A8) with the step table; CHARSIU_NPU3588_W4=0 for int8
+  A rep 1 rc 0  prompt 520 tok   1078 ms  decode  39.55 tok/s  text 5bc52f4944  int4 weights (W4A8) runs on the CPU 
+  B rep 1 rc 0  prompt 520 tok   1078 ms  decode  39.63 tok/s  text 5bc52f4944  int4 weights (W4A8) runs on the CPU 
+  A rep 2 rc 0  prompt 520 tok   1106 ms  decode  39.63 tok/s  text 5bc52f4944  int4 weights (W4A8) runs on the CPU 
+  B rep 2 rc 0  prompt 520 tok   1081 ms  decode  39.81 tok/s  text 5bc52f4944  int4 weights (W4A8) runs on the CPU 
+#   cpu: prompt 5821 ms, decode 28.64 tok/s, text 076e474a9e
+#   chat_quality A: 5/5, 0 broken PASS
+#   chat_quality B: 5/5, 0 broken PASS
+## Llama-3.2-1B-Instruct-Q8_0.gguf (1259 MB)
+#   B first load 9 s (rc 0), it said:
+#     charsiu: rk3588 int8 weights (w8a8): int4 is validated only on Qwen3-0.6B and Qwen3-1.7B Q8_0; CHARSIU_NPU3588_W4=1 for int4
+  A rep 1 rc 0  prompt 515 tok   1246 ms  decode  20.80 tok/s  text 40155508dc  int8 weights (w8a8) runs on the CPU 
+  B rep 1 rc 0  prompt 515 tok   1258 ms  decode  20.82 tok/s  text 40155508dc  int8 weights (w8a8) runs on the CPU 
+  A rep 2 rc 0  prompt 515 tok   1226 ms  decode  20.74 tok/s  text 40155508dc  int8 weights (w8a8) runs on the CPU 
+  B rep 2 rc 0  prompt 515 tok   1232 ms  decode  20.97 tok/s  text 40155508dc  int8 weights (w8a8) runs on the CPU 
+#   cpu: prompt 21784 ms, decode 15.97 tok/s, text 40155508dc
+#   chat_quality A: 5/5, 0 broken PASS
+#   chat_quality B: 5/5, 0 broken PASS
+
+## summary (median of the reps; x = how many times faster B is than A)
+model                               arm   promptA    prompt       x     decA      dec       x  text A / arm
+Llama-3.2-1B-Instruct-Q8_0            B      1226      1232    1.00    20.74    20.82    1.00  40155508dc / 40155508dc
+SmolLM2-1.7B-Instruct-Q4_0            B      2240      2398    0.93    14.14    20.58    1.46  03db2e0ec3 / 5c581a04d8
+gemma-3-1b-it-Q4_0                    B      1245      1260    0.99    21.12    28.35    1.34  a680776bab / e831ad0190
+Phi-3.5-mini-instruct-Q4_0           B8     65969      5530   11.93     6.52     6.44    0.99  827906fa83 / bacde550c2
+Phi-3.5-mini-instruct-Q4_0            B     65969      4567   14.44     6.52     9.83    1.51  827906fa83 / 26cb6c2255
+Qwen3-0.6B-Q8_0                       B      1078      1078    1.00    39.55    39.63    1.00  5bc52f4944 / 5bc52f4944
+CLIFFSDONE
