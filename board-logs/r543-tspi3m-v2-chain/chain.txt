@@ -1,0 +1,6 @@
+a   c_op02_op03      2 of 2  top-1 3 / 3, 1195413 of 1204224 outputs equal, largest difference 19
+b   c_op02_op03      2 of 2  top-1 3 / 3, 1196216 of 1204224 outputs equal, largest difference 15
+c   s_op03           1 of 1  top-1 3 / 3, 1203811 of 1204224 outputs equal, largest difference 1
+d   c_op02w32_op03   2 of 2  top-1 2 / 2, 1193710 of 1204224 outputs equal, largest difference 38
+d2  c_op02w32_op03   2 of 2  top-1 2 / 2, 1197332 of 1204224 outputs equal, largest difference 27
+e   s_op02           1 of 1  top-1 199756 / 199756, 200438 of 200704 outputs equal, largest difference 1
