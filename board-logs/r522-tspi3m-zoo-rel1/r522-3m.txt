@@ -1,0 +1,71 @@
+# r522-3m: zoo sweep, wf/rel1 78ca7d4 .deb
+v0.2.0-310-g78ca7d460ebe
+# zoo sweep 2026-12-13T03:06:27Z 7.3.5-edge-rockchip64 boot 2b3870db soc rk3576
+# charsiu charsiu 0.2, charsiu-runner /usr/bin/charsiu-runner
+# models /home/gahingwoo/zoo, 2 reps, -n 128, logs /home/gahingwoo/zoo-kit/zoo-sweep.20261213-160627
+# governors:       2 ondemand 
+# WARN: /sys/devices/system/cpu/cpufreq/policy0/scaling_governor is ondemand and not writable: the CPU arm runs under it
+# WARN: /sys/devices/system/cpu/cpufreq/policy4/scaling_governor is ondemand and not writable: the CPU arm runs under it
+# other NPU users: none
+#   temps C: 75 76 78 76 73 77
+## qwen3-0.6b-q8
+#   Qwen3-0.6B-Q8_0.gguf 767 MB, step table beside it: yes
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=1 CHARSIU_WCACHE=1 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 7 s (rc 0): int4 steps chosen by calibration  
+#   rep 1: [load 114 ms | staging 1436 ms | prompt 127 tok in 1529 ms, 83.05 tok/s | gen 128 tok in 3089 ms, 41.44 tok/s | peak 504 MB]
+#   rep 2: [load 95 ms | staging 967 ms | prompt 127 tok in 902 ms, 140.78 tok/s | gen 128 tok in 3102 ms, 41.26 tok/s | peak 502 MB]
+#   cpu: [load 91 ms | prompt 127 tok in 9551 ms, 13.30 tok/s | gen 128 tok in 14299 ms, 8.95 tok/s | peak 1089 MB]
+#   temps C: 79 81 82 80 77 81
+## qwen3-1.7b-q8
+#   Qwen3-1.7B-Q8_0.gguf 1749 MB, step table beside it: yes
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=1 CHARSIU_WCACHE=1 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 24 s (rc 0): int4 steps chosen by calibration  
+#   rep 1: [load 139 ms | staging 4028 ms | prompt 127 tok in 3572 ms, 35.56 tok/s | gen 128 tok in 7775 ms, 16.46 tok/s | peak 389 MB]
+#   rep 2: [load 92 ms | staging 3171 ms | prompt 127 tok in 2342 ms, 54.22 tok/s | gen 128 tok in 8323 ms, 15.38 tok/s | peak 209 MB]
+#   cpu: [load 92 ms | prompt 127 tok in 35774 ms, 3.55 tok/s | gen 128 tok in 41462 ms, 3.09 tok/s | peak 2205 MB]
+#   temps C: 79 81 83 80 77 82
+## llama3.2-1b-q8
+#   Llama-3.2-1B-Instruct-Q8_0.gguf 1259 MB, step table beside it: yes
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=1 CHARSIU_WCACHE=1 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 18 s (rc 0): int4 steps chosen by calibration  
+#   rep 1: [load 117 ms | staging 2962 ms | prompt 128 tok in 1274 ms, 100.47 tok/s | gen 128 tok in 6189 ms, 20.68 tok/s | peak 134 MB]
+#   rep 2: [load 121 ms | staging 2215 ms | prompt 128 tok in 1231 ms, 104.02 tok/s | gen 128 tok in 6084 ms, 21.04 tok/s | peak 124 MB]
+#   cpu: [load 143 ms | prompt 128 tok in 20687 ms, 6.19 tok/s | gen 128 tok in 27591 ms, 4.64 tok/s | peak 1506 MB]
+#   temps C: 80 82 83 81 78 82
+## gemma3-1b-q4
+#   gemma-3-1b-it-Q4_0.gguf 688 MB, step table beside it: no
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=1 CHARSIU_WCACHE=1 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 13 s (rc 0): int4 steps from this model's own calibration  
+#   rep 1: [load 107 ms | staging 2555 ms | prompt 123 tok in 1547 ms, 79.51 tok/s | gen 128 tok in 3578 ms, 35.78 tok/s | peak 100 MB]
+#   rep 2: [load 89 ms | staging 1943 ms | prompt 123 tok in 1032 ms, 119.22 tok/s | gen 128 tok in 3525 ms, 36.32 tok/s | peak 107 MB]
+#   cpu: [load 90 ms | prompt 123 tok in 9472 ms, 12.99 tok/s | gen 128 tok in 16735 ms, 7.65 tok/s | peak 858 MB]
+#   temps C: 81 82 83 81 78 82
+## smollm2-1.7b-q4
+#   SmolLM2-1.7B-Instruct-Q4_0.gguf 947 MB, step table beside it: no
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=1 CHARSIU_WCACHE=1 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 27 s (rc 0): int4 steps from this model's own calibration  
+#   rep 1: [load 30 ms | staging 3918 ms | prompt 126 tok in 9483 ms, 13.29 tok/s | gen 128 tok in 7575 ms, 16.90 tok/s | peak 314 MB]
+#   rep 2: [load 38 ms | staging 2583 ms | prompt 126 tok in 6929 ms, 18.19 tok/s | gen 128 tok in 7979 ms, 16.04 tok/s | peak 356 MB]
+#   cpu: [load 25 ms | prompt 126 tok in 23107 ms, 5.45 tok/s | gen 128 tok in 25810 ms, 4.96 tok/s | peak 1433 MB]
+#   temps C: 88 91 92 90 86 91
+## phi3.5-mini-q4
+#   Phi-3.5-mini-instruct-Q4_0.gguf 2081 MB, step table beside it: no
+#   defaults: env CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU_W4V=1 CHARSIU_WCACHE=1 CHARSIU_NPU_KMAX=1024 CHARSIU_NPU_W4_GROUP=1024 CHARSIU_NPU_MAXN=262144 CHARSIU_COEF_ELEMS=65536 CHARSIU_CPUS=4-7 CHARSIU_DIAG=0 /usr/bin/../../opt/charsiu/charsiu_run MODEL -c 2048 -t 4
+#   first load 8 s (rc 0): no int4 step line
+#   rep 1: [load 10 ms | prompt 136 tok in 53691 ms, 2.53 tok/s | gen 128 tok in 50525 ms, 2.53 tok/s | peak 2501 MB]
+#   rep 2: [load 9 ms | prompt 136 tok in 50102 ms, 2.71 tok/s | gen 128 tok in 50342 ms, 2.54 tok/s | peak 2517 MB]
+#   cpu: [load 9 ms | prompt 136 tok in 50918 ms, 2.67 tok/s | gen 128 tok in 50661 ms, 2.53 tok/s | peak 2558 MB]
+#   temps C: 91 93 93 92 89 93
+
+## table (Gw: billions of weights; decode: every rep; x cpu: the slowest rep over the CPU-only rate;
+##        tok*Gw: the slowest decode times Gw, a speed with the model's size taken out)
+model                Gw  first  calib    load   stage  ptok ptok_ms decode           cpu  x cpu  tok*Gw peakMB  chat / FLAGS
+qwen3-0.6b-q8      0.76      7      -     114    1436   127    1529 41.44/41.26     8.95   4.61    31.4    504  5/5,0broken PASS
+qwen3-1.7b-q8      1.73     24      -     139    4028   127    3572 16.46/15.38     3.09   4.98    26.6    389  5/5,0broken PASS
+llama3.2-1b-q8     1.24     18      -     117    2962   128    1274 20.68/21.04     4.64   4.46    25.6    134  5/5,0broken PASS
+gemma3-1b-q4       1.28     13      -     107    2555   123    1547 35.78/36.32     7.65   4.68    45.8    100  5/5,0broken PASS
+smollm2-1.7b-q4    1.77     27      -      30    3918   126    9483 16.90/16.04     4.96   3.23    28.4    314  5/5,0broken PASS
+phi3.5-mini-q4     3.88      8      -      10       0   136   53691 2.53/2.54       2.53   1.00     9.8   2501  5/5,0broken PASS SLOW(<half-best)
+
+# raw rows: /home/gahingwoo/zoo-kit/zoo-sweep.20261213-160627/rows.txt; every run: /home/gahingwoo/zoo-kit/zoo-sweep.20261213-160627
+R522DONE
