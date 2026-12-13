@@ -1,0 +1,16 @@
+== f  m_op02_op03_2out
+charsiu: NPU against CPU: top-1 3 / 3, 1195413 of 1204224 outputs equal, largest difference 19
+charsiu: NPU against CPU (output 1): top-1 199756 / 199756, 200438 of 200704 outputs equal, largest difference 1
+charsiu: ran on the RK3576 NPU, 54.2 ms a picture (2 of 2 operations on the NPU).
+== g  m_op02w32_op03_2out
+charsiu: NPU against CPU: top-1 2 / 2, 1193710 of 1204224 outputs equal, largest difference 38
+charsiu: NPU against CPU (output 1): top-1 399500 / 399500, 400876 of 401408 outputs equal, largest difference 1
+charsiu: ran on the RK3576 NPU, 43.4 ms a picture (2 of 2 operations on the NPU).
+== h  NPU chained op 3 against the CPU's op 3 on the NPU's op 2 output
+   1203811 of 1204224 bytes equal (99.97%), largest difference 1
+== i  s_op03
+charsiu: NPU against CPU: top-1 3 / 3, 1203811 of 1204224 outputs equal, largest difference 1
+charsiu: ran on the RK3576 NPU, 39.3 ms a picture (1 of 1 operations on the NPU).
+== j  s_op02
+charsiu: NPU against CPU: top-1 199756 / 199756, 200438 of 200704 outputs equal, largest difference 1
+charsiu: ran on the RK3576 NPU, 4.3 ms a picture (1 of 1 operations on the NPU).
