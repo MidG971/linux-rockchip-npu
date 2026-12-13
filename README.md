@@ -1,6 +1,12 @@
-# linux-rk3576-npu
+# linux-rockchip-npu
 
-Mainline kernel bring-up for the RK3576 NPU on Radxa ROCK 4D.
+Rockchip NPUs on mainline Linux. It started as the bring-up of the RK3576 NPU
+on the Radxa ROCK 4D (most of this README), and now also carries the RK3588
+board logs of charsiu and the RK3566/RK3568 work: MobileNetV1 runs on the
+RK3566 NPU through mainline rocket and Mesa Teflon
+([r527](board-logs/r527-tspi1m-rk356x-mobilenet/NOTES.md),
+[r529](board-logs/r529-tspi1m-rk356x-dvfs/NOTES.md)). The repository was
+called linux-rk3576-npu until 2026-12-13; the old URL redirects here.
 
 MobileNet V1 runs end to end on the NPU and **returns the right label**: on the
 test image it picks class 754, the class the CPU reference picks, with the CPU's
@@ -30,7 +36,7 @@ oven it is roasted in.
 
 | repo | what it is |
 |---|---|
-| **linux-rk3576-npu** | this one: the open RK3576 NPU driver and Mesa work. `rocket` on the list, Teflon in Mesa, and the register knowledge the other two are built on |
+| **linux-rockchip-npu** | this one: the open Rockchip NPU driver and Mesa work. `rocket` on the list, Teflon in Mesa, and the register knowledge the other two are built on |
 | [kiln](https://github.com/gahingwoo/kiln) | the **vendor** RKLLM/RKNN stack on a mainline kernel. LLM and vision on the board today, through a closed runtime, and the yardstick the open stack is measured against |
 | [charsiu](https://github.com/gahingwoo/charsiu) | an open **LLM** runtime for this NPU on the open driver. It reaches the NPU through `rocket` on its own, with no Mesa and no vendor runtime in the path. v0.2.0 (2026-11-26) on a CM5-IO, Qwen3-0.6B, NPU at 594 MHz, against the vendor's rkllm 1.3.1 at 950 MHz, its maximum: first token 10-21% sooner, decode 27-28 against 23.2-23.75 tok/s, peak memory 0.73 against 1.12 GB |
 
@@ -133,7 +139,7 @@ the charsiu installer offers on a system whose kernel cannot drive the NPU: it
 takes `linux-image-edge-rockchip64` and `linux-dtb-edge-rockchip64` from
 beta.armbian.com and unpacks them into place.
 
-The [releases](https://github.com/gahingwoo/linux-rk3576-npu/releases) here are
+The [releases](https://github.com/gahingwoo/linux-rockchip-npu/releases) here are
 kernels with patches under test, built by the CI from linux-next. The latest
 one is next-20260914 with v14; the CI now builds next-20261105 with v16, and a
 release of that has not been cut. Each carries `Image`, `rk3576-rock-4d.dtb`,
@@ -146,12 +152,12 @@ is what the releases come from. In short:
 git clone --depth 1 --branch next-20261105 \
     https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
 cd linux-next
-for p in ../linux-rk3576-npu/rfc-send-v16/v16-00*.patch \
-         ../linux-rk3576-npu/patches-extra/[0-9]*.patch; do
+for p in ../linux-rockchip-npu/rfc-send-v16/v16-00*.patch \
+         ../linux-rockchip-npu/patches-extra/[0-9]*.patch; do
     case "$p" in *-0000-*) continue ;; esac   # the cover letter
     git am "$p"
 done
-cp ../linux-rk3576-npu/kernel/base.config .config
+cp ../linux-rockchip-npu/kernel/base.config .config
 # then the scripts/config lines from kernel.yml, and olddefconfig
 make ARCH=arm64 -j"$(nproc)" Image dtbs modules
 ```
