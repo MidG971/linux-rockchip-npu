@@ -1,0 +1,95 @@
+# run-prompt4b 82a49f5a448b charsiu_run (v0.2.0-328-g0ea1ee830db7), 2026-12-13T08:32:54Z 7.3.8-edge-rockchip64 boot f66e9f63
+# governors:       3 performance 
+# npu devfreq: 1000000000 cur, 1000000000 min
+# other NPU users: none
+# temps C: 39 39 39 40 38 37 38  memavail 7355 MB
+## B: int4 jobs past 128 rows (rk3588_w4_probe, 3 cores, DATA_REUSE on)
+w4probe K=1024 N=4096 M=64 hh=1 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 211 min 183 us, weights 9.96 GB/s (int4 bytes), 210.6 us a task
+w4probe K=1024 N=4096 M=128 hh=1 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 303 min 291 us, weights 6.92 GB/s (int4 bytes), 303.0 us a task
+w4probe K=3072 N=2560 M=64 hh=1 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 365 min 311 us, weights 10.78 GB/s (int4 bytes), 121.6 us a task
+w4probe K=3072 N=2560 M=128 hh=1 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 675 min 503 us, weights 5.83 GB/s (int4 bytes), 224.9 us a task
+w4probe K=1024 N=4096 M=128 hh=2 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 316 min 256 us, weights 6.64 GB/s (int4 bytes), 315.9 us a task
+w4probe K=3072 N=2560 M=128 hh=2 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 548 min 497 us, weights 7.17 GB/s (int4 bytes), 182.7 us a task
+w4probe K=1024 N=4096 M=128 hh=8 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 296 min 256 us, weights 7.08 GB/s (int4 bytes), 296.0 us a task
+w4probe K=1024 N=4096 M=256 hh=8 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 485 min 438 us, weights 4.32 GB/s (int4 bytes), 485.3 us a task
+w4probe K=3072 N=2560 M=128 hh=8 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 549 min 488 us, weights 7.16 GB/s (int4 bytes), 183.1 us a task
+w4probe K=3072 N=2560 M=256 hh=8 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 883 min 845 us, weights 4.45 GB/s (int4 bytes), 294.3 us a task
+w4probe K=1024 N=4096 M=128 hh=32 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 310 min 268 us, weights 6.76 GB/s (int4 bytes), 310.0 us a task
+w4probe K=1024 N=4096 M=256 hh=32 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=1,1,1 PASS submit+wait med 496 min 447 us, weights 4.22 GB/s (int4 bytes), 496.4 us a task
+w4probe K=3072 N=2560 M=128 hh=32 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 710 min 528 us, weights 5.54 GB/s (int4 bytes), 236.7 us a task
+w4probe K=3072 N=2560 M=256 hh=32 kslice=1024 stream=4096 cores=3 nib=hh out=16 wdist=q3 reuse=1 tasks=3,3,3 PASS submit+wait med 906 min 862 us, weights 4.34 GB/s (int4 bytes), 301.9 us a task
+# heights exact at 128 tokens: 1 2 8 32
+# temps C: 43 43 43 43 42 41 42  memavail 7356 MB
+## C: prompt timing, 2 reps interleaved (-n 16)
+# arms: base nojoin t128h1 t128h2 t128h8 best
+C1-base 284c9bbe09aedcb4 prompt 512 tok in 4246 ms gen 16 tok in 1638 ms, 9.77 tok/s peak 5512 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C1-nojoin 284c9bbe09aedcb4 prompt 512 tok in 4573 ms gen 16 tok in 1548 ms, 10.34 tok/s peak 5513 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C1-t128h1 284c9bbe09aedcb4 prompt 512 tok in 4324 ms gen 16 tok in 1880 ms, 8.51 tok/s peak 5590 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C1-t128h2 284c9bbe09aedcb4 prompt 512 tok in 4356 ms gen 16 tok in 1725 ms, 9.27 tok/s peak 5580 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C1-t128h8 284c9bbe09aedcb4 prompt 512 tok in 4174 ms gen 16 tok in 1565 ms, 10.22 tok/s peak 5620 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C1-best 284c9bbe09aedcb4 prompt 512 tok in 4526 ms gen 16 tok in 1739 ms, 9.20 tok/s peak 5057 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+# temps C: 47 47 47 47 46 45 46  memavail 7319 MB
+C2-base 284c9bbe09aedcb4 prompt 512 tok in 4571 ms gen 16 tok in 1632 ms, 9.80 tok/s peak 5358 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C2-nojoin 284c9bbe09aedcb4 prompt 512 tok in 4165 ms gen 16 tok in 1731 ms, 9.24 tok/s peak 5241 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C2-t128h1 284c9bbe09aedcb4 prompt 512 tok in 4504 ms gen 16 tok in 1704 ms, 9.39 tok/s peak 5244 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C2-t128h2 284c9bbe09aedcb4 prompt 512 tok in 4290 ms gen 16 tok in 1566 ms, 10.22 tok/s peak 5596 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C2-t128h8 284c9bbe09aedcb4 prompt 512 tok in 4656 ms gen 16 tok in 1711 ms, 9.35 tok/s peak 5188 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+C2-best 284c9bbe09aedcb4 prompt 512 tok in 4597 ms gen 16 tok in 1811 ms, 8.84 tok/s peak 5360 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+# temps C: 44 45 44 45 43 43 44  memavail 7293 MB
+## D: the prompt's batched stage table (CHARSIU_STAGES=1)
+D-base 284c9bbe09aedcb4 prompt 512 tok in 4975 ms gen 16 tok in 1578 ms, 10.14 tok/s peak 5657 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+### D-base
+charsiu batched stages: 512 rows in 4 chunks, 9.61 ms a row (4918 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.10 ms a row       1.1%
+  q k v                1.26 ms a row      13.1%
+  rope + kv copy       0.15 ms a row       1.6%
+  attention            2.07 ms a row      21.5%
+  o proj               0.76 ms a row       7.9%
+  residual             0.12 ms a row       1.3%
+  gate + up            3.17 ms a row      33.0%
+  silu * up            0.00 ms a row       0.0%
+  down                 1.93 ms a row      20.1%
+  residual             0.05 ms a row       0.5%
+  ("residual" after o proj carries the ffn rmsnorm too, and "rope + kv copy" only the rope)
+  matmul rows:     576 calls: 0.00 ms a row inside the NPU entry, 4.43 in its wrapper (staging included), 0.00 on the CPU (0 rows fell back)
+charsiu stages: 7 tokens, 99.6 ms a token
+  token embedding      0.24 ms a token     0.2%
+D-nojoin 284c9bbe09aedcb4 prompt 512 tok in 4758 ms gen 16 tok in 1714 ms, 9.34 tok/s peak 5169 MB 
+#   long-prompt attention (LATTN_MIN 1024, QK 1): 0 layer calls, 0 rows
+### D-nojoin
+charsiu batched stages: 512 rows in 4 chunks, 9.15 ms a row (4687 ms; 0 ms of staging excluded)
+  token embedding      0.00 ms a row       0.0%
+  attn rmsnorm         0.09 ms a row       1.0%
+  q k v                1.18 ms a row      12.8%
+  rope + kv copy       0.15 ms a row       1.7%
+  attention            2.06 ms a row      22.6%
+  o proj               0.72 ms a row       7.8%
+  residual             0.10 ms a row       1.1%
+  gate + up            2.62 ms a row      28.6%
+  silu * up            0.33 ms a row       3.6%
+  down                 1.86 ms a row      20.3%
+  residual             0.05 ms a row       0.5%
+  ("residual" after o proj carries the ffn rmsnorm too, and "rope + kv copy" only the rope)
+  matmul rows:     576 calls: 0.00 ms a row inside the NPU entry, 3.79 in its wrapper (staging included), 0.00 on the CPU (0 rows fell back)
+charsiu stages: 7 tokens, 117.3 ms a token
+  token embedding      0.24 ms a token     0.2%
+# temps C: 47 47 47 47 46 45 46  memavail 7291 MB
+## E: WikiText-2, 32 x 512 windows, --batch
+E base fnv64 41c07269a2989b5e ppl 12.6236  over 
+E best fnv64 41c07269a2989b5e ppl 12.6236  over 
+# done 2026-12-13T09:35:40Z
+P4B2DONE rc=0
