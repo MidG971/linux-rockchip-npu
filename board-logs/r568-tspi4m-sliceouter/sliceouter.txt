@@ -1,0 +1,39 @@
+# npu clk 200000000 Hz, no devfreq node, rocket loaded by hand
+# run-sliceouter 3328b6e1b4ce charsiu_run (v0.2.0-335-g111a98760407), 2026-12-13T23:44:57Z 7.3.8-edge-rockchip64 boot 9589c655
+# governor performance performance performance 
+# other NPU users: none
+# temps C: 39 39 39 40 39 38 39  memavail 7326 MB
+R1-so0-prof d272af1ac4a34c33 prompt 512 tok in 7576 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 6098.6 ms in their begins and ends, 3802.3 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 119.8, prep 6.3, pack+streams 187.3, fini 105.6, submit 53.5, exposed wait 3802.7, sums+dequant 1709.2, deq+outliers+join 0.3; 1313.6 ms of CPU stages ran under pipelined rounds
+R1-so1-prof d272af1ac4a34c33 prompt 512 tok in 6941 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5507.0 ms in their begins and ends, 3711.0 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 105.7, prep 5.4, pack+streams 185.0, fini 84.3, submit 52.1, exposed wait 3711.4, sums+dequant 1334.7, deq+outliers+join 0.3; 1315.3 ms of CPU stages ran under pipelined rounds
+R1-so0-plain d272af1ac4a34c33 prompt 512 tok in 7184 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5732.6 ms in their begins and ends, 3781.1 ms of it waiting on the device; 0 calls refused while one was in flight
+R1-so1-plain d272af1ac4a34c33 prompt 512 tok in 7020 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5590.6 ms in their begins and ends, 3723.1 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 47 47 47 47 46 45 46  memavail 7396 MB
+R2-so0-prof d272af1ac4a34c33 prompt 512 tok in 7268 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5829.6 ms in their begins and ends, 3787.2 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 107.7, prep 5.4, pack+streams 190.5, fini 101.6, submit 54.4, exposed wait 3787.6, sums+dequant 1554.2, deq+outliers+join 0.3; 1316.0 ms of CPU stages ran under pipelined rounds
+R2-so1-prof d272af1ac4a34c33 prompt 512 tok in 7084 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5637.9 ms in their begins and ends, 3779.6 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 106.7, prep 5.4, pack+streams 186.5, fini 109.5, submit 55.6, exposed wait 3780.0, sums+dequant 1364.6, deq+outliers+join 0.3; 1320.3 ms of CPU stages ran under pipelined rounds
+R2-so0-plain d272af1ac4a34c33 prompt 512 tok in 7571 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 6097.7 ms in their begins and ends, 3994.2 ms of it waiting on the device; 0 calls refused while one was in flight
+R2-so1-plain d272af1ac4a34c33 prompt 512 tok in 7016 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5606.8 ms in their begins and ends, 3746.9 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 45 45 45 45 44 43 44  memavail 7415 MB
+R3-so0-prof d272af1ac4a34c33 prompt 512 tok in 7124 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5712.9 ms in their begins and ends, 3747.0 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 104.7, prep 5.6, pack+streams 184.8, fini 91.2, submit 54.6, exposed wait 3747.4, sums+dequant 1497.0, deq+outliers+join 0.3; 1291.4 ms of CPU stages ran under pipelined rounds
+R3-so1-prof d272af1ac4a34c33 prompt 512 tok in 7047 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5591.9 ms in their begins and ends, 3732.6 ms of it waiting on the device; 0 calls refused while one was in flight
+#   rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 107.6, prep 5.4, pack+streams 186.4, fini 97.3, submit 55.3, exposed wait 3733.1, sums+dequant 1376.0, deq+outliers+join 0.3; 1305.1 ms of CPU stages ran under pipelined rounds
+R3-so0-plain d272af1ac4a34c33 prompt 512 tok in 7507 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5966.3 ms in their begins and ends, 3839.1 ms of it waiting on the device; 0 calls refused while one was in flight
+R3-so1-plain d272af1ac4a34c33 prompt 512 tok in 7051 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 5630.1 ms in their begins and ends, 3767.2 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 45 45 45 45 44 43 44  memavail 7405 MB
+# done 2026-12-13T23:51:28Z
