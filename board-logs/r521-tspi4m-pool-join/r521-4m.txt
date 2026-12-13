@@ -1,0 +1,215 @@
+# sched_ab rk3588 2026-12-13T02:05:15Z 7.3.8-edge-rockchip64 boot f66e9f63 charsiu_run v0.2.0-288-g4cc5c053cc38
+# policy0: cpus 0 1 2 3 governor performance max 1800000
+# policy4: cpus 4 5 governor performance max 2400000
+# policy6: cpus 6 7 governor performance max 2400000
+cpu0:397 cpu1:397 cpu2:397 cpu3:397 cpu4:1024 cpu5:1024 cpu6:1024 cpu7:1024 
+# arms: fixed chunk notd little8 old8; NPU env: CHARSIU_NPU=1 CHARSIU_NPU_QUANT=1 CHARSIU_NPU3588_CORES=3
+# temps C: 39 38 38 39 37 37 38
+1 Qwen3-0.6B-Q8_0 dec fixed c5e5ce98b45a3a7c gen 128 tok in 3069 ms, 41.71 tok/s prompt 12 tok in 70 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 dec chunk c5e5ce98b45a3a7c gen 128 tok in 2987 ms, 42.86 tok/s prompt 12 tok in 71 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.32 0.39 0.39 0.39 0.96 0.97 0.96 0.59 (17076 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 dec notd c5e5ce98b45a3a7c gen 128 tok in 3006 ms, 42.58 tok/s prompt 12 tok in 60 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 dec little8 c5e5ce98b45a3a7c gen 128 tok in 6248 ms, 20.49 tok/s prompt 12 tok in 77 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 dec old8 c5e5ce98b45a3a7c gen 128 tok in 8547 ms, 14.98 tok/s prompt 12 tok in 513 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p512 fixed dd84a150faa72324 gen 16 tok in 423 ms, 37.85 tok/s prompt 520 tok in 1465 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p512 chunk dd84a150faa72324 gen 16 tok in 422 ms, 37.90 tok/s prompt 520 tok in 1347 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.35 0.39 0.39 0.39 0.98 0.94 0.95 0.59 (7639 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p512 notd dd84a150faa72324 gen 16 tok in 425 ms, 37.69 tok/s prompt 520 tok in 1355 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p512 little8 dd84a150faa72324 gen 16 tok in 855 ms, 18.71 tok/s prompt 520 tok in 1754 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p512 old8 dd84a150faa72324 gen 16 tok in 1173 ms, 13.64 tok/s prompt 520 tok in 2004 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p3400 fixed 556130b2f0e232bb gen 16 tok in 791 ms, 20.22 tok/s prompt 3407 tok in 14377 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p3400 chunk 556130b2f0e232bb gen 16 tok in 796 ms, 20.09 tok/s prompt 3407 tok in 13999 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.99 0.96 0.95 0.66 (32552 jobs timed, guided chunks on)
+1 Qwen3-0.6B-Q8_0 p3400 notd 556130b2f0e232bb gen 16 tok in 792 ms, 20.21 tok/s prompt 3407 tok in 14217 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p3400 little8 556130b2f0e232bb gen 16 tok in 1194 ms, 13.40 tok/s prompt 3407 tok in 20452 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-0.6B-Q8_0 p3400 old8 556130b2f0e232bb gen 16 tok in 1446 ms, 11.06 tok/s prompt 3407 tok in 31130 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 dec fixed 2fdeaa59ffd1405f gen 128 tok in 6636 ms, 19.29 tok/s prompt 12 tok in 167 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 dec chunk 2fdeaa59ffd1405f gen 128 tok in 6609 ms, 19.37 tok/s prompt 12 tok in 168 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.99 0.93 0.94 0.58 (17283 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 dec notd 2fdeaa59ffd1405f gen 128 tok in 6613 ms, 19.36 tok/s prompt 12 tok in 168 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 dec little8 2fdeaa59ffd1405f gen 128 tok in 9793 ms, 13.07 tok/s prompt 12 tok in 345 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 dec old8 2fdeaa59ffd1405f gen 128 tok in 13168 ms, 9.72 tok/s prompt 12 tok in 1267 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p512 fixed 88becbb12592fa5b gen 16 tok in 902 ms, 17.74 tok/s prompt 520 tok in 3045 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p512 chunk 88becbb12592fa5b gen 16 tok in 898 ms, 17.82 tok/s prompt 520 tok in 2988 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.41 0.39 0.44 0.39 0.98 0.98 0.95 0.60 (7891 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p512 notd 88becbb12592fa5b gen 16 tok in 891 ms, 17.95 tok/s prompt 520 tok in 3033 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p512 little8 88becbb12592fa5b gen 16 tok in 1315 ms, 12.17 tok/s prompt 520 tok in 4189 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p512 old8 88becbb12592fa5b gen 16 tok in 1737 ms, 9.21 tok/s prompt 520 tok in 5931 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p3400 fixed c624d86fa7e38cce gen 16 tok in 1276 ms, 12.54 tok/s prompt 3407 tok in 25459 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p3400 chunk c624d86fa7e38cce gen 16 tok in 1233 ms, 12.98 tok/s prompt 3407 tok in 25005 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.44 0.43 0.99 0.95 0.95 0.58 (33644 jobs timed, guided chunks on)
+1 Qwen3-1.7B-Q8_0 p3400 notd c624d86fa7e38cce gen 16 tok in 1233 ms, 12.98 tok/s prompt 3407 tok in 25510 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p3400 little8 c624d86fa7e38cce gen 16 tok in 1689 ms, 9.47 tok/s prompt 3407 tok in 35428 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+1 Qwen3-1.7B-Q8_0 p3400 old8 c624d86fa7e38cce gen 16 tok in 2075 ms, 7.71 tok/s prompt 3407 tok in 57930 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+# temps C: 45 45 45 45 43 42 43
+2 Qwen3-0.6B-Q8_0 dec fixed c5e5ce98b45a3a7c gen 128 tok in 3006 ms, 42.58 tok/s prompt 12 tok in 59 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 dec chunk c5e5ce98b45a3a7c gen 128 tok in 2995 ms, 42.74 tok/s prompt 12 tok in 60 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.38 0.39 0.39 0.39 0.99 0.94 0.98 0.61 (17080 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 dec notd c5e5ce98b45a3a7c gen 128 tok in 3011 ms, 42.50 tok/s prompt 12 tok in 59 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 dec little8 c5e5ce98b45a3a7c gen 128 tok in 6241 ms, 20.51 tok/s prompt 12 tok in 112 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 dec old8 c5e5ce98b45a3a7c gen 128 tok in 8561 ms, 14.95 tok/s prompt 12 tok in 257 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p512 fixed dd84a150faa72324 gen 16 tok in 422 ms, 37.93 tok/s prompt 520 tok in 1348 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p512 chunk dd84a150faa72324 gen 16 tok in 424 ms, 37.74 tok/s prompt 520 tok in 1350 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.35 0.39 0.39 0.39 0.98 0.97 0.93 0.57 (7656 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p512 notd dd84a150faa72324 gen 16 tok in 420 ms, 38.06 tok/s prompt 520 tok in 1349 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p512 little8 dd84a150faa72324 gen 16 tok in 876 ms, 18.27 tok/s prompt 520 tok in 1819 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p512 old8 dd84a150faa72324 gen 16 tok in 1168 ms, 13.69 tok/s prompt 520 tok in 2828 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p3400 fixed 556130b2f0e232bb gen 16 tok in 787 ms, 20.33 tok/s prompt 3407 tok in 14229 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p3400 chunk 556130b2f0e232bb gen 16 tok in 815 ms, 19.63 tok/s prompt 3407 tok in 14038 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.38 0.33 0.39 0.39 0.98 0.96 0.94 0.57 (32659 jobs timed, guided chunks on)
+2 Qwen3-0.6B-Q8_0 p3400 notd 556130b2f0e232bb gen 16 tok in 799 ms, 20.02 tok/s prompt 3407 tok in 14288 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p3400 little8 556130b2f0e232bb gen 16 tok in 1231 ms, 13.00 tok/s prompt 3407 tok in 19736 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-0.6B-Q8_0 p3400 old8 556130b2f0e232bb gen 16 tok in 1448 ms, 11.05 tok/s prompt 3407 tok in 27004 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 dec fixed 2fdeaa59ffd1405f gen 128 tok in 6613 ms, 19.35 tok/s prompt 12 tok in 165 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 dec chunk 2fdeaa59ffd1405f gen 128 tok in 6572 ms, 19.48 tok/s prompt 12 tok in 164 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.94 0.99 0.94 0.60 (17284 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 dec notd 2fdeaa59ffd1405f gen 128 tok in 6616 ms, 19.35 tok/s prompt 12 tok in 162 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 dec little8 2fdeaa59ffd1405f gen 128 tok in 9906 ms, 12.92 tok/s prompt 12 tok in 315 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 dec old8 2fdeaa59ffd1405f gen 128 tok in 13049 ms, 9.81 tok/s prompt 12 tok in 941 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p512 fixed 88becbb12592fa5b gen 16 tok in 895 ms, 17.88 tok/s prompt 520 tok in 3034 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p512 chunk 88becbb12592fa5b gen 16 tok in 891 ms, 17.96 tok/s prompt 520 tok in 2980 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.36 0.39 0.39 0.39 0.99 0.95 0.94 0.58 (7889 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p512 notd 88becbb12592fa5b gen 16 tok in 898 ms, 17.82 tok/s prompt 520 tok in 3024 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p512 little8 88becbb12592fa5b gen 16 tok in 1309 ms, 12.22 tok/s prompt 520 tok in 3652 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p512 old8 88becbb12592fa5b gen 16 tok in 1722 ms, 9.29 tok/s prompt 520 tok in 7567 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p3400 fixed c624d86fa7e38cce gen 16 tok in 1252 ms, 12.78 tok/s prompt 3407 tok in 25422 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p3400 chunk c624d86fa7e38cce gen 16 tok in 1249 ms, 12.81 tok/s prompt 3407 tok in 24924 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.43 0.39 0.39 0.99 0.94 0.93 0.57 (33644 jobs timed, guided chunks on)
+2 Qwen3-1.7B-Q8_0 p3400 notd c624d86fa7e38cce gen 16 tok in 1249 ms, 12.81 tok/s prompt 3407 tok in 25413 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p3400 little8 c624d86fa7e38cce gen 16 tok in 1678 ms, 9.53 tok/s prompt 3407 tok in 34799 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+2 Qwen3-1.7B-Q8_0 p3400 old8 c624d86fa7e38cce gen 16 tok in 2051 ms, 7.80 tok/s prompt 3407 tok in 50015 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+# temps C: 45 45 45 45 44 43 44
+3 Qwen3-0.6B-Q8_0 dec fixed c5e5ce98b45a3a7c gen 128 tok in 3019 ms, 42.40 tok/s prompt 12 tok in 62 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 dec chunk c5e5ce98b45a3a7c gen 128 tok in 2984 ms, 42.89 tok/s prompt 12 tok in 61 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.33 0.39 0.39 0.39 0.96 0.96 0.95 0.62 (17074 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 dec notd c5e5ce98b45a3a7c gen 128 tok in 3004 ms, 42.61 tok/s prompt 12 tok in 59 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 dec little8 c5e5ce98b45a3a7c gen 128 tok in 6324 ms, 20.24 tok/s prompt 12 tok in 120 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 dec old8 c5e5ce98b45a3a7c gen 128 tok in 8525 ms, 15.01 tok/s prompt 12 tok in 487 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p512 fixed dd84a150faa72324 gen 16 tok in 422 ms, 37.91 tok/s prompt 520 tok in 1349 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p512 chunk dd84a150faa72324 gen 16 tok in 423 ms, 37.85 tok/s prompt 520 tok in 1358 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.98 0.95 0.96 0.71 (7586 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p512 notd dd84a150faa72324 gen 16 tok in 425 ms, 37.64 tok/s prompt 520 tok in 1361 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p512 little8 dd84a150faa72324 gen 16 tok in 893 ms, 17.92 tok/s prompt 520 tok in 1961 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p512 old8 dd84a150faa72324 gen 16 tok in 1167 ms, 13.71 tok/s prompt 520 tok in 2058 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p3400 fixed 556130b2f0e232bb gen 16 tok in 790 ms, 20.26 tok/s prompt 3407 tok in 14225 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p3400 chunk 556130b2f0e232bb gen 16 tok in 801 ms, 19.98 tok/s prompt 3407 tok in 14111 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.98 0.97 0.92 0.56 (32585 jobs timed, guided chunks on)
+3 Qwen3-0.6B-Q8_0 p3400 notd 556130b2f0e232bb gen 16 tok in 771 ms, 20.76 tok/s prompt 3407 tok in 14193 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p3400 little8 556130b2f0e232bb gen 16 tok in 1210 ms, 13.22 tok/s prompt 3407 tok in 20140 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-0.6B-Q8_0 p3400 old8 556130b2f0e232bb gen 16 tok in 1433 ms, 11.17 tok/s prompt 3407 tok in 26719 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 dec fixed 2fdeaa59ffd1405f gen 128 tok in 6596 ms, 19.41 tok/s prompt 12 tok in 167 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 dec chunk 2fdeaa59ffd1405f gen 128 tok in 6599 ms, 19.40 tok/s prompt 12 tok in 167 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.39 0.39 0.39 0.39 0.97 0.99 0.95 0.58 (17284 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 dec notd 2fdeaa59ffd1405f gen 128 tok in 6634 ms, 19.29 tok/s prompt 12 tok in 163 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 dec little8 2fdeaa59ffd1405f gen 128 tok in 9819 ms, 13.04 tok/s prompt 12 tok in 338 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 dec old8 2fdeaa59ffd1405f gen 128 tok in 13133 ms, 9.75 tok/s prompt 12 tok in 482 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p512 fixed 88becbb12592fa5b gen 16 tok in 902 ms, 17.75 tok/s prompt 520 tok in 3028 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p512 chunk 88becbb12592fa5b gen 16 tok in 896 ms, 17.85 tok/s prompt 520 tok in 2982 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.44 0.38 0.39 0.39 0.99 0.93 0.95 0.55 (7890 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p512 notd 88becbb12592fa5b gen 16 tok in 897 ms, 17.83 tok/s prompt 520 tok in 3026 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p512 little8 88becbb12592fa5b gen 16 tok in 1328 ms, 12.05 tok/s prompt 520 tok in 4175 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p512 old8 88becbb12592fa5b gen 16 tok in 1743 ms, 9.18 tok/s prompt 520 tok in 5456 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p3400 fixed c624d86fa7e38cce gen 16 tok in 1258 ms, 12.72 tok/s prompt 3407 tok in 25439 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p3400 chunk c624d86fa7e38cce gen 16 tok in 1244 ms, 12.86 tok/s prompt 3407 tok in 24990 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+    sched: pool speeds by CPU 0.33 0.37 0.39 0.39 0.96 0.98 0.96 0.54 (33644 jobs timed, guided chunks on)
+3 Qwen3-1.7B-Q8_0 p3400 notd c624d86fa7e38cce gen 16 tok in 1238 ms, 12.93 tok/s prompt 3407 tok in 25406 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p3400 little8 c624d86fa7e38cce gen 16 tok in 1661 ms, 9.63 tok/s prompt 3407 tok in 34300 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+3 Qwen3-1.7B-Q8_0 p3400 old8 c624d86fa7e38cce gen 16 tok in 2087 ms, 7.67 tok/s prompt 3407 tok in 55519 ms 
+    CPUs 0-3 cap 397 1800 MHz, 4-7 cap 1024 2400 MHz (fast); decode and the pool on the fast ones
+# text shas per model and workload, over every arm and rep:
+Qwen3-0.6B-Q8_0 dec: one text (c5e5ce98b45a3a7c)
+Qwen3-0.6B-Q8_0 p512: one text (dd84a150faa72324)
+Qwen3-0.6B-Q8_0 p3400: one text (556130b2f0e232bb)
+Qwen3-1.7B-Q8_0 dec: one text (2fdeaa59ffd1405f)
+Qwen3-1.7B-Q8_0 p512: one text (88becbb12592fa5b)
+Qwen3-1.7B-Q8_0 p3400: one text (c624d86fa7e38cce)
+R521DONE
