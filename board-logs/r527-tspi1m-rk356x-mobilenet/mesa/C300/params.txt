@@ -1,0 +1,5 @@
+ko: /root/rk3566-npu-fix/rocket-test.ko d2408cb68f4bf104
+kp: amount_scale=1 npu_rate_mhz=300 rate_kick=1
+args: mobilenet_v1_1.0_224_quant.tflite gracehopper.jpg --runs 30
+env: 
+teflon: 3ffb5ceb2096c196
