@@ -1,0 +1,13 @@
+./rk3588_gemm_test_r540b v0.2.0-330-ga4f6b37d9326
+36666
+== A. control only, SURFACE_ADD four surfaces, raw dump
+      got :     260.00    -138.00    -530.00     192.00    -170.00     -32.00
+      want:     260.00    -138.00    -530.00     192.00    -170.00     -32.00
+
+THE CONTROL DID NOT PASS. The emitter is wrong; nothing below would mean anything, so nothing below runs.
+== B. A failed: the vendor's BS words too, control only, raw dump
+OUT_CVT shift 0, operands in [-8, 7]
+
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 256 off  PASS
+== stop here either way (send the dumps to the desk)
