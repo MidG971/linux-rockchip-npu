@@ -1,0 +1,73 @@
+./rk3588_gemm_test_r542b v0.2.0-331-geec9f4d5b5c5
+36666
+== C1. every shape, K = 256, operands [-8, 7]
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 256 off  PASS
+M on the height (w = 1):
+  height                 w=1   h=1   M=1         64 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 64 off  PASS
+  height                 w=1   h=2   M=2        128 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 127 off  PASS
+  height                 w=1   h=3   M=3        192 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 192 off  PASS
+  height                 w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 254 off  PASS
+  height                 w=1   h=8   M=8        512 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 508 off  PASS
+  height                 w=1   h=16  M=16      1024 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 1024 off  PASS
+  height                 w=1   h=32  M=32      2048 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 2042 off  PASS
+M on the width (h = 1):
+  width                  w=1   h=1   M=1         64 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 64 off  PASS
+  width                  w=2   h=1   M=2        128 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 127 off  PASS
+  width                  w=3   h=1   M=3        192 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 191 off  PASS
+  width                  w=4   h=1   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 256 off  PASS
+  width                  w=8   h=1   M=8        512 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 511 off  PASS
+  width                  w=16  h=1   M=16      1024 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 1022 off  PASS
+  width                  w=32  h=1   M=32      2048 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 2044 off  PASS
+M on the width, h = 4:
+  width, h=4             w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 255 off  PASS
+  width, h=4             w=2   h=4   M=8        512 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 509 off  PASS
+  width, h=4             w=3   h=4   M=12       768 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 765 off  PASS
+  width, h=4             w=4   h=4   M=16      1024 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 1023 off  PASS
+18 of 18 shapes pass
+== C2. every shape, K = 1024, operands [-8, 7]
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 4.78e-04 rel  rotated 256 off  PASS
+M on the height (w = 1):
+  height                 w=1   h=1   M=1         64 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 64 off  PASS
+  height                 w=1   h=2   M=2        128 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 128 off  PASS
+  height                 w=1   h=3   M=3        192 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 192 off  PASS
+  height                 w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 256 off  PASS
+  height                 w=1   h=8   M=8        512 cells      0 off    0 nan/inf  worst 4.42e-04 rel  rotated 511 off  PASS
+  height                 w=1   h=16  M=16      1024 cells      0 off    0 nan/inf  worst 4.82e-04 rel  rotated 1022 off  PASS
+  height                 w=1   h=32  M=32      2048 cells      0 off    0 nan/inf  worst 4.86e-04 rel  rotated 2045 off  PASS
+M on the width (h = 1):
+  width                  w=1   h=1   M=1         64 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 64 off  PASS
+  width                  w=2   h=1   M=2        128 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 127 off  PASS
+  width                  w=3   h=1   M=3        192 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 192 off  PASS
+  width                  w=4   h=1   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 256 off  PASS
+  width                  w=8   h=1   M=8        512 cells      0 off    0 nan/inf  worst 4.47e-04 rel  rotated 511 off  PASS
+  width                  w=16  h=1   M=16      1024 cells      0 off    0 nan/inf  worst 4.82e-04 rel  rotated 1021 off  PASS
+  width                  w=32  h=1   M=32      2048 cells      0 off    0 nan/inf  worst 4.85e-04 rel  rotated 2045 off  PASS
+M on the width, h = 4:
+  width, h=4             w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 4.83e-04 rel  rotated 256 off  PASS
+  width, h=4             w=2   h=4   M=8        512 cells      0 off    0 nan/inf  worst 4.76e-04 rel  rotated 512 off  PASS
+  width, h=4             w=3   h=4   M=12       768 cells      0 off    0 nan/inf  worst 4.79e-04 rel  rotated 767 off  PASS
+  width, h=4             w=4   h=4   M=16      1024 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 1022 off  PASS
+18 of 18 shapes pass
+== D. all of int8 (|acc| past 65504), control only: shift 0, then 8
+-- K 256 shift 0
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells    101 off  101 nan/inf  worst inf rel  rotated 256 off  FAIL
+      got :   60192.00       -inf       -inf       -inf  -52992.00        inf
+      want:   60188.00 -198578.00 -205410.00 -136488.00  -52978.00  116736.00
+-- K 256 shift 8
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 9.64e-02 rel  rotated 256 off  PASS
+-- K 1024 shift 0
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells    180 off  180 nan/inf  worst inf rel  rotated 256 off  FAIL
+      got :       -inf        inf       -inf    3192.00       -inf  -61184.00
+      want: -394483.00  236323.00 -205602.00    3192.00 -274610.00  -61174.00
+-- K 1024 shift 8
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 3.76e-02 rel  rotated 256 off  PASS
+== E. one-task job time, M = 4: int8 out vs fp16 out
+-- K 256 N 64 int8 out
+THE CONTROL DID NOT PASS. The emitter is wrong; nothing below would mean anything, so nothing below runs.
+STOP: 1 new timeout(s) in E
