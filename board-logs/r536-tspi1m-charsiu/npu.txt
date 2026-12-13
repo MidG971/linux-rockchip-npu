@@ -1,0 +1,45 @@
+arm: CHARSIU_NPU=1 (fp16 prompt matmuls on the NPU at 700 MHz, decode on the CPU), Qwen3-0.6B-Q8_0
+
+== first end-to-end run (board 62 -> 74 C), before jobs were capped at 128 tasks
+$ CHARSIU_NPU=1 charsiu_run Qwen3-0.6B-Q8_0.gguf -f p128.txt -n 16 --spec 0
+charsiu: prompt batched, 141 tokens in chunks of 144 (widths 1x144) (3 pad rows)
+charsiu: rk356x NPU prompt: 112 calls, 16128 rows, 22400 tasks, 2300 ms on the device, 3776 ms packing
+[load 168 ms | prompt 141 tok in 11898 ms, 11.85 tok/s | gen 16 tok in 2444 ms, 6.55 tok/s | peak 703 MB]
+dmesg "timed out": 1
+
+== ppl before the 128-task job cap: INVALID (rocket's 500 ms per-job timeout)
+The output head (151936 rows) went to the device as one job of thousands of tasks.
+long.txt  ppl 1081.3010   dmesg "timed out" 1024, of them IOMMU 1020   -> reboot
+(an earlier pair with CHARSIU_NPU356X_CACHE=1 gave long 208.96 and long2 151936.0
+on the same failure; see npu-cache.txt)
+
+== ppl after the cap (6e6abfb, jobs of at most 128 tasks), fresh boot, board 38 C
+$ CHARSIU_NPU=1 charsiu_ppl Qwen3-0.6B-Q8_0.gguf corpus/long.txt --batch
+charsiu: rk356x NPU prompt: 791 calls, 57856 rows, 130226 tasks, 13565 ms on the device, 55218 ms packing
+ppl 34.4323  over 511 scored positions of 512 tokens  (--batch in chunks of 80, ceiling 160)
+dmesg "timed out": 0
+$ CHARSIU_NPU=1 charsiu_ppl Qwen3-0.6B-Q8_0.gguf corpus/long2.txt --batch
+charsiu: rk356x NPU prompt: 791 calls, 57856 rows, 130226 tasks, 13559 ms on the device, 54599 ms packing
+ppl 50.7531  over 511 scored positions of 512 tokens  (--batch in chunks of 80, ceiling 160)
+dmesg "timed out": 0, board 44 C
+CPU reference (cpu.txt): long 34.2756 (+0.46%), long2 50.7764 (-0.05%).
+wiki corpus: not run.
+
+== chat_quality, all 30 prompts (greedy + sampled), CHARSIU_NPU=1
+(only the tail was captured on the desk)
+PASS  sampled water
+PASS  sampled week
+PASS  sampled merci
+PASS  sampled cold
+PASS  sampled zh_capital
+PASS  sampled colors
+chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 658 s
+chat_quality: PASS
+dmesg "timed out": 0
+
+== same-boot comparison (board 38 C at start), -f p128.txt -n 64 --spec 0 --repeat 2
+[load 168 ms | prompt 141 tok in 11202 ms, 12.59 tok/s | gen 64 tok in 9071 ms, 7.06 tok/s | peak 721 MB]
+[load 168 ms | prompt 141 tok in 10983 ms, 12.84 tok/s | gen 64 tok in 9032 ms, 7.09 tok/s | peak 721 MB]
+
+Note: without the cache each call converts Q8_0 weights to fp16 and packs them;
+in ppl that packing (55 s) is 4x the device time (13.6 s).

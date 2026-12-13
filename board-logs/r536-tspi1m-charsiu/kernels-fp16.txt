@@ -1,0 +1,70 @@
+arm: rk3588_gemm_test --rk356x --f16, fp16 in, fp16 out (the vendor's rk3566 fp16 convolution words), NPU 700 MHz
+Reference: fp32 sum of the fp16 inputs; tolerance 2^-10 of sum|ab|.
+
+RK356x emitter, fp16 in, fp16 out (the vendor's rk3566 fp16 convolution)
+
+the control, M = 4, K = 128, N = 32:
+  control    M=4    K=128  N=32       0 of   128 off, worst 1.08e-04 of sum|ab|,   0% equal an fp32 sum, rotated 128 off  PASS
+
+attention's shapes:
+  scores     M=4    K=128  N=32       0 of   128 off, worst 1.08e-04 of sum|ab|,   0% equal an fp32 sum, rotated 128 off  PASS
+  scores     M=4    K=128  N=160      0 of   640 off, worst 1.11e-04 of sum|ab|,   0% equal an fp32 sum, rotated 637 off  PASS
+  scores     M=4    K=128  N=512      0 of  2048 off, worst 1.27e-04 of sum|ab|,   0% equal an fp32 sum, rotated 2039 off  PASS
+  scores     M=4    K=64   N=160      0 of   640 off, worst 1.41e-04 of sum|ab|,   0% equal an fp32 sum, rotated 636 off  PASS
+  values     M=4    K=32   N=128      0 of   512 off, worst 2.49e-04 of sum|ab|,   0% equal an fp32 sum, rotated 512 off  PASS
+  values     M=4    K=160  N=128      0 of   512 off, worst 9.22e-05 of sum|ab|,   0% equal an fp32 sum, rotated 510 off  PASS
+  values     M=4    K=512  N=128      0 of   512 off, worst 5.95e-05 of sum|ab|,   0% equal an fp32 sum, rotated 512 off  PASS
+  values     M=4    K=160  N=64       0 of   256 off, worst 8.47e-05 of sum|ab|,   0% equal an fp32 sum, rotated 254 off  PASS
+  scores     M=16   K=128  N=32       0 of   512 off, worst 1.24e-04 of sum|ab|,   0% equal an fp32 sum, rotated 509 off  PASS
+  scores     M=16   K=128  N=160      0 of  2560 off, worst 1.15e-04 of sum|ab|,   0% equal an fp32 sum, rotated 2547 off  PASS
+  scores     M=16   K=128  N=512      0 of  8192 off, worst 1.36e-04 of sum|ab|,   0% equal an fp32 sum, rotated 8152 off  PASS
+  scores     M=16   K=64   N=160      0 of  2560 off, worst 1.74e-04 of sum|ab|,   0% equal an fp32 sum, rotated 2555 off  PASS
+  values     M=16   K=32   N=128      0 of  2048 off, worst 2.57e-04 of sum|ab|,   0% equal an fp32 sum, rotated 2041 off  PASS
+  values     M=16   K=160  N=128      0 of  2048 off, worst 1.01e-04 of sum|ab|,   0% equal an fp32 sum, rotated 2034 off  PASS
+  values     M=16   K=512  N=128      0 of  2048 off, worst 6.14e-05 of sum|ab|,   0% equal an fp32 sum, rotated 2030 off  PASS
+  values     M=16   K=160  N=64       0 of  1024 off, worst 1.04e-04 of sum|ab|,   0% equal an fp32 sum, rotated 1020 off  PASS
+  scores     M=64   K=128  N=32       0 of  2048 off, worst 1.25e-04 of sum|ab|,   0% equal an fp32 sum, rotated 2033 off  PASS
+  scores     M=64   K=128  N=160      0 of 10240 off, worst 1.38e-04 of sum|ab|,   0% equal an fp32 sum, rotated 10190 off  PASS
+  scores     M=64   K=128  N=512      0 of 32768 off, worst 1.34e-04 of sum|ab|,   0% equal an fp32 sum, rotated 32620 off  PASS
+  scores     M=64   K=64   N=160      0 of 10240 off, worst 2.27e-04 of sum|ab|,   0% equal an fp32 sum, rotated 10212 off  PASS
+  values     M=64   K=32   N=128      0 of  8192 off, worst 2.70e-04 of sum|ab|,   0% equal an fp32 sum, rotated 8174 off  PASS
+  values     M=64   K=160  N=128      0 of  8192 off, worst 1.08e-04 of sum|ab|,   0% equal an fp32 sum, rotated 8149 off  PASS
+  values     M=64   K=512  N=128      0 of  8192 off, worst 6.11e-05 of sum|ab|,   0% equal an fp32 sum, rotated 8120 off  PASS
+  values     M=64   K=160  N=64       0 of  4096 off, worst 1.07e-04 of sum|ab|,   0% equal an fp32 sum, rotated 4069 off  PASS
+  scores     M=160  K=128  N=32       0 of  5120 off, worst 1.31e-04 of sum|ab|,   0% equal an fp32 sum, rotated 5099 off  PASS
+  scores     M=160  K=128  N=160      0 of 25600 off, worst 1.39e-04 of sum|ab|,   0% equal an fp32 sum, rotated 25484 off  PASS
+  scores     M=160  K=128  N=512      0 of 81920 off, worst 1.39e-04 of sum|ab|,   0% equal an fp32 sum, rotated 81542 off  PASS
+  scores     M=160  K=64   N=160      0 of 25600 off, worst 2.40e-04 of sum|ab|,   0% equal an fp32 sum, rotated 25515 off  PASS
+  values     M=160  K=32   N=128      0 of 20480 off, worst 3.14e-04 of sum|ab|,   0% equal an fp32 sum, rotated 20425 off  PASS
+  values     M=160  K=160  N=128      0 of 20480 off, worst 1.08e-04 of sum|ab|,   0% equal an fp32 sum, rotated 20356 off  PASS
+  values     M=160  K=160  N=64       0 of 10240 off, worst 1.04e-04 of sum|ab|,   0% equal an fp32 sum, rotated 10184 off  PASS
+
+31 of 31 shapes pass
+(dmesg "timed out" after this run read 1: the count is since boot and includes the
+int32 probe's timeout in kernels-int32.txt; reboot followed before the shapes below.)
+
+== single shapes with K slicing, the prompt backend's tiles (first try without the
+== bias buffer: every value off, 0.33-0.59 of sum|ab|, FAIL; with it:)
+$ rk3588_gemm_test --rk356x --f16 K N M
+  shape      M=32   K=512  N=64       0 of  2048 off, worst 6.23e-05 of sum|ab|,   0% equal an fp32 sum, rotated 2035 off  PASS
+  shape      M=32   K=1024 N=64       0 of  2048 off, worst 5.11e-05 of sum|ab|,   0% equal an fp32 sum, rotated 2014 off  PASS
+  shape      M=16   K=1024 N=64       0 of  1024 off, worst 5.62e-05 of sum|ab|,   0% equal an fp32 sum, rotated 1011 off  PASS
+  shape      M=13   K=1024 N=64       0 of   832 off, worst 5.62e-05 of sum|ab|,   0% equal an fp32 sum, rotated 820 off  PASS
+dmesg "timed out": 0
+
+== npu356x_check: real Qwen3-0.6B-Q8_0 tensors through the prompt backend, M=80,
+== against a CPU fp32 matmul of the same dequantised weights
+$ npu356x_check Qwen3-0.6B-Q8_0.gguf
+charsiu: rk356x NPU prompt: 4 calls, 320 rows, 576 tasks, 57 ms on the device, 192 ms packing
+blk.0.ffn_gate.weight         3072x1024  M=80   worst 1.07e-04 mean 1.40e-05 of sum|wx|, max |y| 7.9  OK
+blk.0.ffn_up.weight           3072x1024  M=80   worst 1.06e-04 mean 1.40e-05 of sum|wx|, max |y| 4.2  OK
+blk.0.ffn_down.weight         1024x3072  M=80   worst 5.17e-05 mean 8.19e-06 of sum|wx|, max |y| 8.1  OK
+blk.13.ffn_down.weight        1024x3072  M=80   worst 4.82e-05 mean 8.32e-06 of sum|wx|, max |y| 10.7  OK
+dmesg "timed out": 0
+
+after the 128-task job cap, fresh boot:
+charsiu: rk356x NPU prompt: 3 calls, 240 rows, 14388 tasks, 1406 ms on the device, 5400 ms packing
+output.weight                151936x1024  M=80   worst 1.23e-04 mean 1.39e-05 of sum|wx|, max |y| 5.7  OK
+token_embd.weight            151936x1024  M=80   worst 1.41e-04 mean 1.39e-05 of sum|wx|, max |y| 5.2  OK
+blk.0.ffn_down.weight         1024x3072  M=80   worst 5.17e-05 mean 8.19e-06 of sum|wx|, max |y| 8.1  OK
+dmesg "timed out": 0

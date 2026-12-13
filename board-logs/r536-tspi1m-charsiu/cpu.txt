@@ -1,0 +1,45 @@
+arm: CHARSIU_NPU=0 (CPU only, 4x A55), Qwen3-0.6B-Q8_0
+
+== before the SDOT fix (4-row SDOT kernel), chat prompt, -n 64, 3 runs, board 64 -> 71 C
+$ CHARSIU_NPU=0 charsiu_run Qwen3-0.6B-Q8_0.gguf --chat -p "Explain what a bandgap is in two sentences." -n 64 --spec 0
+[load 166 ms | prompt 30 tok in 9568 ms, 3.14 tok/s | gen 64 tok in 27578 ms, 2.32 tok/s | peak 677 MB]
+[load 168 ms | prompt 30 tok in 9816 ms, 3.06 tok/s | gen 64 tok in 29620 ms, 2.16 tok/s | peak 677 MB]
+[load 173 ms | prompt 30 tok in 10194 ms, 2.94 tok/s | gen 64 tok in 29636 ms, 2.16 tok/s | peak 677 MB]
+
+$ CHARSIU_NPU=0 charsiu_run ... -f p128.txt -n 4 --spec 0      (141-token prompt)
+[load 169 ms | prompt 141 tok in 44978 ms, 3.13 tok/s | gen 4 tok in 1848 ms, 2.16 tok/s | peak 701 MB]
+[load 175 ms | prompt 141 tok in 45860 ms, 3.07 tok/s | gen 4 tok in 1842 ms, 2.17 tok/s | peak 701 MB]
+
+== the SDOT knob, same binary (board 74 C)
+CHARSIU_CPU_SDOT=0 gen 32 tok in 6044 ms, 5.29 tok/s
+CHARSIU_CPU_SDOT=0 prompt 141 tok in 22790 ms, 6.19 tok/s
+CHARSIU_CPU_SDOT=1 gen 32 tok in 14592 ms, 2.19 tok/s
+CHARSIU_CPU_SDOT=1 prompt 141 tok in 45524 ms, 3.10 tok/s
+
+== after 3af3116 (SDOT a row at a time on in-order cores), board 83 C at the end
+gen 32 tok in 5805 ms, 5.51 tok/s
+gen 32 tok in 5830 ms, 5.49 tok/s
+prompt 141 tok in 17697 ms, 7.97 tok/s
+prompt 141 tok in 19474 ms, 7.24 tok/s   (CHARSIU_CPU_SDOT=0)
+
+== chat_quality, greedy, 5 prompts
+  config  CHARSIU_NPU=0
+  passes  greedy, 128 tokens a reply
+PASS  greedy  hi
+PASS  greedy  howareyou
+PASS  greedy  cap_france
+PASS  greedy  add
+PASS  greedy  water
+chat_quality: 5/5 passed, 0 broken, 0 missed the answer (allowed 2), 326 s
+chat_quality: PASS
+
+== ppl (charsiu_ppl --batch, 512 tokens, chunks of 80)
+long.txt   ppl 34.2756  logits fnv64 df95d2a01a332dd4
+long2.txt  ppl 50.7764  logits fnv64 b41b8d9ce2be81c6
+
+== same-boot comparison (board 38 C at start), -f p128.txt -n 64 --spec 0 --repeat 2
+[load 168 ms | prompt 141 tok in 13709 ms, 10.29 tok/s | gen 64 tok in 9047 ms, 7.07 tok/s | peak 720 MB]
+[load 168 ms | prompt 141 tok in 13556 ms, 10.40 tok/s | gen 64 tok in 9016 ms, 7.10 tok/s | peak 720 MB]
+
+Note: the board's 70 C trip throttles the A55s to 1.4-1.6 GHz; the runs above at
+64-83 C are slower than the cool same-boot run for that reason.

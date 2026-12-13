@@ -1,0 +1,26 @@
+arm: rk3588_gemm_test --rk356x --i32, int8 in, int32 out (the RK3588 w8a8 method)
+
+$ rk3588_gemm_test --rk356x --i32 256 64
+RK3588 emitter, int8 in, int32 out (rocket-userspace's program), K=256 N=64
+
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4         16 equal    240 wrong     17 distinct  FAIL
+      got :    60188  -198578  -205410  -136488   -52978   116736
+      want:    60188  -198578  -205410  -136488   -52978   116736
+
+THE CONTROL DID NOT PASS. The emitter is wrong; nothing below would mean anything, so nothing below runs.
+dmesg "timed out": 1
+
+$ CHARSIU_GEMM_RAWDUMP=raw5.bin rk3588_gemm_test --rk356x --i32 32 32
+  control                w=1   h=4   M=4          8 equal    120 wrong      9 distinct  FAIL
+dmesg "timed out": 1
+raw output searched for each reference value (row: positions where found):
+0 [[0], [1], [2], [3], [16], [17], [18], [19], [], [], ... all further columns not found]
+1 [all not found]
+2 [all not found]
+3 [all not found]
+
+Reading: only the first row's channels 0-7 of each 16-kernel group come back
+(as two 4-word runs); everything else is never written, and the job times out.
+After three such timeouts the board was rebooted and the int32 arm was refused in
+the emitter (CHARSIU_RK356X_I32=1 re-enables it for probing only).

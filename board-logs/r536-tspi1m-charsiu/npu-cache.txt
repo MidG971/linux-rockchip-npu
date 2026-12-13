@@ -1,0 +1,21 @@
+arm: CHARSIU_NPU=1 CHARSIU_NPU356X_CACHE=1 (fp16 weight packs kept on the device), Qwen3-0.6B-Q8_0
+
+== first runs (board 72 -> 76 C), before the 128-task job cap, --repeat 2, -n 16
+free -m: total 1968, used 250, available 1717 before the run
+[load 169 ms | prompt 141 tok in 13800 ms, 10.22 tok/s | gen 16 tok in 2465 ms, 6.49 tok/s | peak 702 MB]
+charsiu: rk356x NPU prompt: 224 calls, 32256 rows, 44800 tasks, 4602 ms on the device, 6000 ms packing
+[load 169 ms | prompt 141 tok in 8769 ms, 16.08 tok/s | gen 16 tok in 2442 ms, 6.55 tok/s | peak 702 MB]
+[load 175 ms | prompt 141 tok in 14282 ms, 9.87 tok/s | gen 16 tok in 2891 ms, 5.53 tok/s | peak 702 MB]
+charsiu: rk356x NPU prompt: 224 calls, 32256 rows, 44800 tasks, 4667 ms on the device, 6217 ms packing
+[load 175 ms | prompt 141 tok in 8949 ms, 15.76 tok/s | gen 16 tok in 2451 ms, 6.53 tok/s | peak 702 MB]
+
+== ppl before the 128-task job cap: INVALID (per-job timeouts, see npu.txt)
+long.txt   ppl 208.9636   (791 calls, 130226 tasks, 13398 ms on the device, 11709 ms packing)
+long2.txt  ppl 151936.0000 (every position; device output lost)
+No ppl or chat_quality has been run on this arm since the cap. The cached path
+packs the same fp16 tiles as npu.txt, but it is not gated.
+
+== same-boot comparison (board 38 C at start, 53 C at the end), -f p128.txt -n 64 --spec 0 --repeat 2
+[load 168 ms | prompt 141 tok in 12570 ms, 11.22 tok/s | gen 64 tok in 9110 ms, 7.02 tok/s | peak 721 MB]   (cold: packs built)
+[load 168 ms | prompt 141 tok in 8050 ms, 17.52 tok/s | gen 64 tok in 9085 ms, 7.04 tok/s | peak 721 MB]    (warm)
+dmesg "timed out" over the three-arm run: 0

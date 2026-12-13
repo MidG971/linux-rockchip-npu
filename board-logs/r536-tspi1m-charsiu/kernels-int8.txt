@@ -1,0 +1,35 @@
+arm: rk3588_gemm_test --rk356x, int8 in, int8 out (requantised), K=256 N=64, NPU 700 MHz
+Every value compared with the CPU int8 reference.
+
+$ rk3588_gemm_test --rk356x
+RK3588 emitter, int8 in and out, K=256 N=64
+
+the control, Mesa's square shape:
+  control                w=4   h=4   M=16    1024 exact    0 near     0 wrong  200 distinct  PASS
+
+M on the height (w = 1):
+  height                 w=1   h=1   M=1       64 exact    0 near     0 wrong   53 distinct  PASS
+  height                 w=1   h=2   M=2      128 exact    0 near     0 wrong   87 distinct  PASS
+  height                 w=1   h=3   M=3      192 exact    0 near     0 wrong  111 distinct  PASS
+  height                 w=1   h=4   M=4      256 exact    0 near     0 wrong  131 distinct  PASS
+  height                 w=1   h=8   M=8      512 exact    0 near     0 wrong  168 distinct  PASS
+  height                 w=1   h=16  M=16    1024 exact    0 near     0 wrong  195 distinct  PASS
+  height                 w=1   h=32  M=32    2048 exact    0 near     0 wrong  223 distinct  PASS
+
+M on the width (h = 1):
+  width                  w=1   h=1   M=1       64 exact    0 near     0 wrong   52 distinct  PASS
+  width                  w=2   h=1   M=2      128 exact    0 near     0 wrong   88 distinct  PASS
+  width                  w=3   h=1   M=3      192 exact    0 near     0 wrong  104 distinct  PASS
+  width                  w=4   h=1   M=4      256 exact    0 near     0 wrong  131 distinct  PASS
+  width                  w=8   h=1   M=8      512 exact    0 near     0 wrong  178 distinct  PASS
+  width                  w=16  h=1   M=16    1024 exact    0 near     0 wrong  194 distinct  PASS
+  width                  w=32  h=1   M=32    2048 exact    0 near     0 wrong  220 distinct  PASS
+
+M on the width, h = 4:
+  width, h=4             w=1   h=4   M=4      256 exact    0 near     0 wrong  121 distinct  PASS
+  width, h=4             w=2   h=4   M=8      512 exact    0 near     0 wrong  175 distinct  PASS
+  width, h=4             w=3   h=4   M=12     768 exact    0 near     0 wrong  186 distinct  PASS
+  width, h=4             w=4   h=4   M=16    1024 exact    0 near     0 wrong  200 distinct  PASS
+
+18 of 18 shapes pass
+dmesg "timed out": 0
