@@ -1,4 +1,4 @@
-# r586: the kernel-preview-1 release debs on the TaishanPi 1M and 4M
+# r586: the kernel-preview-1 release debs on the TaishanPi 1M, 4M and 3M
 
 The draft release kernel-preview-1 (charsiu) holds linux-image and
 linux-dtb 7.3.8 built by the fork CI from Armbian main plus
@@ -40,7 +40,18 @@ No NPU or IOMMU message in dmesg. The first 0.6B pair ran without
 CHARSIU_NPU=1 and so on the CPU (another text, 22753ac58b92): r579's
 regr4m.sh had the same omission, now fixed there.
 
-TaishanPi 3M: not reachable this session, not tested.
+TaishanPi 3M (RK3576), later the same day: r579's regr3m.sh on the PR
+kernel it ran (one boot, governor performance), then the two debs (no
+armbianEnv change, stock rk3576-lckfb-tspi-3m.dtb), one reboot, the same:
+
+| | PR kernel (r579 build) | kernel-preview-1 |
+|---|---|---|
+| Qwen3-0.6B text | a65a09a61a35 (2 runs) | a65a09a61a35 (2 runs) |
+| decode, 128 tokens | 26.97, 27.42 tok/s | 26.94, 27.21 tok/s |
+| MobileNet V1 | 653 = CPU, largest diff 9, 4.2 ms | 653 = CPU, largest diff 9, 4.3 ms |
+| MobileNet V2 | 653 = CPU, largest diff 3, 5.5 ms | 653 = CPU, largest diff 3, 5.3 ms |
+
+No NPU or IOMMU message in dmesg (3m.txt).
 
 r587, same boot of the 4M: the deb's own rocket.ko against rocket-pr2.ko
 (the #11860 build r585 measured), r585's protocol (Qwen3-0.6B Q8_0 W4A8,

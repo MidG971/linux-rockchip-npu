@@ -1,0 +1,4 @@
+PRK r1 a65a09a61a35 gen 128 tok in 4746 ms, 26.97 tok/s
+PRK r2 a65a09a61a35 gen 128 tok in 4669 ms, 27.42 tok/s
+KP1 r1 a65a09a61a35 gen 128 tok in 4751 ms, 26.94 tok/s
+KP1 r2 a65a09a61a35 gen 128 tok in 4704 ms, 27.21 tok/s
