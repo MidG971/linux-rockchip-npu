@@ -14,6 +14,8 @@ parameters. Userspace: Mesa branch rk356x-teflon
   458, 668], identical to the CPU; 1001 outputs within 2 LSB (99.7% exact).
   20.0 ms an inference (avg of 20, NPU at 200 MHz) vs 110 ms on the CPU
   (LiteRT XNNPACK defaults). All 28 conv/dw/FC layers pass alone within 1 LSB.
+  (2026-12-14, r580: that 110 ms is infer_rk.py's CPU arm. TensorFlow Lite
+  through charsiu_classify takes 18.1 ms on the four A55; compare with that.)
 - No timeouts, oops or IOMMU warnings.
 
 What was wrong, in order found:

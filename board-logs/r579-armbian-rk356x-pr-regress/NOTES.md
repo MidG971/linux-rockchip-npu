@@ -16,7 +16,7 @@ only rocket.ko changed (insmod, no reboot).
 | vendor rk3566 1x1 conv | PASS |
 | the same, --repeat 200 | 200/200 PASS, nothing in dmesg |
 | runtime PM, domain off before each job | 20/20 PASS, off 20/20 |
-| MobileNetV1 int8 via Teflon, 50 runs, governor | top-5 = CPU, max diff 2, 7.0 ms avg vs CPU 109.6 |
+| MobileNetV1 int8 via Teflon, 50 runs, governor | top-5 = CPU, max diff 2, 7.0 ms avg (the harness's CPU arm 109.6 ms is not a fair CPU: see r580) |
 | devfreq pinned 200/297/400/600/700/200 MHz, 30 runs each | top-1 653 at every rate; 17.3/12.1/9.6/6.8/6.6/17.3 ms; vdd_npu 850 mV, 875 at 700 |
 
 TaishanPi 4M (RK3588), interleaved r438 / PR / r438, NPU 1 GHz, IRQs on
