@@ -1,0 +1,42 @@
+== b0-late 2026-12-14T10:47:28Z boot ff5e26c2 up 6148 s 7.3.8-edge-rockchip64
+#  npu irqs: 82->7 83->7 84->7 
+#  thp always [madvise] never / defrag always defer defer+madvise [madvise] never
+#  temps C:  50 50 50 50 49 49 49
+#  memavail 7341 MB, swap used 37 MB, anon huge 0 MB
+#  buddy Normal:     7603 13738 9257 8441 3667 472 489 361 248 166 46
+#  cpufreq cur: 1800000 2400000 2400000  npu 1000000000
+R1 A 10.11 tok/s  B 10.09 tok/s  C 53.46±0.14 t/s  textA f649b691 failA 0
+R2 A 10.11 tok/s  B 10.13 tok/s  C 53.32±0.14 t/s  textA f649b691 failA 0
+R3 A 10.04 tok/s  B 10.11 tok/s  C 53.12±0.01 t/s  textA f649b691 failA 0
+#  temps C:  51 52 52 52 50 50 50
+#  memavail 7360 MB, swap used 46 MB, anon huge 0 MB
+#  buddy Normal:     103457 28782 22781 9968 3407 1021 263 192 139 0 0
+#  cpufreq cur: 1800000 2400000 2400000  npu 1000000000
+== b1-early 2026-12-14T10:53:35Z boot 3bffe692 up 84 s 7.3.8-edge-rockchip64
+#  npu irqs: 100->7 101->7 102->7 
+#  thp always [madvise] never / defrag always defer defer+madvise [madvise] never
+#  temps C:  44 43 44 45 43 43 43
+#  memavail 7343 MB, swap used 0 MB, anon huge 0 MB
+#  buddy Normal:     231 69 23 103 51 3 26 19 14 12 919
+#  cpufreq cur: 1800000 2400000 2400000  npu 1000000000
+R1 A 10.05 tok/s  B 9.91 tok/s  C 52.29±0.15 t/s  textA f649b691 failA 0
+R2 A 9.98 tok/s  B 9.95 tok/s  C 52.62±0.08 t/s  textA f649b691 failA 0
+R3 A 9.89 tok/s  B 9.95 tok/s  C 52.16±0.13 t/s  textA f649b691 failA 0
+#  temps C:  48 48 49 49 47 46 47
+#  memavail 7346 MB, swap used 51 MB, anon huge 0 MB
+#  buddy Normal:     78216 17932 17920 12682 6186 1683 401 262 151 0 0
+#  cpufreq cur: 1800000 2400000 2400000  npu 1000000000
+== b2-early 2026-12-14T10:59:47Z boot 9a4e0917 up 85 s 7.3.8-edge-rockchip64
+#  npu irqs: 100->7 101->7 102->7 
+#  thp always [madvise] never / defrag always defer defer+madvise [madvise] never
+#  temps C:  43 42 42 43 41 41 42
+#  memavail 7334 MB, swap used 0 MB, anon huge 0 MB
+#  buddy Normal:     61 93 8 5 1 11 7 9 16 11 920
+#  cpufreq cur: 1800000 2400000 2400000  npu 1000000000
+R1 A 10.04 tok/s  B 9.96 tok/s  C 52.48±0.15 t/s  textA f649b691 failA 0
+R2 A 9.90 tok/s  B 9.89 tok/s  C 52.61±0.12 t/s  textA f649b691 failA 0
+R3 A 9.96 tok/s  B 9.88 tok/s  C 52.36±0.13 t/s  textA f649b691 failA 0
+#  temps C:  48 49 48 48 47 46 47
+#  memavail 7352 MB, swap used 51 MB, anon huge 0 MB
+#  buddy Normal:     12892 19416 16994 15490 7691 2005 453 276 113 7 0
+#  cpufreq cur: 1800000 2400000 2400000  npu 1000000000
