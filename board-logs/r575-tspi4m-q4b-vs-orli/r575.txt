@@ -1,0 +1,6 @@
+# 2026-12-14T01:55:08Z irqs 100->7 101->7 102->7  npu 1000000000 gov performance temps 41615
+p512 r1: prompt 512 tok in 4288 ms, 119.40 tok/s gen 128 tok in 13175 ms, 9.72 tok/s  text 74fc5f02dafc
+p3800 r1: prompt 3800 tok in 49110 ms, 77.38 tok/s gen 128 tok in 17567 ms, 7.29 tok/s  text c423ce66c57d
+p512 r2: prompt 512 tok in 4328 ms, 118.30 tok/s gen 128 tok in 13183 ms, 9.71 tok/s  text 74fc5f02dafc
+p3800 r2: prompt 3800 tok in 45921 ms, 82.75 tok/s gen 128 tok in 17579 ms, 7.28 tok/s  text c423ce66c57d
+temps end 45307

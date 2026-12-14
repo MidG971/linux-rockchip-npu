@@ -1,0 +1,8 @@
+irq=any idle=allowed r1: prompt 127 tok in 214 ms gen 128 tok in 3706 ms, 34.54 tok/s  text e325dd326ee2
+irq=any idle=held r1: prompt 127 tok in 210 ms gen 128 tok in 3555 ms, 36.01 tok/s  text e325dd326ee2
+irq=cpu7 idle=allowed r1: prompt 127 tok in 211 ms gen 128 tok in 3121 ms, 41.01 tok/s  text e325dd326ee2
+irq=cpu7 idle=held r1: prompt 127 tok in 205 ms gen 128 tok in 3069 ms, 41.71 tok/s  text e325dd326ee2
+irq=any idle=allowed r2: prompt 127 tok in 221 ms gen 128 tok in 3773 ms, 33.93 tok/s  text e325dd326ee2
+irq=any idle=held r2: prompt 127 tok in 211 ms gen 128 tok in 3553 ms, 36.03 tok/s  text e325dd326ee2
+irq=cpu7 idle=allowed r2: prompt 127 tok in 212 ms gen 128 tok in 3111 ms, 41.14 tok/s  text e325dd326ee2
+irq=cpu7 idle=held r2: prompt 127 tok in 206 ms gen 128 tok in 3074 ms, 41.65 tok/s  text e325dd326ee2

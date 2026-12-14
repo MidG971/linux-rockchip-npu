@@ -1,0 +1,12 @@
+idle-any-allowed-1.txt gen 128 tok in 3706 ms, 34.54 tok/s
+idle-any-allowed-2.txt gen 128 tok in 3773 ms, 33.93 tok/s
+idle-any-held-1.txt gen 128 tok in 3555 ms, 36.01 tok/s
+idle-any-held-2.txt gen 128 tok in 3553 ms, 36.03 tok/s
+idle-cpu7-allowed-1.txt gen 128 tok in 3121 ms, 41.01 tok/s
+idle-cpu7-allowed-2.txt gen 128 tok in 3111 ms, 41.14 tok/s
+idle-cpu7-held-1.txt gen 128 tok in 3069 ms, 41.71 tok/s
+idle-cpu7-held-2.txt gen 128 tok in 3074 ms, 41.65 tok/s
+h-CHARSIU_NPU_IDLE=1-1.txt gen 128 tok in 3078 ms, 41.58 tok/s
+h-CHARSIU_NPU_IDLE=1-2.txt gen 128 tok in 3068 ms, 41.72 tok/s
+h-X=0-1.txt gen 128 tok in 3048 ms, 41.99 tok/s
+h-X=0-2.txt gen 128 tok in 3042 ms, 42.08 tok/s
