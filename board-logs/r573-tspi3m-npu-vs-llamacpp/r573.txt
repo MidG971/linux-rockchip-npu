@@ -1,0 +1,18 @@
+# 2026-12-14T01:18:22Z 7.3.5-edge-rockchip64 charsiu 0.0~git20261213033901.v0.2.0.318.ga7d5f7db1c73+dev governors performance 
+## llama-bench Q4_0
+## llama-bench Q8_0
+charsiu NPU irqpin=off r1: prompt 127 tok in 560 ms gen 128 tok in 4838 ms, 26.46 tok/s  text d7ceaa7f1526
+charsiu NPU irqpin=off r2: prompt 127 tok in 559 ms gen 128 tok in 4843 ms, 26.43 tok/s  text d7ceaa7f1526
+charsiu NPU irqpin=off r3: prompt 127 tok in 557 ms gen 128 tok in 4913 ms, 26.05 tok/s  text d7ceaa7f1526
+charsiu NPU irqpin=on r1: prompt 127 tok in 573 ms gen 128 tok in 4825 ms, 26.53 tok/s  text d7ceaa7f1526
+charsiu NPU irqpin=on r2: prompt 127 tok in 565 ms gen 128 tok in 4965 ms, 25.78 tok/s  text d7ceaa7f1526
+charsiu NPU irqpin=on r3: prompt 127 tok in 566 ms gen 128 tok in 4826 ms, 26.52 tok/s  text d7ceaa7f1526
+charsiu: int4 steps chosen by calibration (/home/gahingwoo/zoo/Qwen3-0.6B-Q8_0.gguf.aclip), eight bits on 0-6:ffn_down,14-27:attn; CHARSIU_NPU_INT8_LAYERS= for 
+charsiu NPU: holding the CPUs out of idle states deeper than 100 us while the NPU is open (CHARSIU_NPU_IDLE=1 to allow them)
+charsiu: CPU clock held at 2208000 kHz on policy4 while the NPU is open (min was 408000; CHARSIU_CPU_HOLD=0 leaves it to the governor)
+## llama.cpp b13171 llama-bench Q4_0
+| qwen3 0.6B Q4_0                | 403.42 MiB |   751.63 M | CPU        |       4 |           pp128 |         83.86 ± 0.51 |
+| qwen3 0.6B Q4_0                | 403.42 MiB |   751.63 M | CPU        |       4 |           tg128 |         19.52 ± 0.02 |
+## llama.cpp b13171 llama-bench Q8_0
+| qwen3 0.6B Q8_0                | 761.80 MiB |   751.63 M | CPU        |       4 |           pp128 |         65.70 ± 0.20 |
+| qwen3 0.6B Q8_0                | 761.80 MiB |   751.63 M | CPU        |       4 |           tg128 |         10.38 ± 0.02 |
