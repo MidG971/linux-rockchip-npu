@@ -1,0 +1,16 @@
+# run-frac 1b0b7861c2cb 2026-12-14T06:00:48Z boot 9589c655 npu 1000000000 gov performance 
+# temps C: 44 44 44 44 43 43 43
+R1-f0 b8f8c72401b4 gen 64 tok in 6596 ms, 9.70 tok/s
+R1-f0.08 b8f8c72401b4 gen 64 tok in 6705 ms, 9.54 tok/s
+R1-f0.12 b8f8c72401b4 gen 64 tok in 6552 ms, 9.77 tok/s
+R1-f0.15 b8f8c72401b4 gen 64 tok in 6758 ms, 9.47 tok/s
+R1-f0.20 b8f8c72401b4 gen 64 tok in 6563 ms, 9.75 tok/s
+# temps C: 46 47 46 47 45 44 45
+R2-f0 b8f8c72401b4 gen 64 tok in 6625 ms, 9.66 tok/s
+R2-f0.08 b8f8c72401b4 gen 64 tok in 6648 ms, 9.63 tok/s
+R2-f0.12 b8f8c72401b4 gen 64 tok in 6794 ms, 9.42 tok/s
+R2-f0.15 b8f8c72401b4 gen 64 tok in 6577 ms, 9.73 tok/s
+R2-f0.20 b8f8c72401b4 gen 64 tok in 6922 ms, 9.25 tok/s
+# temps C: 47 47 47 47 45 45 46
+# done 2026-12-14T06:06:23Z
+
