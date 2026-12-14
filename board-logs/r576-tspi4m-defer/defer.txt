@@ -1,0 +1,33 @@
+# run-defer 1b0b7861c2cb (v0.2.0-382-g6fdb22f77c30) 2026-12-14T05:24:23Z 7.3.8-edge-rockchip64 boot 9589c655
+# governor performance  npu 1000000000
+# npu irqs on cpu: 7 7 7 
+# other NPU users: none
+# temps C: 44 44 44 44 43 43 43
+R1-p512-def1 284c9bbe09ae prompt 512 tok in 4217 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 2821.1 ms in their begins and ends, 362.4 ms of it waiting on the device; 0 calls refused while one was in flight
+R1-p512-def0 284c9bbe09ae prompt 512 tok in 4257 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 2740.1 ms in their begins and ends, 842.9 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 48 48 48 48 47 46 47
+R2-p512-def1 284c9bbe09ae prompt 512 tok in 4152 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 2731.5 ms in their begins and ends, 354.2 ms of it waiting on the device; 0 calls refused while one was in flight
+R2-p512-def0 284c9bbe09ae prompt 512 tok in 4958 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 3402.5 ms in their begins and ends, 904.3 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 47 47 47 47 45 45 45
+R3-p512-def1 284c9bbe09ae prompt 512 tok in 4239 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 2794.5 ms in their begins and ends, 369.0 ms of it waiting on the device; 0 calls refused while one was in flight
+R3-p512-def0 284c9bbe09ae prompt 512 tok in 4438 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 2839.1 ms in their begins and ends, 922.7 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 46 46 46 46 45 44 45
+p3800-def1 9841a6d81b9e prompt 3800 tok in 47449 ms
+#   rk3588 NPU prompt pipeline: 2016 rounds, 4921.6 ms in their begins and ends, 612.2 ms of it waiting on the device; 0 calls refused while one was in flight
+p3800-def0 9841a6d81b9e prompt 3800 tok in 44997 ms
+#   rk3588 NPU prompt pipeline: 2016 rounds, 4501.0 ms in their begins and ends, 1397.0 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 47 47 47 48 45 45 46
+prof-def1 284c9bbe09ae prompt 512 tok in 4593 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 3170.7 ms in their begins and ends, 457.1 ms of it waiting on the device; 0 calls refused while one was in flight
+prof-def0 284c9bbe09ae prompt 512 tok in 4281 ms
+#   rk3588 NPU prompt pipeline: 1152 rounds, 2745.1 ms in their begins and ends, 855.0 ms of it waiting on the device; 0 calls refused while one was in flight
+# temps C: 47 47 47 47 46 45 46
+# done 2026-12-14T05:31:05Z
+
+[exited with code 0]

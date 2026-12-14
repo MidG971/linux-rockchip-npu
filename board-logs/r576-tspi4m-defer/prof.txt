@@ -1,0 +1,8 @@
+charsiu: rk3588 NPU: 6068 calls, 133076 rows, 117708 tasks, 253 tensors packed, 0 refused to the CPU, 3851.1 ms on the device
+charsiu: rk3588 NPU prompt pipeline: 1152 rounds, 2745.1 ms in their begins and ends, 855.0 ms of it waiting on the device; 0 calls refused while one was in flight
+charsiu: rk3588 NPU per call, us: prep 3.4, input+streams 35.8, fini 18.2, submit 14.9, wait 481.6, sums+fini 250.3 (6068 calls)
+charsiu: rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 106.4, prep 5.2, pack+streams 188.0, fini 96.6, submit 52.1, exposed wait 855.3, sums+dequant 1389.6, deq+outliers+join 0.4; 1477.1 ms of CPU stages ran under pipelined rounds
+charsiu: rk3588 NPU: 6068 calls, 133076 rows, 117708 tasks, 253 tensors packed, 0 refused to the CPU, 5289.9 ms on the device
+charsiu: rk3588 NPU prompt pipeline: 1152 rounds, 3170.7 ms in their begins and ends, 457.1 ms of it waiting on the device; 0 calls refused while one was in flight
+charsiu: rk3588 NPU per call, us: prep 3.5, input+streams 38.7, fini 20.9, submit 13.5, wait 731.2, sums+fini 349.4 (6068 calls)
+charsiu: rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 88.6, prep 5.8, pack+streams 206.3, fini 113.3, submit 45.4, exposed wait 457.5, sums+dequant 1999.7, deq+outliers+join 0.4; 3340.5 ms of CPU stages ran under pipelined rounds
