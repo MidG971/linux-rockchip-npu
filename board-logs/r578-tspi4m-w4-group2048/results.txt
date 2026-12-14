@@ -1,0 +1,24 @@
+# run-g2048ppl c67ae218d56e 2026-12-14T07:05:42Z boot 9589c655
+g1024aclip fnv64 41c07269a2989b5e ppl 12.6236  over 
+g1024plain fnv64 d5c418eef7a610e2 ppl 15.9556  over 
+g2048plain fnv64 8119d3332059abb1 ppl 16492.1840  over 
+# done 2026-12-14T08:19:46Z
+== speed g2048: prompt 512 tok in 4332 ms, 118.20 tok/s | gen 64 tok in 6271 ms, 10.21 tok/s | peak 5542 MB]
+charsiu: rk3588 NPU: 18212 calls, 145220 rows, 200448 tasks, 253 tensors packed, 0 refused to the CPU, 7558.8 ms on the device
+charsiu: rk3588 NPU prompt pipeline: 1152 rounds, 2817.5 ms in their begins and ends, 786.1 ms of it waiting on the device; 0 calls refused while one was in flight
+charsiu: rk3588 NPU int4 arm (CHARSIU_NPU3588_W4): 252 int4 tensors packed, 0 left on the CPU (int16 not certified), 1247 channels of packed ones on the CPU (int16 not certified), 0 extra rounds for groups of two widths
+charsiu: rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 103.5, prep 3.7, pack+streams 284.5, fini 104.9, submit 46.9, exposed wait 786.5, sums+dequant 1446.6, deq+outliers+join 0.4; 1624.9 ms of CPU stage
+-- text tail:
+ above text is a list of possible answers for a question. The user is asking for the correct answer to the question. The possible answers are given in the text. The user is asking for the correct answer to the question. The possible answers are given in the text. The user is asking for the correct
+
+
+== speed g1024: prompt 512 tok in 4330 ms, 118.24 tok/s | gen 64 tok in 6622 ms, 9.67 tok/s | peak 5620 MB]
+charsiu: rk3588 NPU: 18212 calls, 145220 rows, 273660 tasks, 253 tensors packed, 0 refused to the CPU, 9052.5 ms on the device
+charsiu: rk3588 NPU prompt pipeline: 1152 rounds, 2805.6 ms in their begins and ends, 342.2 ms of it waiting on the device; 0 calls refused while one was in flight
+charsiu: rk3588 NPU int4 arm (CHARSIU_NPU3588_W4): 252 int4 tensors packed, 0 left on the CPU (int16 not certified), 0 channels of packed ones on the CPU (int16 not certified), 0 extra rounds for groups of two widths
+charsiu: rk3588 NPU batched rounds (a prompt's), ms in all over 1152 rounds of 73728 rows: quantise X 88.6, prep 5.0, pack+streams 194.6, fini 94.7, submit 46.7, exposed wait 342.6, sums+dequant 1972.7, deq+outliers+join 0.4; 3337.7 ms of CPU stages 
+-- text tail:
+oute to 100% completion is to complete all the linear missions in the order they are presented in the game . 
+ The game is set in the world of the Second Europan War , a war between the European nations of the Europan League and the European Union . The game 's setting is in the European nation of
+
+
