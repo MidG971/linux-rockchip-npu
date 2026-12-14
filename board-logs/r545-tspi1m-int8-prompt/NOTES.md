@@ -1,7 +1,8 @@
 # r545: RK3566 (TaishanPi 1M) charsiu prompt on the NPU, fp16 and int8 arms
 
 charsiu r544b build (v0.2.0-333), Qwen3-0.6B Q8_0, rocket with the RK356x
-fixes, NPU 200 MHz. Ran while the desk could not reach the board; read back
+fixes; the log does not record the NPU clock (the overlay lets devfreq run
+it at 200-700 MHz). Ran while the desk could not reach the board; read back
 2026-12-14.
 
 - The int8 arm (fp16 out) runs the first r544 sequence without the hang:
