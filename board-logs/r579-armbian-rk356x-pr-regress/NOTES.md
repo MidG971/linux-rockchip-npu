@@ -43,3 +43,15 @@ Before and after, same prompt, charsiu dev deb, Qwen3-0.6B on the NPU
 No NPU, IOMMU or timeout message in dmesg. (The vision kit's older
 libteflon gives V2 top-1 825 on the old kernel too: a stale debug build,
 not the kernel.)
+
+r583, after CodeRabbit's review of armbian/build#11860 (two findings, both
+right): rocket-rk356x-11 now aborts a system suspend whose rate change gets
+-EBUSY (the holds stay, pm_runtime_force_suspend is not reached) and the
+devfreq teardown keeps the cores held in that case; new rocket-rk356x-12
+gives the NPU MMU the "rockchip,rk3568-iommu" compatible (v2 ops, 40-bit
+DMA) instead of the generic v1 one, which mis-maps pages above 4 GiB on
+the 8 GiB ROCK 3B. Fork CI run 49254109043. TaishanPi 1M with its
+rocket.ko: conv 200/200, runtime PM 20/20, MobileNetV1 top-5 = CPU (6.7 ms
+avg), correct at 200/700/400 MHz, no new dmesg message. TaishanPi 4M:
+Qwen3-4B 284c9bbe09ae and Qwen3-0.6B 8ff92ea7d60c, as before. The suspend
+abort path itself was not triggered on a board.
