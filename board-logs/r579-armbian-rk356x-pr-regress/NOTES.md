@@ -27,5 +27,19 @@ prints 8ff92ea7d60c with both. 4B prompt: PR 5691/4506 and 4725/4284 ms
 4187/4344. 0.6B decode: PR 24.2, r438 22.9 tok/s. No failures, no
 timeouts.
 
-Not tested: RK3576. The TaishanPi 3M runs 7.3.5, so this rocket.ko does
-not load there; a test needs the PR kernel installed and a reboot.
+TaishanPi 3M (RK3576): the PR's linux-image and linux-dtb installed over
+the board's 7.3.5 v19 kernel (/boot and its modules backed up), one reboot.
+Before and after, same prompt, charsiu dev deb, Qwen3-0.6B on the NPU
+(r573's environment), and MobileNet V1/V2 through the vision-1 runtime
+(libteflon-rk3576 8796bbdf):
+
+| | 7.3.5 (v19) | PR kernel 7.3.8 |
+|---|---|---|
+| Qwen3-0.6B text | a65a09a61a35 | a65a09a61a35 (4 runs) |
+| decode, 128 tokens | 28.19, 28.22 tok/s | 27.24-27.82 tok/s (governor ondemand after the reboot) |
+| MobileNet V1 | 653 = CPU, largest diff 9, 5.0 ms | 653 = CPU, largest diff 9, 4.7-5.5 ms |
+| MobileNet V2 | 653 = CPU, largest diff 3, 7.0 ms | 653 = CPU, largest diff 3, 5.5-7.1 ms |
+
+No NPU, IOMMU or timeout message in dmesg. (The vision kit's older
+libteflon gives V2 top-1 825 on the old kernel too: a stale debug build,
+not the kernel.)
