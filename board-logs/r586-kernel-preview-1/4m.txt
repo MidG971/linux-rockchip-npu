@@ -1,0 +1,4 @@
+o-KP1-4b-1 284c9bbe09ae prompt 512 tok in 4089 ms gen 16 tok in 1643 ms, 9.74 tok/s 
+o-KP1-4b-2 284c9bbe09ae prompt 512 tok in 4252 ms gen 16 tok in 1725 ms, 9.27 tok/s 
+o-KP1n-06-1 8ff92ea7d60c prompt 512 tok in 1089 ms gen 64 tok in 2640 ms, 24.24 tok/s 
+o-KP1n-06-2 8ff92ea7d60c prompt 512 tok in 1085 ms gen 64 tok in 2628 ms, 24.35 tok/s 

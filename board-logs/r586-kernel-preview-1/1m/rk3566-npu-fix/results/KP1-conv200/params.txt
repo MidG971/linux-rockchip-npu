@@ -1,0 +1,3 @@
+ko: /lib/modules/7.3.8-edge-rockchip64/kernel/drivers/accel/rocket/rocket.ko 3ff647b1e39498f8
+params: 
+test: --repeat 200
