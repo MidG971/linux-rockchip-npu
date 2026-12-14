@@ -5,7 +5,7 @@ from the gahingwoo/build fork branch rk356x-npu (run 49059056804: Armbian
 rockchip64 7.3 + Igor's rocket DVFS + Midgy's 7 RK356x rocket patches + 2 TEST
 ONLY commits; that build lacks CONFIG_BACKLIGHT_GP7101, so the DSI panel stays
 dark: being rebuilt), overlay lckfb-tspi-1m-npu-rocket, rocket blacklisted and
-insmod'ed by hand per ~/Desktop/rk3566-npu/BOARD-PLAN.md. vdd_npu 900 mV,
+insmod'ed by hand. vdd_npu 900 mV,
 SoC 48-54 C. No oops, SError or IOMMU warning anywhere.
 
 | arm | module | test | result |

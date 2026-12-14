@@ -2,11 +2,11 @@
 
 Kernel: gahingwoo/build fork branch rk356x-npu-1m, CI run 49065266284
 (the 1M's own screen branch + Igor's DVFS + Midgy's 7 + TEST ONLY), with a
-rocket.ko built from ~/Desktop/rk3566-npu/linux-fix branch rk356x-npu-fix:
-Midgy's 7 patches + two commits: the RK3568 PC_DATA_AMOUNT scale 1
+rocket.ko built from Midgy's series plus two commits:
+the RK3568 PC_DATA_AMOUNT scale 1
 (7c5b30699) and no probe-time 1 GHz SCMI kick (36743e049). No module
-parameters. Userspace: Mesa branch rk356x-teflon (12 commits on rk356x-cmac,
-in ~/Desktop/rk3566-npu/work/mesa-rk356x-wt) + LiteRT 2.4.1 teflon delegate.
+parameters. Userspace: Mesa branch rk356x-teflon
+(github.com/gahingwoo/mesa-rk3576, 12 commits on the CMAC work) + LiteRT 2.4.1 teflon delegate.
 
 - Vendor rk3566 1x1 conv, no knobs: PASS 0.3 ms; 200/200; runtime PM loop
   (NPU domain off before every job) 20/20.
