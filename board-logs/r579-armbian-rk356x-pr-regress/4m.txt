@@ -1,0 +1,14 @@
+o-pr-4b-1.txt 284c9bbe09ae prompt 512 tok in 5691 ms gen 16 tok in 1670 ms, 9.58 tok/s 
+o-pr-4b-2.txt 284c9bbe09ae prompt 512 tok in 4506 ms gen 16 tok in 1687 ms, 9.48 tok/s 
+o-pr2-4b-1.txt 284c9bbe09ae prompt 512 tok in 4725 ms gen 16 tok in 1645 ms, 9.73 tok/s 
+o-pr2-4b-2.txt 284c9bbe09ae prompt 512 tok in 4284 ms gen 16 tok in 1736 ms, 9.22 tok/s 
+o-r438-4b-1.txt 284c9bbe09ae prompt 512 tok in 4299 ms gen 16 tok in 1744 ms, 9.17 tok/s 
+o-r438-4b-2.txt 284c9bbe09ae prompt 512 tok in 4103 ms gen 16 tok in 1794 ms, 8.92 tok/s 
+o-r438b-4b-1.txt 284c9bbe09ae prompt 512 tok in 4187 ms gen 16 tok in 1717 ms, 9.32 tok/s 
+o-r438b-4b-2.txt 284c9bbe09ae prompt 512 tok in 4344 ms gen 16 tok in 1758 ms, 9.10 tok/s 
+o-pr2-06-1.txt 8ff92ea7d60c prompt 512 tok in 1106 ms gen 64 tok in 2645 ms, 24.20 tok/s 
+o-pr2-06-2.txt 8ff92ea7d60c prompt 512 tok in 1208 ms gen 64 tok in 2644 ms, 24.21 tok/s 
+o-r438-06-1.txt 8ff92ea7d60c prompt 512 tok in 1138 ms gen 64 tok in 2785 ms, 22.98 tok/s 
+o-r438-06-2.txt 8ff92ea7d60c prompt 512 tok in 1221 ms gen 64 tok in 2788 ms, 22.95 tok/s 
+o-r438b-06-1.txt 8ff92ea7d60c prompt 512 tok in 1224 ms gen 64 tok in 2794 ms, 22.90 tok/s 
+o-r438b-06-2.txt 8ff92ea7d60c prompt 512 tok in 1214 ms gen 64 tok in 2806 ms, 22.81 tok/s 

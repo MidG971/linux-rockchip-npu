@@ -1,0 +1,10 @@
+cba0434adfcd49d5147d458f32b3488de36e2700423e7f1ed7a71fc64bb220d8  config-7.3.8-edge-rockchip64
+4d616ddb1397532ebba79c4bcece2e01b5abc0788d43bb05bcd32124a2ea1ec9  lckfb-tspi-1m-dsi-c42388916.dtbo
+b8f9e7552d0367fa23f9b2e07eac8b5daa58ea7f96a2de770d185d0f7a3fa293  lckfb-tspi-1m-exp39-4g-hub.dtbo
+714013722ad9ceaa78ca217c796dd82e482bcaf616dca6477b4ad1c58201d362  lckfb-tspi-1m-npu.dtbo
+581f9f7ece28a3030ace2cdcca91f4a2dbe791cc0eb4cdc605645cc322793ebe  linux-dtb-edge-rockchip64_27.02.0-trunk_arm64__7.3.8-S5c98-D9011-Pb860-C99d0-H3dcb-HK01ba-Vc222-B4b46-R448a.deb
+9536932decf02f88c9fb093b3ae523369c7c54b2b6b39bcb9298c01e0644bc33  linux-headers-edge-rockchip64_27.02.0-trunk_arm64__7.3.8-S5c98-D9011-Pb860-C99d0-H3dcb-HK01ba-Vc222-B4b46-R448a.deb
+e7cffc6fdbff17e810c788a3c128f089680d4b436965daed4a810f7f7eee79a8  linux-image-edge-rockchip64_27.02.0-trunk_arm64__7.3.8-S5c98-D9011-Pb860-C99d0-H3dcb-HK01ba-Vc222-B4b46-R448a.deb
+450154a6e24cf13c880b8b7fde7362e6688cfaea1c76aa9b72bebbf908c4ecbb  rk3566-lckfb-tspi.dtb
+c306a14623e8701c9ded954b0337ba3e80bb7971d92cbe8f1fa26a6a36237b5c  rocket-modinfo.txt
+280e21d29594950145912591534e131ad5f41b3f3e02f8b4bbaf9de6617bbd5f  rocket.ko

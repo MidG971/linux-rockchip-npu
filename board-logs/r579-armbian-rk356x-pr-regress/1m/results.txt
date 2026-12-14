@@ -1,0 +1,70 @@
+=== rk3566-npu-fix/results/PR-conv
+ko: /root/rk3566-npu-fix/rocket-pr.ko 280e21d295949501
+params: 
+test: 
+   40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
+   40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
+  histogram (byte:count): 40:2048
+  L1 written: 2048/2048 bytes changed from the canary a5 (first at 0), 0 past the end
+  L2 uniform: yes
+  L3 value:   2048/2048 bytes == 64 (0x40), 0/2048 == 32 (0x20, one more shift)
+  PASS
+exit=0
+=== rk3566-npu-fix/results/PR-conv200
+ko: /root/rk3566-npu-fix/rocket-pr.ko 280e21d295949501
+params: 
+test: --repeat 200
+   40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
+   40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
+  histogram (byte:count): 40:2048
+  L1 written: 2048/2048 bytes changed from the canary a5 (first at 0), 0 past the end
+  L2 uniform: yes
+  L3 value:   2048/2048 bytes == 64 (0x40), 0/2048 == 32 (0x20, one more shift)
+  PASS
+exit=0
+=== rk3566-npu-fix/results/PR-pm
+grep: rk3566-npu-fix/results/PR-pm/test.txt: No such file or directory
+=== rk3566-mesa/results/PR-mb
+ko: /root/rk3566-npu-fix/rocket-pr.ko 280e21d295949501
+kp: 
+args: mobilenet_v1_1.0_224_quant.tflite gracehopper.jpg --runs 50
+env: 
+teflon: 18ca5b2d14d184cb
+model mobilenet_v1_1.0_224_quant.tflite input [np.int32(1), np.int32(224), np.int32(224), np.int32(3)] uint8
+CPU   first 112.7 ms  avg 109.6 ms  top5 [653, 907, 466, 458, 668] top1 653 val 223
+NPU   first 18.2 ms  avg 7.0 ms  min 6.5 ms  top5 [653, 907, 466, 458, 668] top1 653 val 225
+diff  max 2  mean 0.005  exact 99.70%  within1 99.80%  nonzero-out 15/1001  distinct 6
+TOP1 MATCH
+LAYER PASS
+exit=0
+60555
+=== rk3566-mesa/results/PR-dvfs-200000000
+NPU   first 18.4 ms  avg 17.3 ms  min 17.3 ms  top5 [653, 907, 466, 458, 668] top1 653 val 225
+TOP1 MATCH
+exit=0
+cur_freq 200000000 min 200000000 max 200000000
+vdd_npu 850000
+=== rk3566-mesa/results/PR-dvfs-297000000
+NPU   first 12.9 ms  avg 12.1 ms  min 12.1 ms  top5 [653, 907, 466, 458, 668] top1 653 val 225
+TOP1 MATCH
+exit=0
+cur_freq 297000000 min 297000000 max 297000000
+vdd_npu 850000
+=== rk3566-mesa/results/PR-dvfs-400000000
+NPU   first 10.5 ms  avg 9.6 ms  min 9.6 ms  top5 [653, 907, 466, 458, 668] top1 653 val 225
+TOP1 MATCH
+exit=0
+cur_freq 400000000 min 400000000 max 400000000
+vdd_npu 850000
+=== rk3566-mesa/results/PR-dvfs-600000000
+NPU   first 7.7 ms  avg 6.8 ms  min 6.8 ms  top5 [653, 907, 466, 458, 668] top1 653 val 225
+TOP1 MATCH
+exit=0
+cur_freq 600000000 min 600000000 max 600000000
+vdd_npu 850000
+=== rk3566-mesa/results/PR-dvfs-700000000
+NPU   first 7.4 ms  avg 6.6 ms  min 6.5 ms  top5 [653, 907, 466, 458, 668] top1 653 val 225
+TOP1 MATCH
+exit=0
+cur_freq 700000000 min 700000000 max 700000000
+vdd_npu 875000
