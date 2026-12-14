@@ -1,0 +1,7 @@
+# 2026-12-14T01:09:21Z 7.3.8-edge-rockchip64 governors performance  npu 1000000000 Hz min 1000000000
+## llama-bench Q4_0 (/home/gahingwoo/r440/Qwen3-0.6B-Q4_0.gguf)
+| qwen3 0.6B Q4_0                | 403.42 MiB |   751.63 M | CPU        |       4 |           pp128 |        306.50 ± 0.09 |
+| qwen3 0.6B Q4_0                | 403.42 MiB |   751.63 M | CPU        |       4 |           tg128 |         53.92 ± 0.04 |
+## llama-bench Q8_0 (/home/gahingwoo/zoo/Qwen3-0.6B-Q8_0.gguf)
+| qwen3 0.6B Q8_0                | 761.80 MiB |   751.63 M | CPU        |       4 |           pp128 |        252.55 ± 0.05 |
+| qwen3 0.6B Q8_0                | 761.80 MiB |   751.63 M | CPU        |       4 |           tg128 |         31.37 ± 0.01 |

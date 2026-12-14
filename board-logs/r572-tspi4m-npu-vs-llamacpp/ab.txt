@@ -1,0 +1,24 @@
+r486bin w4 r1: prompt 127 tok in 204 ms gen 128 tok in 3849 ms, 33.25 tok/s  text a8de8cf90b5e
+r486bin w8 r1: prompt 127 tok in 217 ms gen 128 tok in 4793 ms, 26.70 tok/s  text 42c194a03f9a
+dev w4 r1: prompt 127 tok in 227 ms gen 128 tok in 3979 ms, 32.17 tok/s  text 394ba5055bdb
+dev w8 r1: prompt 127 tok in 227 ms gen 128 tok in 4706 ms, 27.20 tok/s  text 0aea21c9cfd0
+r486bin w4 r2: prompt 127 tok in 203 ms gen 128 tok in 3894 ms, 32.87 tok/s  text a8de8cf90b5e
+r486bin w8 r2: prompt 127 tok in 216 ms gen 128 tok in 4785 ms, 26.75 tok/s  text 42c194a03f9a
+dev w4 r2: prompt 127 tok in 225 ms gen 128 tok in 3960 ms, 32.32 tok/s  text 394ba5055bdb
+dev w8 r2: prompt 127 tok in 233 ms gen 128 tok in 4633 ms, 27.63 tok/s  text 0aea21c9cfd0
+100->7 101->7 102->7 
+irq7 dev w4 r1: prompt 127 tok in 212 ms gen 128 tok in 3115 ms, 41.09 tok/s  text e325dd326ee2
+irq7 dev w8 r1: prompt 127 tok in 227 ms gen 128 tok in 4102 ms, 31.20 tok/s  text 0aea21c9cfd0
+irq7 dev w4 r2: prompt 127 tok in 218 ms gen 128 tok in 3122 ms, 41.00 tok/s  text e325dd326ee2
+irq7 dev w8 r2: prompt 127 tok in 225 ms gen 128 tok in 4086 ms, 31.32 tok/s  text 0aea21c9cfd0
+irq7 dev w4 r3: prompt 127 tok in 217 ms gen 128 tok in 3121 ms, 41.01 tok/s  text e325dd326ee2
+irq7 dev w8 r3: prompt 127 tok in 228 ms gen 128 tok in 4100 ms, 31.22 tok/s  text 0aea21c9cfd0
+irq7 r486bin w4(r486 env) r1: gen 128 tok in 3367 ms, 38.01 tok/s text a8de8cf90b5e
+irq7 r486bin w8(r486 env) r1: gen 128 tok in 4188 ms, 30.56 tok/s text 42c194a03f9a
+irq7 dev w4(r486 env) r1: gen 128 tok in 3288 ms, 38.93 tok/s text 394ba5055bdb
+irq7 dev w8(r486 env) r1: gen 128 tok in 4081 ms, 31.37 tok/s text 0aea21c9cfd0
+irq7 r486bin w4(r486 env) r2: gen 128 tok in 3353 ms, 38.18 tok/s text a8de8cf90b5e
+irq7 r486bin w8(r486 env) r2: gen 128 tok in 4172 ms, 30.68 tok/s text 42c194a03f9a
+irq7 dev w4(r486 env) r2: gen 128 tok in 3278 ms, 39.05 tok/s text 394ba5055bdb
+irq7 dev w8(r486 env) r2: gen 128 tok in 4105 ms, 31.18 tok/s text 0aea21c9cfd0
+47153
