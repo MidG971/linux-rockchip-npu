@@ -1,0 +1,15 @@
+# run-dknobs 2026-12-14T09:22:18Z npu 1000000000 gov performance 
+# temps C: 43 42 43 43 42 41 42
+R1 base f649b691c8c3 gen 128 tok in 12797 ms, 10.00 tok/s
+R1 sp512 f649b691c8c3 gen 128 tok in 12763 ms, 10.03 tok/s
+R1 sp2048 f649b691c8c3 gen 128 tok in 13043 ms, 9.81 tok/s
+R1 sp0 f649b691c8c3 gen 128 tok in 13790 ms, 9.28 tok/s
+R1 fh010 f649b691c8c3 gen 128 tok in 12849 ms, 9.96 tok/s
+R1 fh020 f649b691c8c3 gen 128 tok in 12934 ms, 9.90 tok/s
+# temps C: 49 49 49 49 48 47 48
+R2 base f649b691c8c3 gen 128 tok in 12897 ms, 9.92 tok/s
+R2 sp512 f649b691c8c3 gen 128 tok in 12951 ms, 9.88 tok/s
+R2 sp2048 f649b691c8c3 gen 128 tok in 13103 ms, 9.77 tok/s
+R2 sp0 f649b691c8c3 gen 128 tok in 13874 ms, 9.23 tok/s
+R2 fh010 f649b691c8c3 gen 128 tok in 13007 ms, 9.84 tok/s
+R2 fh020 f649b691c8c3 gen 128 tok in 13141 ms, 9.74 tok/s

@@ -1,0 +1,27 @@
+prompt 7 tok in 209 ms, 33.42 tok/s | gen 128 tok in 12805 ms, 10.00 tok/s | peak 5604 MB]
+charsiu: rk3588 NPU per call, us: prep 2.9, input+streams 3.7, fini 3.0, submit 8.3, wait 148.3, sums+fini 29.5 (32637 calls)
+charsiu: rk3588 CPU share of decode calls (CHARSIU_NPU3588_CPU_FRAC 0.15, head 0, SDOT): 18432 calls, 22118400 rows, 5855.1 ms, 317.7 us a call
+charsiu: rk3588 NPU out prep at the end of a wait, out < 1 MiB: 55728, 4.4 us each, 247.2 ms in all
+charsiu: rk3588 NPU out prep at the end of a wait, out >= 1 MiB: 387, 29.4 us each, 11.4 ms in all
+charsiu: rk3588 NPU sync bytes (whole BOs, all cores): out prep 11536.8 MiB, in fini 1586.8 MiB; sized batched scratch on (CHARSIU_NPU3588_SIZED)
+charsiu: rk3588 NPU wait by shape: n 4096 k 2560: 4644 calls, 9.0 tasks a call, 55.3 us a call
+charsiu: rk3588 NPU wait by shape: n 1024 k 2560: 9288 calls, 9.0 tasks a call, 55.3 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 4096: 4644 calls, 12.0 tasks a call, 126.6 us a call
+charsiu: rk3588 NPU wait by shape: n 9728 k 2560: 9288 calls, 9.0 tasks a call, 148.9 us a call
+charsiu: rk3588 NPU wait by shape: n 2560 k 9728: 4644 calls, 30.0 tasks a call, 256.8 us a call
+charsiu: rk3588 NPU wait by shape: n 151936 k 2560: 129 calls, 117.0 tasks a call, 7029.8 us a call
+charsiu stages: 65 tokens, 98.8 ms a token
+  token embedding      0.01 ms a token     0.0%
+  attn rmsnorm         0.27 ms a token     0.3%
+  q k v               16.23 ms a token    16.4%
+  rope + kv copy       0.76 ms a token     0.8%
+  attention            1.86 ms a token     1.9%
+  o proj               9.91 ms a token    10.0%
+  residual             0.09 ms a token     0.1%
+  ffn rmsnorm          0.25 ms a token     0.3%
+  gate + up           38.26 ms a token    38.7%
+  silu * up            0.40 ms a token     0.4%
+  down                23.01 ms a token    23.3%
+  residual             0.10 ms a token     0.1%
+  final rmsnorm        0.01 ms a token     0.0%
+  output head          7.66 ms a token     7.7%
