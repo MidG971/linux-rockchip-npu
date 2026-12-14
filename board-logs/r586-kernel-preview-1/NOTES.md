@@ -41,3 +41,12 @@ CHARSIU_NPU=1 and so on the CPU (another text, 22753ac58b92): r579's
 regr4m.sh had the same omission, now fixed there.
 
 TaishanPi 3M: not reachable this session, not tested.
+
+r587, same boot of the 4M: the deb's own rocket.ko against rocket-pr2.ko
+(the #11860 build r585 measured), r585's protocol (Qwen3-0.6B Q8_0 W4A8,
+540 bytes of long.txt, -n 128), interleaved twice, three runs each
+(r587-modab.sh, r587.txt): preview 46.34-46.90 tok/s, pr2 46.43-46.55. A
+user installing these debs gets r585's 46 tok/s, not the 40.6 of the r438
+module. r587.txt's text hashes include charsiu_run's timing line and so
+differ run to run; with that line stripped, the preview module prints
+aefbef7a0bd3, the same as pr2's last run.

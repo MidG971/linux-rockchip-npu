@@ -1,0 +1,12 @@
+preview round1 r1: gen 128 tok in 2729 ms, 46.90 tok/s text 9837b70b9958 irqs 7 7 7 
+preview round1 r2: gen 128 tok in 2737 ms, 46.76 tok/s text 15445a103bba irqs 7 7 7 
+preview round1 r3: gen 128 tok in 2762 ms, 46.34 tok/s text 18fa213cff9d irqs 7 7 7 
+pr2 round1 r1: gen 128 tok in 2753 ms, 46.50 tok/s text d564894221a9 irqs 7 7 7 
+pr2 round1 r2: gen 128 tok in 2757 ms, 46.43 tok/s text c8c4ecfd69bb irqs 7 7 7 
+pr2 round1 r3: gen 128 tok in 2750 ms, 46.55 tok/s text 03543150a7f9 irqs 7 7 7 
+preview round2 r1: gen 128 tok in 2747 ms, 46.60 tok/s text 4038764f7c33 irqs 7 7 7 
+preview round2 r2: gen 128 tok in 2757 ms, 46.42 tok/s text 864a6ee00e17 irqs 7 7 7 
+preview round2 r3: gen 128 tok in 2743 ms, 46.66 tok/s text 0d96246ada5a irqs 7 7 7 
+pr2 round2 r1: gen 128 tok in 2757 ms, 46.44 tok/s text d58986697986 irqs 7 7 7 
+pr2 round2 r2: gen 128 tok in 2754 ms, 46.48 tok/s text ea202bf98661 irqs 7 7 7 
+pr2 round2 r3: gen 128 tok in 2757 ms, 46.43 tok/s text bacf6ad2d272 irqs 7 7 7 
