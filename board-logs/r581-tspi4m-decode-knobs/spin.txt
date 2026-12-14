@@ -1,0 +1,16 @@
+# run-dknobs 2026-12-14T09:31:13Z npu 1000000000 gov performance 
+# temps C: 41 41 41 41 40 40 40
+R1 s200 f649b691c8c3 gen 128 tok in 12787 ms, 10.01 tok/s
+R1 s1000 f649b691c8c3 gen 128 tok in 13078 ms, 9.79 tok/s
+R1 s3000 f649b691c8c3 gen 128 tok in 12830 ms, 9.98 tok/s
+R1 s20000 f649b691c8c3 gen 128 tok in 12996 ms, 9.85 tok/s
+# temps C: 46 46 47 47 45 44 45
+R2 s200 f649b691c8c3 gen 128 tok in 12989 ms, 9.85 tok/s
+R2 s1000 f649b691c8c3 gen 128 tok in 12963 ms, 9.87 tok/s
+R2 s3000 f649b691c8c3 gen 128 tok in 12920 ms, 9.91 tok/s
+R2 s20000 f649b691c8c3 gen 128 tok in 12845 ms, 9.97 tok/s
+# temps C: 48 48 48 48 47 46 47
+== s200
+charsiu: pool parks: workers 33959, caller 0
+charsiu: pool gaps other  us: <25 5046 <50 15943 <100 2983 <200 10995 <500 9003 <2000 268 <20000 314 >=20000 2
+charsiu: pool gaps prompt us: <25 424 <50 0 <100 0 <200 37 <500 74 <2000 76 <20000 1 >=20000 0

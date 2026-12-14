@@ -27,3 +27,9 @@ The defaults are the best arms; nothing moves. The sums pool is worth 7%
 (r508's change holds). What is left of the gap to open_rknpu2_lm_infer at
 short context (10.0 against its 10.73) is the ~14 ms of serial CPU work a
 token, not a setting.
+
+r582, same boot: the decode pool spin (CHARSIU_POOL_SPIN_DECODE_US),
+interleaved, two rounds (spin.txt). 200 (default) 10.01/9.85, 1000
+9.79/9.87, 3000 9.98/9.91, 20000 9.85/9.97 tok/s, text identical. At
+20000 the workers park 16 times instead of 33959, and decode does not
+move: the wake after a park is not where the sums' 29.5 us go.
