@@ -1,0 +1,13 @@
+flags=0x5 timeout=6000 task_start=0 task_number=9 core_mask=0 iommu_domain_id=0 task_obj_addr=0xffff0000c45e7400 task_base_addr=0x0
+bo idx=0 handle=1 dma=0xfffff000 obj=0xffff0000c45e7400 size=4096
+bo idx=1 handle=2 dma=0xffff6000 obj=0xffff0000c40b2400 size=36864
+bo idx=2 handle=3 dma=0xfffac000 obj=0xffff0000c40b2000 size=303104
+bo idx=3 handle=4 dma=0xfff93000 obj=0xffff0000c93f6800 size=102400
+bo idx=4 handle=5 dma=0xfff7a000 obj=0xffff0000c93f6000 size=102400
+task_array_bo=0
+priority=0 task_counter=0
+subcore0 start=0 number=3
+subcore1 start=3 number=3
+subcore2 start=4294967295 number=3
+subcore3 start=0 number=0
+subcore4 start=0 number=0

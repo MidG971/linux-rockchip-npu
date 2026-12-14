@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * TaishanPi 3M, capture instrument only: hand the NPU to the out-of-tree
+ * vendor rknpu driver (Kiln build) for one register capture, then remove.
+ * rocket's two cores go disabled; the mainline IOMMU nodes are reused.
+ * Node from Kiln's 0004-arm64-dts-rk3576-add-vendor-rknpu-node.patch.
+ */
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/rockchip,rk3576-cru.h>
+#include <dt-bindings/reset/rockchip,rk3576-cru.h>
+#include <dt-bindings/power/rockchip,rk3576-power.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+&rknn_core_0 { status = "disabled"; };
+&rknn_core_1 { status = "disabled"; };
+
+&{/soc} {
+	rknpu: rknpu@27700000 {
+		compatible = "rockchip,rk3576-rknpu";
+		reg = <0x0 0x27700000 0x0 0x8000>,
+		      <0x0 0x27708000 0x0 0x8000>;
+		interrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "npu0_irq", "npu1_irq";
+		clocks = <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN0>,
+			 <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,
+			 <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>,
+			 <&cru PCLK_NPUTOP_ROOT>;
+		clock-names = "clk_npu", "aclk0", "aclk1", "hclk_root",
+			      "aclk_cbuf", "hclk_cbuf", "pclk";
+		assigned-clocks = <&cru CLK_RKNN_DSU0>;
+		assigned-clock-rates = <198000000>;
+		resets = <&cru SRST_A_RKNN0>, <&cru SRST_A_RKNN1>,
+			 <&cru SRST_A_RKNN_CBUF>, <&cru SRST_H_RKNN_CBUF>;
+		reset-names = "srst_a0", "srst_a1", "srst_a_cbuf", "srst_h_cbuf";
+		power-domains = <&power RK3576_PD_NPU0>, <&power RK3576_PD_NPU1>;
+		power-domain-names = "npu0", "npu1";
+		npu-supply = <0x3b>;
+		iommus = <&rknn_mmu_0>, <&rknn_mmu_1>;
+		status = "okay";
+	};
+};
