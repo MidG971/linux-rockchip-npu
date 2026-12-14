@@ -1,0 +1,103 @@
+./rk3588_gemm_test_r544b v0.2.0-333-g5c231ab7ecc1
+./charsiu_run_r544b v0.2.0-333-g5c231ab7ecc1
+./charsiu_ppl_r544b v0.2.0-333-g5c231ab7ecc1
+temp 37222
+== E0. the r544 sequence: an fp16-out job, then the int8 control (it hung in r544)
+the control, w = 1, h = 4:
+  control                w=1   h=4   M=4        256 cells      0 off    0 nan/inf  worst 0.00e+00 rel  rotated 256 off  PASS
+the control, Mesa's square shape:
+  control                w=4   h=4   M=16    1024 exact    0 near     0 wrong  200 distinct  PASS
+== E. one-task job time: int8 out (M 16) vs fp16 out (M 4), 200 reps
+-- K 256 N 64 int8 out
+      200 reps: median 28.0 us a job, 32768 weight bytes, 1.17 GB/s of weights
+-- K 256 N 2 fp16 out
+      200 reps: median 23.9 us a job, 1024 weight bytes, 0.04 GB/s of weights
+-- K 256 N 128 int8 out
+      200 reps: median 33.2 us a job, 65536 weight bytes, 1.97 GB/s of weights
+-- K 256 N 2 fp16 out
+      200 reps: median 38.8 us a job, 1024 weight bytes, 0.03 GB/s of weights
+-- K 256 N 160 int8 out
+      200 reps: median 35.9 us a job, 81920 weight bytes, 2.28 GB/s of weights
+-- K 256 N 2 fp16 out
+      200 reps: median 23.9 us a job, 1024 weight bytes, 0.04 GB/s of weights
+-- K 1024 N 64 int8 out
+      200 reps: median 42.6 us a job, 131072 weight bytes, 3.08 GB/s of weights
+-- K 1024 N 2 fp16 out
+      200 reps: median 27.4 us a job, 4096 weight bytes, 0.15 GB/s of weights
+-- K 1024 N 128 int8 out
+      200 reps: median 58.9 us a job, 262144 weight bytes, 4.45 GB/s of weights
+-- K 1024 N 2 fp16 out
+      200 reps: median 27.4 us a job, 4096 weight bytes, 0.15 GB/s of weights
+-- K 1024 N 160 int8 out
+      200 reps: median 66.5 us a job, 327680 weight bytes, 4.93 GB/s of weights
+-- K 1024 N 2 fp16 out
+      200 reps: median 27.7 us a job, 4096 weight bytes, 0.15 GB/s of weights
+temp 39444
+== 1. npu356x_check, real tensors, M 80 (fp16 arm, then int8 at K slice 1024 and 256)
+charsiu: rk356x NPU prompt (fp16): 4 calls, 320 rows, 576 tasks, 57 ms on the device, 157 ms packing
+blk.0.ffn_gate.weight         3072x1024  M=80   worst 1.07e-04 mean 1.40e-05 of sum|wx|, max |y| 7.9  OK
+blk.0.ffn_up.weight           3072x1024  M=80   worst 1.06e-04 mean 1.40e-05 of sum|wx|, max |y| 4.2  OK
+blk.0.ffn_down.weight         1024x3072  M=80   worst 5.17e-05 mean 8.19e-06 of sum|wx|, max |y| 8.1  OK
+blk.13.ffn_down.weight        1024x3072  M=80   worst 4.82e-05 mean 8.32e-06 of sum|wx|, max |y| 10.7  OK
+-- int8 K slice 1024
+charsiu: rk356x NPU prompt (int8, fp16 out): 4 calls, 320 rows, 3777 tasks, 293 ms on the device, 5091 ms packing, K slice 1024, 0 calls given back for an inf or NaN
+blk.0.ffn_gate.weight         3072x1024  M=80   worst 4.25e-03 mean 4.45e-04 of sum|wx|, max |y| 7.9  BAD
+blk.0.ffn_down.weight         1024x3072  M=80   worst 2.56e-03 mean 2.67e-04 of sum|wx|, max |y| 9.5  BAD
+blk.13.ffn_down.weight        1024x3072  M=80   worst 2.26e-03 mean 2.87e-04 of sum|wx|, max |y| 12.2  BAD
+output.weight                151936x1024  M=80   worst 5.89e-03 mean 4.49e-04 of sum|wx|, max |y| 5.8  BAD
+-- int8 K slice 256
+charsiu: rk356x NPU prompt (int8, fp16 out): 4 calls, 320 rows, 15108 tasks, 607 ms on the device, 6915 ms packing, K slice 256, 0 calls given back for an inf or NaN
+blk.0.ffn_gate.weight         3072x1024  M=80   worst 2.57e-03 mean 3.78e-04 of sum|wx|, max |y| 7.9  BAD
+blk.0.ffn_down.weight         1024x3072  M=80   worst 1.67e-03 mean 2.26e-04 of sum|wx|, max |y| 9.5  OK
+blk.13.ffn_down.weight        1024x3072  M=80   worst 1.51e-03 mean 2.37e-04 of sum|wx|, max |y| 12.2  OK
+output.weight                151936x1024  M=80   worst 3.70e-03 mean 3.84e-04 of sum|wx|, max |y| 5.8  BAD
+temp 41250
+== 2. ppl, int8 arm (CPU 34.2756 / 50.7764, fp16 arm 34.4323 / 50.7531)
+-- int8 K slice 1024 long
+charsiu: rk356x NPU prompt (int8, fp16 out): 791 calls, 57856 rows, 65113 tasks, 6112 ms on the device, 104965 ms packing, K slice 1024, 0 calls given back for an inf or NaN
+ppl 35.1708  over 511 scored positions of 512 tokens  (/root/zoo/Qwen3-0.6B-Q8_0.gguf, --batch in chunks of 80, ceiling 160)
+-- int8 K slice 1024 long2
+charsiu: rk356x NPU prompt (int8, fp16 out): 791 calls, 57856 rows, 65113 tasks, 6078 ms on the device, 104325 ms packing, K slice 1024, 0 calls given back for an inf or NaN
+ppl 50.4447  over 511 scored positions of 512 tokens  (/root/zoo/Qwen3-0.6B-Q8_0.gguf, --batch in chunks of 80, ceiling 160)
+temp 43125
+-- int8 K slice 256 long
+charsiu: rk356x NPU prompt (int8, fp16 out): 733 calls, 53552 rows, 159296 tasks, 14532 ms on the device, 115133 ms packing, K slice 256, 58 calls given back for an inf or NaN
+ppl 34.2741  over 511 scored positions of 512 tokens  (/root/zoo/Qwen3-0.6B-Q8_0.gguf, --batch in chunks of 80, ceiling 160)
+-- int8 K slice 256 long2
+charsiu: rk356x NPU prompt (int8, fp16 out): 729 calls, 53328 rows, 158592 tasks, 14520 ms on the device, 115184 ms packing, K slice 256, 62 calls given back for an inf or NaN
+ppl 50.5678  over 511 scored positions of 512 tokens  (/root/zoo/Qwen3-0.6B-Q8_0.gguf, --batch in chunks of 80, ceiling 160)
+temp 46111
+== 3. speed, 141-token prompt, -n 16, --repeat 2, same boot
+-- CHARSIU_NPU=0
+[load 173 ms | prompt 141 tok in 13737 ms, 10.26 tok/s | gen 16 tok in 2426 ms, 6.59 tok/s | peak 704 MB]
+[load 173 ms | prompt 141 tok in 14269 ms, 9.88 tok/s | gen 16 tok in 2236 ms, 7.16 tok/s | peak 704 MB]
+-- CHARSIU_NPU=1
+[load 168 ms | prompt 141 tok in 11205 ms, 12.58 tok/s | gen 16 tok in 2247 ms, 7.12 tok/s | peak 704 MB]
+The quick brown fox jumps over the lazy dog while the engineer measures how fast acharsiu: rk356x NPU prompt (fp16): 224 calls, 32256 rows, 44800 tasks, 4574 ms on the device, 6685 ms packing
+[load 168 ms | prompt 141 tok in 10983 ms, 12.84 tok/s | gen 16 tok in 2241 ms, 7.14 tok/s | peak 704 MB]
+-- CHARSIU_NPU=1 CHARSIU_NPU356X_INT8=1
+[load 170 ms | prompt 141 tok in 15544 ms, 9.07 tok/s | gen 16 tok in 2235 ms, 7.16 tok/s | peak 704 MB]
+The quick brown fox jumps over the lazy dog while the engineer measures how fast acharsiu: rk356x NPU prompt (int8, fp16 out): 224 calls, 32256 rows, 22400 tasks, 1873 ms on the device, 17207 ms packing, K slice 1024, 0 calls given back for an inf or NaN
+[load 170 ms | prompt 141 tok in 15117 ms, 9.33 tok/s | gen 16 tok in 2231 ms, 7.17 tok/s | peak 704 MB]
+-- CHARSIU_NPU=1 CHARSIU_NPU356X_CACHE=1
+[load 171 ms | prompt 141 tok in 12608 ms, 11.18 tok/s | gen 16 tok in 2263 ms, 7.07 tok/s | peak 704 MB]
+The quick brown fox jumps over the lazy dog while the engineer measures how fast acharsiu: rk356x NPU prompt (fp16): 224 calls, 32256 rows, 44800 tasks, 4642 ms on the device, 5149 ms packing
+[load 171 ms | prompt 141 tok in 8658 ms, 16.29 tok/s | gen 16 tok in 2251 ms, 7.11 tok/s | peak 704 MB]
+-- CHARSIU_NPU=1 CHARSIU_NPU356X_INT8=1 CHARSIU_NPU356X_CACHE=1
+[load 168 ms | prompt 141 tok in 16392 ms, 8.60 tok/s | gen 16 tok in 2237 ms, 7.15 tok/s | peak 705 MB]
+The quick brown fox jumps over the lazy dog while the engineer measures how fast acharsiu: rk356x NPU prompt (int8, fp16 out): 224 calls, 32256 rows, 22400 tasks, 1860 ms on the device, 10493 ms packing, K slice 1024, 0 calls given back for an inf or NaN
+[load 168 ms | prompt 141 tok in 7303 ms, 19.31 tok/s | gen 16 tok in 2235 ms, 7.16 tok/s | peak 705 MB]
+temp 53125
+== 4. chat_quality, all 30, int8 K slice 1024, only if both its ppl are within 5% of the CPU
+PASS  sampled water       | <think> Okay, the user is asking for the chemical formula of water. Let me recall. Water i
+PASS  sampled week        | <think> Okay, the user is asking how many days are in a week. I know that a week is typica
+PASS  sampled merci       | <think> Okay, the user wants to translate "thank you" into French. Let me think. In French
+PASS  sampled cold        | <think> Okay, the user is asking for the opposite of "hot" and wants the answer in one wor
+PASS  sampled zh_capital  | <think> 好的，用户问的是中国的首都是哪里。首先，我需要确认这个信息。中国的首都是北京，这是常识性问题，但可能用户希望更详细或有其他背景。用户可能是在学习中国的历史或地理知识
+PASS  sampled colors      | <think> Okay, the user asked for three primary colors. Let me think. In art, the primary c
+chat_quality: 29/30 passed, 0 broken, 1 missed the answer (allowed 2), 813 s
+chat_quality: PASS
+timeouts since the reload: 0
+temp 58333
+== done
+R545DONE
