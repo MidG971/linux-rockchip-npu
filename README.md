@@ -40,7 +40,7 @@ oven it is roasted in.
 | [kiln](https://github.com/gahingwoo/kiln) | the **vendor** RKLLM/RKNN stack on a mainline kernel. LLM and vision on the board today, through a closed runtime, and the yardstick the open stack is measured against |
 | [charsiu](https://github.com/gahingwoo/charsiu) | an open **LLM** runtime for this NPU on the open driver. It reaches the NPU through `rocket` on its own, with no Mesa and no vendor runtime in the path. v0.2.0 (2026-11-26) on a CM5-IO, Qwen3-0.6B, NPU at 594 MHz, against the vendor's rkllm 1.3.1 at 950 MHz, its maximum: first token 10-21% sooner, decode 27-28 against 23.2-23.75 tok/s, peak memory 0.73 against 1.12 GB |
 
-For Windows on Arm, [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu)
+For Windows on Arm, [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu)
 is a Windows driver for the same NPU, following `rocket`'s job model. charsiu
 runs on it and decodes Llama-3.2-1B at 14 to 16 tokens a second on a
 TaishanPi 3M under Windows 11 23H2 (2026-11-24).
