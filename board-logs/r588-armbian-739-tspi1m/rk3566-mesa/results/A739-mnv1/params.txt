@@ -1,0 +1,5 @@
+ko: /lib/modules/7.3.9-edge-rockchip64/kernel/drivers/accel/rocket/rocket.ko 762a43e2bf774cd3
+kp: 
+args: mobilenet_v1_1.0_224_quant.tflite gracehopper.jpg --runs 50
+env: 
+teflon: 18ca5b2d14d184cb
